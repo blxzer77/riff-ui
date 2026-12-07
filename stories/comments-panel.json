@@ -1,0 +1,116 @@
+{
+  "slug": "comments-panel",
+  "name": "CommentsPanel",
+  "category": "Chat",
+  "freeze_ms": 300,
+  "sections": [
+    {
+      "id": "views",
+      "title": "Feed & filter states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "All & Edits",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 380,
+                "closable": true,
+                "comments": [
+                  {
+                    "id": "1",
+                    "author": "Mara Lindqvist",
+                    "age_mins": 2,
+                    "text": "/edit Rename every “customers” to “members” on the pricing page."
+                  },
+                  {
+                    "id": "2",
+                    "author": "Jonas Weber",
+                    "age_mins": 5,
+                    "text": "Should we mention the launch discount in the hero too?"
+                  },
+                  {
+                    "id": "3",
+                    "author": "Lena Hart",
+                    "age_mins": 11,
+                    "text": "The new illustrations look great on mobile."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "edits-and-resolved",
+              "props": {
+                "width": 380,
+                "closable": true,
+                "pin_filter": "edits",
+                "pin_edit_done": ["1"],
+                "pin_draft": "Looks ready to merge",
+                "comments": [
+                  {
+                    "id": "1",
+                    "author": "Mara Lindqvist",
+                    "age_mins": 2,
+                    "text": "/edit Rename every “customers” to “members” on the pricing page."
+                  },
+                  {
+                    "id": "2",
+                    "author": "Theo Brandt",
+                    "age_mins": 18,
+                    "text": "/edit Shorten every FAQ answer to two sentences."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "secondary",
+          "title": "Sort menu & empty",
+          "cells": [
+            {
+              "id": "sort-open",
+              "props": {
+                "width": 380,
+                "closable": false,
+                "pin_sort_open": true,
+                "pin_resolved": ["2"],
+                "comments": [
+                  {
+                    "id": "1",
+                    "author": "Jonas Weber",
+                    "age_mins": 5,
+                    "text": "Should we mention the launch discount in the hero too?"
+                  },
+                  {
+                    "id": "2",
+                    "author": "Lena Hart",
+                    "age_mins": 11,
+                    "text": "The new illustrations look great on mobile."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "empty-questions",
+              "props": {
+                "width": 380,
+                "closable": false,
+                "pin_filter": "questions",
+                "comments": [
+                  {
+                    "id": "1",
+                    "author": "Lena Hart",
+                    "age_mins": 11,
+                    "text": "The new illustrations look great on mobile."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "thinking-loader",
+  "name": "Thinking Loader",
+  "category": "Chat",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants & Sizes",
+      "rows": [
+        {
+          "id": "pill",
+          "title": "Pill (md & sm)",
+          "cells": [
+            {
+              "id": "md-thinking",
+              "props": {
+                "phase": 0
+              }
+            },
+            {
+              "id": "md-searching",
+              "props": {
+                "phase": 1
+              }
+            },
+            {
+              "id": "sm-reading",
+              "props": {
+                "size": "sm",
+                "phase": 2
+              }
+            },
+            {
+              "id": "md-done",
+              "props": {
+                "done": true,
+                "doneLabel": "Thought for 6s"
+              }
+            }
+          ]
+        },
+        {
+          "id": "plain",
+          "title": "Plain (md & sm)",
+          "cells": [
+            {
+              "id": "plain-md",
+              "props": {
+                "variant": "plain",
+                "phase": 0
+              }
+            },
+            {
+              "id": "plain-sm",
+              "props": {
+                "variant": "plain",
+                "size": "sm",
+                "phase": 3
+              }
+            },
+            {
+              "id": "plain-done",
+              "props": {
+                "variant": "plain",
+                "size": "sm",
+                "done": true,
+                "doneLabel": "Done"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

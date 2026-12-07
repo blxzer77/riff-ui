@@ -58,6 +58,9 @@
 
 ### 阶段 5：复合组件
 
-Chat（10）、Cards 其余、Agents（55）、图表（`kpi-chart`、`trend-chart`、`breakdown-chart` 等）、Card illustrations（17）、Product scenes（7），以及其余单个的展示类组件。
+按子阶段拆分推进：
 
-这些组件由前几阶段的部件组合而成，进入阶段 5 前再按实际需要细排。其中一部分 Agents 和图表组件带压缩名（`agent-fleet`、`stat-card` 等），做之前要逐个确认能不能当规格用。
+- **阶段 5A：Chat（10 个，已完成）**：~~`thinking-loader`~~（已完成）、~~`thinking-state`~~（已完成）、~~`writing-assistant`~~（已完成）、~~`message-actions`~~（已完成）、~~`model-picker`~~（已完成）、~~`comments-panel`~~（已完成）、~~`comment-thread`~~（已完成）、~~`cited-answer`~~（已完成）、~~`ai-answer`~~（已完成）、~~`chat-composer`~~（已完成）。
+- **后续子阶段**：Cards 其余、Agents（55）、图表（`kpi-chart`、`trend-chart`、`breakdown-chart` 等）、Card illustrations（17）、Product scenes（7），以及其余单个的展示类组件。
+
+这些组件由前几阶段的部件组合而成，进入后续子阶段前按实际需要细排。其中一部分 Agents 和图表组件带压缩名（`agent-fleet`、`stat-card` 等），做之前要逐个确认能不能当规格用。

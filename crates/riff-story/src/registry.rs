@@ -55,16 +55,21 @@ macro_rules! entry {
 
 pub fn entries() -> Vec<Entry> {
     vec![
+        entry!("ai-answer", ai_answer),
         entry!("avatar", avatar),
         entry!("badge", badge),
         entry!("breadcrumb", breadcrumb),
         entry!("button", button),
         entry!("card", card),
+        entry!("chat-composer", chat_composer),
         entry!("checkbox", checkbox),
+        entry!("cited-answer", cited_answer),
         entry!("code-block", code_block),
         entry!("color-picker", color_picker),
         entry!("combobox", combobox),
         entry!("command-menu", command_menu),
+        entry!("comment-thread", comment_thread),
+        entry!("comments-panel", comments_panel),
         entry!("context-menu", context_menu),
         entry!("data-table", data_table),
         entry!("date-picker", date_picker),
@@ -79,6 +84,8 @@ pub fn entries() -> Vec<Entry> {
         entry!("hover-card", hover_card),
         entry!("icon-button", icon_button),
         entry!("kbd", kbd),
+        entry!("message-actions", message_actions),
+        entry!("model-picker", model_picker),
         entry!("notification-stack", notification_stack),
         entry!("number-input", number_input),
         entry!("otp-input", otp_input),
@@ -99,11 +106,14 @@ pub fn entries() -> Vec<Entry> {
         entry!("tag-input", tag_input),
         entry!("text-area", text_area),
         entry!("text-field", text_field),
+        entry!("thinking-loader", thinking_loader),
+        entry!("thinking-state", thinking_state),
         entry!("time-picker", time_picker),
         entry!("toggle-group", toggle_group),
         entry!("tooltip", tooltip),
         entry!("tree-view", tree_view),
         entry!("usage-meter", usage_meter),
+        entry!("writing-assistant", writing_assistant),
     ]
 }
 

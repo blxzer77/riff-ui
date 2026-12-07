@@ -1,17 +1,22 @@
 //! riff-ui: a UI component library built on GPUI.
 
 mod a11y;
+pub mod ai_answer;
 pub mod avatar;
 pub mod badge;
 pub mod breadcrumb;
 pub mod button;
 pub mod card;
+pub mod chat_composer;
 pub mod checkbox;
+pub mod cited_answer;
 pub mod civil;
 pub mod code_block;
 pub mod color_picker;
 pub mod combobox;
 pub mod command_menu;
+pub mod comment_thread;
+pub mod comments_panel;
 pub mod context_menu;
 pub mod data_table;
 pub mod date_picker;
@@ -28,6 +33,8 @@ pub mod hover_card;
 pub mod icon_button;
 pub mod kbd;
 mod menu;
+pub mod message_actions;
+pub mod model_picker;
 pub mod notification_stack;
 pub mod number_input;
 pub mod otp_input;
@@ -51,11 +58,14 @@ pub mod tag_input;
 pub mod text_area;
 pub mod text_field;
 pub mod theme;
+pub mod thinking_loader;
+pub mod thinking_state;
 pub mod time_picker;
 pub mod toggle_group;
 pub mod tooltip;
 pub mod tree_view;
 pub mod usage_meter;
+pub mod writing_assistant;
 
 use std::borrow::Cow;
 

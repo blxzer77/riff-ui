@@ -1,0 +1,75 @@
+{
+  "slug": "ai-answer",
+  "name": "AI Answer",
+  "category": "Chat",
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Layouts & States",
+      "rows": [
+        {
+          "id": "framed",
+          "title": "Framed card + 6 sources + Related",
+          "cells": [
+            {
+              "id": "framed",
+              "freeze_ms": 0,
+              "props": {
+                "framed": true,
+                "width": 580,
+                "preset": "offsite"
+              }
+            }
+          ]
+        },
+        {
+          "id": "unframed",
+          "title": "Unframed inline (3 sources)",
+          "cells": [
+            {
+              "id": "unframed",
+              "freeze_ms": 0,
+              "props": {
+                "framed": false,
+                "width": 580,
+                "preset": "compact"
+              }
+            }
+          ]
+        },
+        {
+          "id": "streaming",
+          "title": "Writing phase with Stop",
+          "cells": [
+            {
+              "id": "streaming",
+              "freeze_ms": 0,
+              "props": {
+                "framed": true,
+                "width": 580,
+                "preset": "compact",
+                "streaming": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "title": "Thumbs down + reasons open",
+          "cells": [
+            {
+              "id": "feedback-down",
+              "freeze_ms": 0,
+              "props": {
+                "framed": true,
+                "width": 580,
+                "preset": "compact",
+                "pin_feedback": "down"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

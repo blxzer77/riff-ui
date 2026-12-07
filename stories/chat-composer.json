@@ -1,0 +1,59 @@
+{
+  "slug": "chat-composer",
+  "name": "Chat Composer",
+  "category": "Chat",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Composer States",
+      "rows": [
+        {
+          "id": "idle-draft",
+          "title": "Idle & active draft with model + folder",
+          "cells": [
+            {
+              "id": "default",
+              "freeze_ms": 0,
+              "props": {
+                "width": 560
+              }
+            },
+            {
+              "id": "with-draft",
+              "freeze_ms": 0,
+              "props": {
+                "width": 560,
+                "folder": "Q3 Campaign",
+                "pin_message": "Summarize this week's sprint progress",
+                "pin_model": "claude"
+              }
+            }
+          ]
+        },
+        {
+          "id": "approved-recording",
+          "title": "Approved & voice dictation",
+          "cells": [
+            {
+              "id": "approved",
+              "freeze_ms": 0,
+              "props": {
+                "width": 560,
+                "pin_approval": "done",
+                "pin_message": "Deploy staging build"
+              }
+            },
+            {
+              "id": "recording",
+              "freeze_ms": 0,
+              "props": {
+                "width": 560,
+                "pin_recording": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

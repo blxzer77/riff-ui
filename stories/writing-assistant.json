@@ -1,0 +1,54 @@
+{
+  "slug": "writing-assistant",
+  "name": "WritingAssistant",
+  "category": "Chat",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "welcome",
+          "title": "Welcome & draft",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 380
+              }
+            },
+            {
+              "id": "with-draft",
+              "props": {
+                "width": 380,
+                "pin_draft": "Rewrite this intro to be punchier"
+              }
+            }
+          ]
+        },
+        {
+          "id": "active",
+          "title": "Chat & dictation",
+          "cells": [
+            {
+              "id": "chat",
+              "props": {
+                "width": 380,
+                "pin_chat_prompt": "Polish my email"
+              }
+            },
+            {
+              "id": "dictating",
+              "props": {
+                "width": 380,
+                "pin_dictating": true,
+                "pin_dictation_text": "Write a friendly reminder"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

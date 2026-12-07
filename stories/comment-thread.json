@@ -1,0 +1,103 @@
+{
+  "slug": "comment-thread",
+  "name": "CommentThread",
+  "category": "Chat",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Thread states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Collapsed & expanded details",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 390,
+                "closable": true,
+                "assistant_name": "Atlas",
+                "messages": [
+                  {
+                    "id": "1",
+                    "author": "Mara Lindqvist",
+                    "age_mins": 4,
+                    "text": "/edit Rename every “customers” to “members” on the pricing page."
+                  },
+                  {
+                    "id": "2",
+                    "author": "Atlas",
+                    "assistant": true,
+                    "age_mins": 3,
+                    "text": "Done — replaced all 6 occurrences across the hero and tier cards.",
+                    "status": "Updated 4 blocks",
+                    "details": [
+                      "Pricing hero subtitle",
+                      "Starter & Pro tier cards",
+                      "Annual billing FAQ"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "details-open",
+              "props": {
+                "width": 390,
+                "closable": true,
+                "assistant_name": "Atlas",
+                "pin_open": ["2"],
+                "pin_draft": "@Atlas also update the footer",
+                "messages": [
+                  {
+                    "id": "1",
+                    "author": "Mara Lindqvist",
+                    "age_mins": 4,
+                    "text": "/edit Rename every “customers” to “members” on the pricing page."
+                  },
+                  {
+                    "id": "2",
+                    "author": "Atlas",
+                    "assistant": true,
+                    "age_mins": 3,
+                    "text": "Done — replaced all 6 occurrences across the hero and tier cards.",
+                    "status": "Updated 4 blocks",
+                    "details": [
+                      "Pricing hero subtitle",
+                      "Starter & Pro tier cards",
+                      "Annual billing FAQ"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "thinking",
+          "title": "Assistant thinking",
+          "cells": [
+            {
+              "id": "thinking-row",
+              "props": {
+                "width": 390,
+                "closable": false,
+                "assistant_name": "Atlas",
+                "pin_thinking": true,
+                "messages": [
+                  {
+                    "id": "1",
+                    "author": "Mara Lindqvist",
+                    "age_mins": 2,
+                    "text": "@Atlas tighten the second paragraph to two sentences."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

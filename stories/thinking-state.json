@@ -1,0 +1,137 @@
+{
+  "slug": "thinking-state",
+  "name": "ThinkingState",
+  "category": "Chat",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "lifecycle",
+          "title": "Lifecycle",
+          "cells": [
+            {
+              "id": "working",
+              "props": {
+                "width": 380,
+                "step_ms": 2000,
+                "pin_revealed": 2,
+                "pin_done": false,
+                "pin_elapsed_secs": 4,
+                "steps": [
+                  {
+                    "kind": "search",
+                    "label": "Searched",
+                    "active_label": "Searching",
+                    "sources": [
+                      { "label": "Slack – #offsite", "icon": "globe", "href": "https://slack.com" },
+                      { "label": "Offsite plan", "icon": "file-text", "href": "https://notion.so" }
+                    ],
+                    "more_sources": [
+                      { "label": "Flights – LIS", "icon": "globe" },
+                      { "label": "Hotel shortlist", "icon": "file-text" }
+                    ]
+                  },
+                  { "kind": "step", "label": "Comparing flights and hotels" },
+                  { "kind": "step", "label": "Drafting the offsite agenda" }
+                ]
+              }
+            },
+            {
+              "id": "done",
+              "props": {
+                "width": 380,
+                "step_ms": 1000,
+                "pin_revealed": 3,
+                "pin_done": true,
+                "pin_elapsed_secs": 4,
+                "steps": [
+                  {
+                    "kind": "search",
+                    "label": "Searched",
+                    "active_label": "Searching",
+                    "sources": [
+                      { "label": "Slack – #offsite", "icon": "globe", "href": "https://slack.com" },
+                      { "label": "Offsite plan", "icon": "file-text", "href": "https://notion.so" }
+                    ],
+                    "more_sources": [
+                      { "label": "Flights – LIS", "icon": "globe" },
+                      { "label": "Hotel shortlist", "icon": "file-text" }
+                    ]
+                  },
+                  { "kind": "step", "label": "Comparing flights and hotels" },
+                  { "kind": "step", "label": "Drafting the offsite agenda" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "interactive",
+          "title": "Expanded & collapsed",
+          "cells": [
+            {
+              "id": "more-expanded",
+              "props": {
+                "width": 360,
+                "step_ms": 1000,
+                "pin_revealed": 2,
+                "pin_done": true,
+                "pin_elapsed_secs": 3,
+                "pin_expanded_more": [0],
+                "steps": [
+                  {
+                    "kind": "search",
+                    "label": "Searched",
+                    "sources": [
+                      { "label": "Slack – #offsite", "icon": "globe" },
+                      { "label": "2 sources" }
+                    ],
+                    "more_sources": [
+                      { "label": "Flights – LIS", "icon": "globe" },
+                      { "label": "Hotel shortlist", "icon": "file-text" }
+                    ]
+                  },
+                  { "kind": "step", "label": "Comparing flights and hotels" }
+                ]
+              }
+            },
+            {
+              "id": "collapsed",
+              "props": {
+                "width": 300,
+                "step_ms": 1000,
+                "pin_revealed": 2,
+                "pin_done": true,
+                "pin_elapsed_secs": 3,
+                "pin_open": false,
+                "steps": [
+                  { "kind": "step", "label": "Reading docs" },
+                  { "kind": "step", "label": "Writing answer" }
+                ]
+              }
+            },
+            {
+              "id": "collapsed-hover",
+              "state": "hover",
+              "props": {
+                "width": 300,
+                "step_ms": 1000,
+                "pin_revealed": 2,
+                "pin_done": true,
+                "pin_elapsed_secs": 3,
+                "pin_open": false,
+                "steps": [
+                  { "kind": "step", "label": "Reading docs" },
+                  { "kind": "step", "label": "Writing answer" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

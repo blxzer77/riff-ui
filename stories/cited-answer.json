@@ -1,0 +1,59 @@
+{
+  "slug": "cited-answer",
+  "name": "CitedAnswer",
+  "category": "Chat",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Answer & preview states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Resting & open quote",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 440,
+                "pages_read": 12,
+                "action_label": "Follow up"
+              }
+            },
+            {
+              "id": "preview-open",
+              "props": {
+                "width": 440,
+                "pages_read": 12,
+                "default_open": "prompts",
+                "action_label": "Follow up"
+              }
+            }
+          ]
+        },
+        {
+          "id": "highlight",
+          "title": "Source hovered & copied",
+          "cells": [
+            {
+              "id": "source-hovered",
+              "props": {
+                "width": 440,
+                "pages_read": 12,
+                "pin_hovered_source": "semantic"
+              }
+            },
+            {
+              "id": "quote-copied",
+              "props": {
+                "width": 440,
+                "pages_read": 12,
+                "default_open": "caching",
+                "pin_copied": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

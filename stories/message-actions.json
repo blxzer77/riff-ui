@@ -1,0 +1,117 @@
+{
+  "slug": "message-actions",
+  "name": "MessageActions",
+  "category": "Chat",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "bar",
+      "title": "Action bar states",
+      "rows": [
+        {
+          "id": "modes",
+          "title": "Bar modes",
+          "cells": [
+            {
+              "id": "quiet",
+              "props": {
+                "width": 260,
+                "quiet": true
+              }
+            },
+            {
+              "id": "visible",
+              "props": {
+                "width": 260,
+                "quiet": false
+              }
+            },
+            {
+              "id": "versions",
+              "props": {
+                "width": 280,
+                "quiet": false,
+                "versions": 3,
+                "version": 1
+              }
+            },
+            {
+              "id": "active-states",
+              "props": {
+                "width": 280,
+                "quiet": false,
+                "regenerating": true,
+                "speaking": true,
+                "pin_vote": "up"
+              }
+            }
+          ]
+        },
+        {
+          "id": "subset",
+          "title": "Subset & copied",
+          "cells": [
+            {
+              "id": "copy-feedback",
+              "props": {
+                "width": 220,
+                "quiet": false,
+                "actions": ["copy", "feedback"]
+              }
+            },
+            {
+              "id": "copied",
+              "props": {
+                "width": 220,
+                "quiet": false,
+                "pin_copied": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback panel",
+      "rows": [
+        {
+          "id": "panel",
+          "title": "Downvote flow",
+          "cells": [
+            {
+              "id": "open",
+              "props": {
+                "width": 440,
+                "quiet": false,
+                "pin_vote": "down",
+                "pin_panel_open": true
+              }
+            },
+            {
+              "id": "other-selected",
+              "props": {
+                "width": 440,
+                "quiet": false,
+                "pin_vote": "down",
+                "pin_panel_open": true,
+                "pin_reason": "Other"
+              }
+            },
+            {
+              "id": "sent",
+              "props": {
+                "width": 440,
+                "quiet": false,
+                "pin_vote": "down",
+                "pin_panel_open": true,
+                "pin_reason": "Too long",
+                "pin_sent": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

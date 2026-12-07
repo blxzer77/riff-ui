@@ -1,0 +1,72 @@
+{
+  "slug": "model-picker",
+  "name": "ModelPicker",
+  "category": "Chat",
+  "sections": [
+    {
+      "id": "trigger",
+      "title": "Trigger states",
+      "rows": [
+        {
+          "id": "closed",
+          "title": "Closed triggers",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "value": "sonnet",
+                "open": false
+              }
+            },
+            {
+              "id": "thinking-on",
+              "props": {
+                "value": "opus",
+                "thinking": true,
+                "open": false
+              }
+            },
+            {
+              "id": "auto-router",
+              "props": {
+                "value": "auto",
+                "open": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "title": "Open menu states",
+      "rows": [
+        {
+          "id": "open-menus",
+          "title": "Standard & thinking",
+          "cells": [
+            {
+              "id": "open-default",
+              "props": {
+                "value": "sonnet",
+                "open": true,
+                "inline_popover": true
+              }
+            },
+            {
+              "id": "open-thinking-high",
+              "props": {
+                "value": "opus",
+                "thinking": true,
+                "effort": "high",
+                "web_search": true,
+                "open": true,
+                "inline_popover": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
