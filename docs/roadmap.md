@@ -62,6 +62,7 @@
 
 - **阶段 5A：Chat（10 个，已完成）**：~~`thinking-loader`~~（已完成）、~~`thinking-state`~~（已完成）、~~`writing-assistant`~~（已完成）、~~`message-actions`~~（已完成）、~~`model-picker`~~（已完成）、~~`comments-panel`~~（已完成）、~~`comment-thread`~~（已完成）、~~`cited-answer`~~（已完成）、~~`ai-answer`~~（已完成）、~~`chat-composer`~~（已完成）。
 - **阶段 5B：Cards + Feedback + 小工具（10 个，已完成）**：~~`shimmer-loader`~~（已完成）、~~`number-ticker`~~（已完成）、~~`grid-background`~~（已完成）、~~`reaction-bar`~~（已完成）、~~`tips-panel`~~（已完成）、~~`setup-guide`~~（已完成）、~~`decision-inbox`~~（已完成）、~~`smart-recommendation`~~（已完成）、~~`project-card`~~（已完成）、~~`email-draft`~~（已完成）；至此 Buttons、Loaders、Numbers、Cards、Feedback 分类中全部纯 2D 组件均已收官（涉及 3D / `filter: blur` / `mix-blend-mode` / `conic-gradient` 的 `tilt-card`、`text-reveal`、`blur-crossfade`、`gradient-floor`、`invoice-credit`、`integration-picker` 留待与用户确认视觉取舍方案）。
-- **后续子阶段**：图表（`kpi-chart`、`trend-chart`、`breakdown-chart` 等）、Agents（55）、Card illustrations（17）、Product scenes（7），以及其余单个的展示类组件。
+- **阶段 5C：Data display + Analytics（10 个，已完成）**：~~`change-summary`~~（已完成）、~~`kpi-chart`~~（已完成）、~~`compact-breakdown`~~（已完成）、~~`experiment-card`~~（已完成）、~~`trend-chart`~~（已完成）、~~`stat-card`~~（已完成）、~~`breakdown-chart`~~（已完成）、~~`model-usage`~~（已完成）、~~`kpi-board`~~（已完成）、~~`metrics-dashboard`~~（已完成）；至此 Data display（17/17）与 Analytics（2/2）两类全部收官（累计完成 79/176）。
+- **后续子阶段**：Agents（55）、Card illustrations（17）、Product scenes（7），以及其余单个的展示类组件。
 
-这些组件由前几阶段的部件组合而成，进入后续子阶段前按实际需要细排。其中一部分 Agents 和图表组件带压缩名（`agent-fleet`、`stat-card` 等），做之前要逐个确认能不能当规格用。
+这些组件由前几阶段的部件组合而成，进入后续子阶段前按实际需要细排。其中一部分 Agents 组件带压缩名（`agent-fleet` 等），做之前要逐个确认能不能当规格用。

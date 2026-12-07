@@ -1,0 +1,30 @@
+{
+  "slug": "trend-chart",
+  "name": "Trend Chart",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Chart variants",
+      "rows": [
+        {
+          "id": "lines",
+          "title": "Line & Area",
+          "cells": [
+            { "id": "line", "props": { "variant": "line" } },
+            { "id": "area-tooltip", "props": { "variant": "area", "default_index": 4 } }
+          ]
+        },
+        {
+          "id": "bars-spark",
+          "title": "Bar, Sparkline & Empty",
+          "cells": [
+            { "id": "bar", "props": { "variant": "bar", "default_index": 3 } },
+            { "id": "sparkline", "props": { "variant": "sparkline", "default_index": 4 } },
+            { "id": "empty", "props": { "variant": "empty" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

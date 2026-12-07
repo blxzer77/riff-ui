@@ -1,0 +1,38 @@
+{
+  "slug": "experiment-card",
+  "name": "Experiment Card",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Experiment states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Closed summary, unfolded comparison & winner picked",
+          "cells": [
+            {
+              "id": "closed",
+              "props": {
+                "open": false
+              }
+            },
+            {
+              "id": "open",
+              "props": {
+                "open": true
+              }
+            },
+            {
+              "id": "winner",
+              "props": {
+                "open": true,
+                "winner": "b"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

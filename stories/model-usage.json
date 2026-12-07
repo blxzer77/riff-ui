@@ -1,0 +1,22 @@
+{
+  "slug": "model-usage",
+  "name": "Model Usage",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "views",
+      "title": "Usage views",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Tokens, Cost & Empty",
+          "cells": [
+            { "id": "tokens", "props": { "variant": "tokens" } },
+            { "id": "cost", "props": { "variant": "cost" } },
+            { "id": "empty", "props": { "variant": "empty" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

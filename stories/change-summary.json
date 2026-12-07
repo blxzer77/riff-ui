@@ -1,0 +1,33 @@
+{
+  "slug": "change-summary",
+  "name": "Change Summary",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Summary layouts",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default 2-column & narrow stacked",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 480,
+                "period": "This week"
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 340,
+                "title": "Release impact"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

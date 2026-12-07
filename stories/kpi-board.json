@@ -1,0 +1,20 @@
+{
+  "slug": "kpi-board",
+  "name": "KPI Board",
+  "category": "Analytics",
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Dashboard board",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Desktop 6-col grid",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "metrics-dashboard",
+  "name": "Metrics Dashboard",
+  "category": "Analytics",
+  "sections": [
+    {
+      "id": "views",
+      "title": "Sales dashboard",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Wide 4-col & Narrow 2x2",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } },
+            { "id": "narrow", "props": { "variant": "narrow" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

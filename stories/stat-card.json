@@ -1,0 +1,31 @@
+{
+  "slug": "stat-card",
+  "name": "Stat Card",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Card layouts & states",
+      "rows": [
+        {
+          "id": "stacked",
+          "title": "Stacked KPIs",
+          "cells": [
+            { "id": "spend", "props": { "variant": "spend" } },
+            { "id": "latency", "props": { "variant": "latency" } },
+            { "id": "dimmed", "props": { "variant": "dimmed" } }
+          ]
+        },
+        {
+          "id": "more",
+          "title": "Inline, Loading & Footer",
+          "cells": [
+            { "id": "inline", "props": { "variant": "inline" } },
+            { "id": "loading", "props": { "variant": "loading" } },
+            { "id": "footer", "props": { "variant": "footer" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

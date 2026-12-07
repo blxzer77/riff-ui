@@ -1,0 +1,21 @@
+{
+  "slug": "breakdown-chart",
+  "name": "Breakdown Chart",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "modes",
+      "title": "Segmented & unsegmented",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Sprint workload",
+          "cells": [
+            { "id": "stacked", "props": { "variant": "stacked" } },
+            { "id": "unsegmented", "props": { "variant": "unsegmented" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

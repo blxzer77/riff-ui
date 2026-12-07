@@ -1,0 +1,38 @@
+{
+  "slug": "kpi-chart",
+  "name": "KPI Chart",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Chart states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Resting, pinned tooltip & empty",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "variant": "default"
+              }
+            },
+            {
+              "id": "tooltip",
+              "props": {
+                "variant": "tooltip",
+                "default_index": 4
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "variant": "empty"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

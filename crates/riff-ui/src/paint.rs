@@ -740,25 +740,22 @@ pub(crate) fn paint_text(
     );
 }
 
-/// Shapes and renders single-line text with explicit CSS `letter-spacing` and
-/// browser half-up baseline snapping.
+/// Shapes and renders single-line text with an explicit `Font`, CSS
+/// `letter-spacing`, and browser half-up baseline snapping.
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn tracked_text_el(
+pub(crate) fn tracked_font_text_el(
     text: impl Into<SharedString>,
-    font_family: SharedString,
+    font: gpui_kit::Font,
     font_size: Pixels,
     line_height: Pixels,
-    weight: FontWeight,
     letter_spacing: Pixels,
     color: Hsla,
     window: &mut Window,
 ) -> AnyElement {
     let text: SharedString = text.into();
-    let mut f = font(font_family);
-    f.weight = weight;
     let run = TextRun {
         len: text.len(),
-        font: f,
+        font,
         color,
         ..Default::default()
     };
@@ -809,6 +806,32 @@ pub(crate) fn tracked_text_el(
             .size_full(),
         )
         .into_any_element()
+}
+
+/// Shapes and renders single-line text with explicit CSS `letter-spacing` and
+/// browser half-up baseline snapping.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn tracked_text_el(
+    text: impl Into<SharedString>,
+    font_family: SharedString,
+    font_size: Pixels,
+    line_height: Pixels,
+    weight: FontWeight,
+    letter_spacing: Pixels,
+    color: Hsla,
+    window: &mut Window,
+) -> AnyElement {
+    let mut f = font(font_family);
+    f.weight = weight;
+    tracked_font_text_el(
+        text,
+        f,
+        font_size,
+        line_height,
+        letter_spacing,
+        color,
+        window,
+    )
 }
 
 /// Paints the glyphs of `line` that fall into a horizontal band, for the

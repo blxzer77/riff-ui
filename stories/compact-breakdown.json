@@ -1,0 +1,31 @@
+{
+  "slug": "compact-breakdown",
+  "name": "Compact Breakdown",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Breakdown states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "With period switch & custom colors",
+          "cells": [
+            {
+              "id": "revenue",
+              "props": {
+                "variant": "revenue"
+              }
+            },
+            {
+              "id": "tickets",
+              "props": {
+                "variant": "tickets"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
