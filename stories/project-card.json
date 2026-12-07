@@ -1,0 +1,40 @@
+{
+  "slug": "project-card",
+  "name": "Project Card",
+  "category": "Cards",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Collapsed, expanded & done",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Summary, unfolded checklist & member overflow",
+          "cells": [
+            {
+              "id": "closed",
+              "props": {
+                "variant": "onboarding",
+                "open": false
+              }
+            },
+            {
+              "id": "open",
+              "props": {
+                "variant": "onboarding",
+                "open": true
+              }
+            },
+            {
+              "id": "done-overflow",
+              "props": {
+                "variant": "done-overflow",
+                "open": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

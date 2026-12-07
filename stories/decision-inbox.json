@@ -1,0 +1,31 @@
+{
+  "slug": "decision-inbox",
+  "name": "Decision Inbox",
+  "category": "Feedback",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Queue states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Open & folded queue, and all caught up",
+          "cells": [
+            {
+              "id": "queue",
+              "props": {
+                "variant": "queue"
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "variant": "empty"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

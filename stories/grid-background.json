@@ -1,0 +1,45 @@
+{
+  "slug": "grid-background",
+  "name": "Grid Background",
+  "category": "Backgrounds",
+  "freeze_ms": 1800,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Grid styles",
+      "rows": [
+        {
+          "id": "default-dense",
+          "title": "Default (48px) & Dense (28px, custom fade)",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 320,
+                "height": 180,
+                "size": 48,
+                "fade": 70,
+                "speed": 0,
+                "reveal": false,
+                "label": "Default 48px"
+              }
+            },
+            {
+              "id": "dense-blue",
+              "props": {
+                "width": 320,
+                "height": 180,
+                "size": 28,
+                "fade": 85,
+                "speed": 0,
+                "reveal": false,
+                "color": "blue",
+                "label": "Dense 28px · 85% fade"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

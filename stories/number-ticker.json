@@ -1,0 +1,50 @@
+{
+  "slug": "number-ticker",
+  "name": "Number Ticker",
+  "category": "Numbers",
+  "freeze_ms": 1000,
+  "sections": [
+    {
+      "id": "formats",
+      "title": "Formats",
+      "rows": [
+        {
+          "id": "settled",
+          "title": "Integer, currency, percent & non-finite",
+          "cells": [
+            {
+              "id": "integer",
+              "props": {
+                "value": 48240,
+                "kind": "decimal"
+              }
+            },
+            {
+              "id": "currency",
+              "props": {
+                "value": 12480.5,
+                "kind": "currency",
+                "decimals": 2
+              }
+            },
+            {
+              "id": "percent",
+              "props": {
+                "value": 0.984,
+                "kind": "percent",
+                "decimals": 1
+              }
+            },
+            {
+              "id": "nan",
+              "props": {
+                "value": null,
+                "kind": "decimal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

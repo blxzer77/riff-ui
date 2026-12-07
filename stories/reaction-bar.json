@@ -1,0 +1,49 @@
+{
+  "slug": "reaction-bar",
+  "name": "Reaction Bar",
+  "category": "Buttons",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States & compact counts",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default, active & compact K/M counts",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "like": 42,
+                "comment": 7,
+                "repost": 3
+              }
+            },
+            {
+              "id": "active-all",
+              "props": {
+                "like": 1248,
+                "like_active": true,
+                "comment": 38,
+                "comment_active": true,
+                "repost": 14500,
+                "repost_active": true,
+                "share": 1,
+                "share_active": true
+              }
+            },
+            {
+              "id": "subset",
+              "props": {
+                "actions": ["like", "comment"],
+                "like": 128,
+                "like_active": true,
+                "comment": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

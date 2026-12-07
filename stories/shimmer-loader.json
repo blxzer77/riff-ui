@@ -1,0 +1,41 @@
+{
+  "slug": "shimmer-loader",
+  "name": "Shimmer Loader",
+  "category": "Loaders",
+  "freeze_ms": 800,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Skeleton blocks & ShimmerText",
+      "rows": [
+        {
+          "id": "card-skeleton",
+          "title": "Avatar + text lines",
+          "cells": [
+            {
+              "id": "card",
+              "props": {
+                "kind": "card",
+                "width": 320
+              }
+            }
+          ]
+        },
+        {
+          "id": "shimmer-text",
+          "title": "ShimmerText label",
+          "cells": [
+            {
+              "id": "thinking",
+              "props": {
+                "kind": "text",
+                "text": "Thinking through your request…",
+                "duration": 2.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

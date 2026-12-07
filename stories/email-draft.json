@@ -1,0 +1,31 @@
+{
+  "slug": "email-draft",
+  "name": "Email Draft",
+  "category": "Cards",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Draft variants",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default renewal draft & no-attachment invoice reminder",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "variant": "default"
+              }
+            },
+            {
+              "id": "no-attachment",
+              "props": {
+                "variant": "no-attachment"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

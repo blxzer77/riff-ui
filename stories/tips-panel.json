@@ -1,0 +1,40 @@
+{
+  "slug": "tips-panel",
+  "name": "Tips Panel",
+  "category": "Cards",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Tips grid states",
+      "rows": [
+        {
+          "id": "default",
+          "title": "3-column grid with primary, kbd & done tip",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 680,
+                "pin_done": ["sync"],
+                "with_close": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "2-column narrow layout (no footer)",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "width": 460,
+                "with_close": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

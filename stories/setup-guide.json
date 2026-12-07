@@ -1,0 +1,34 @@
+{
+  "slug": "setup-guide",
+  "name": "Setup Guide",
+  "category": "Feedback",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Onboarding states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "In progress & complete",
+          "cells": [
+            {
+              "id": "in-progress",
+              "props": {
+                "variant": "in-progress",
+                "edit": true,
+                "close": true
+              }
+            },
+            {
+              "id": "all-done",
+              "props": {
+                "variant": "all-done",
+                "title": "Launch checklist"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "smart-recommendation",
+  "name": "Smart Recommendation",
+  "category": "Cards",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Signals & folded states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Strong signal, collapsed & weak signal",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "variant": "default"
+              }
+            },
+            {
+              "id": "collapsed",
+              "props": {
+                "variant": "collapsed",
+                "default_open": false
+              }
+            },
+            {
+              "id": "weak",
+              "props": {
+                "variant": "weak",
+                "title": "Suggested schedule"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
