@@ -2,28 +2,38 @@
 
 pub mod avatar;
 pub mod badge;
+pub mod breadcrumb;
 pub mod button;
 pub mod card;
 pub mod checkbox;
+pub mod code_block;
 pub mod color_picker;
 pub mod combobox;
 pub mod command_menu;
 pub mod context_menu;
+pub mod data_table;
 pub mod date_picker;
 pub mod date_range_picker;
 pub mod dialog;
 pub mod dropdown_menu;
 pub mod dropzone;
+pub mod empty_state;
 pub mod filter_menu;
 pub mod form_field;
 pub mod gradient_text;
 pub mod hover_card;
 pub mod icon_button;
 pub mod kbd;
+pub mod notification_stack;
 pub mod number_input;
 pub mod otp_input;
+pub mod pagination;
 pub mod popover;
+pub mod profile_menu;
+pub mod progress_tracker;
 pub mod rating;
+pub mod resizable;
+pub mod scroll_area;
 pub mod segmented_control;
 pub mod select;
 pub mod separator;
@@ -38,6 +48,8 @@ pub mod time_picker;
 pub mod toggle_group;
 pub mod tokens;
 pub mod tooltip;
+pub mod tree_view;
+pub mod usage_meter;
 
 #[cfg(test)]
 mod tests {

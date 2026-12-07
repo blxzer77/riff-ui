@@ -739,9 +739,7 @@ impl RenderOnce for TextArea {
         };
 
         let input_font_family = if self.monospace {
-            gpui_kit::component::Theme::global(cx)
-                .mono_font_family
-                .clone()
+            theme.font_mono.clone()
         } else {
             theme.font_family.clone()
         };

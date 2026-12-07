@@ -1,0 +1,136 @@
+{
+  "slug": "breadcrumb",
+  "name": "Breadcrumb",
+  "category": "Navigation",
+  "description": "Hierarchical trail with chevron or slash separators, current page in ink, long names truncated, and deep middles folded into an ellipsis menu.",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants",
+      "rows": [
+        {
+          "id": "separators",
+          "title": "separators",
+          "cells": [
+            {
+              "id": "chevron",
+              "props": {
+                "items": [
+                  { "label": "Agents", "href": "/agents" },
+                  { "label": "Code reviewer", "href": "/agents/rev" },
+                  { "label": "Runs", "href": "/agents/rev/runs" },
+                  { "label": "PR #418" }
+                ]
+              }
+            },
+            {
+              "id": "slash",
+              "props": {
+                "separator": "slash",
+                "items": [
+                  { "label": "Workspace", "href": "/ws" },
+                  { "label": "Prompts", "href": "/ws/prompts" },
+                  { "label": "system.md" }
+                ]
+              }
+            },
+            {
+              "id": "with-icons",
+              "props": {
+                "items": [
+                  { "label": "Acme", "href": "/", "icon": "house" },
+                  { "label": "Projects", "href": "/projects", "icon": "folder" },
+                  { "label": "Billing" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "folding",
+          "title": "folding",
+          "cells": [
+            {
+              "id": "collapsed-middle",
+              "props": {
+                "maxItems": 4,
+                "items": [
+                  { "label": "Acme", "href": "/" },
+                  { "label": "Engineering", "href": "/eng" },
+                  { "label": "Agents", "href": "/eng/agents" },
+                  { "label": "Reviewer", "href": "/eng/agents/rev" },
+                  { "label": "Runs", "href": "/eng/agents/rev/runs" },
+                  { "label": "Run #1092" }
+                ]
+              }
+            },
+            {
+              "id": "long-crumb",
+              "props": {
+                "items": [
+                  { "label": "Workspaces", "href": "/ws" },
+                  { "label": "Customer support automation and escalation pipeline", "href": "/ws/cs" },
+                  { "label": "Settings" }
+                ]
+              }
+            },
+            {
+              "id": "narrow-auto-fold",
+              "props": {
+                "width": 260,
+                "items": [
+                  { "label": "Workspace", "href": "/ws" },
+                  { "label": "Engineering", "href": "/ws/eng" },
+                  { "label": "Deployments", "href": "/ws/eng/deploys" },
+                  { "label": "Production" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states",
+          "cells": [
+            {
+              "id": "hover-link",
+              "state": "hover",
+              "props": {
+                "pinCrumb": 0,
+                "items": [
+                  { "label": "Agents", "href": "/agents" },
+                  { "label": "Runs" }
+                ]
+              }
+            },
+            {
+              "id": "focus-link",
+              "state": "focus",
+              "props": {
+                "pinCrumb": 0,
+                "items": [
+                  { "label": "Agents", "href": "/agents" },
+                  { "label": "Runs" }
+                ]
+              }
+            },
+            {
+              "id": "more-hover",
+              "state": "hover",
+              "props": {
+                "pinMore": true,
+                "maxItems": 3,
+                "items": [
+                  { "label": "Acme", "href": "/" },
+                  { "label": "Agents", "href": "/agents" },
+                  { "label": "Runs", "href": "/runs" },
+                  { "label": "Run #42" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

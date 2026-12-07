@@ -1,0 +1,73 @@
+{
+  "slug": "progress-tracker",
+  "name": "Progress Tracker",
+  "category": "Feedback",
+  "description": "Onboarding checklist card with animated progress bar, circular checkmarks, struck-through done items, optional app icons, and auto-play.",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants",
+      "rows": [
+        {
+          "id": "progress",
+          "title": "progress",
+          "cells": [
+            {
+              "id": "partial",
+              "props": {
+                "width": 340,
+                "title": "Getting started",
+                "steps": [
+                  { "id": "tools", "label": "Connect your imported tools", "done": true },
+                  { "id": "notify", "label": "Turn on notifications" },
+                  { "id": "project", "label": "Create a project" }
+                ]
+              }
+            },
+            {
+              "id": "with-icons",
+              "props": {
+                "width": 340,
+                "title": "Workspace setup",
+                "steps": [
+                  { "id": "mail", "label": "Connect inbox", "done": true, "icon": "mail" },
+                  { "id": "calendar", "label": "Sync calendar", "done": true, "icon": "calendar" },
+                  { "id": "docs", "label": "Import knowledge base", "icon": "book-open" }
+                ]
+              }
+            },
+            {
+              "id": "complete",
+              "props": {
+                "width": 340,
+                "title": "All set",
+                "steps": [
+                  { "id": "a", "label": "Invite teammates", "done": true },
+                  { "id": "b", "label": "Configure alerts", "done": true }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states",
+          "cells": [
+            {
+              "id": "step-hover",
+              "state": "hover",
+              "props": {
+                "width": 340,
+                "title": "Getting started",
+                "steps": [
+                  { "id": "a", "label": "Verify domain", "done": true },
+                  { "id": "b", "label": "Deploy first agent" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

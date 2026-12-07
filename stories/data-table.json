@@ -1,0 +1,118 @@
+{
+  "slug": "data-table",
+  "name": "Data Table",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Tables & Column Types",
+      "rows": [
+        {
+          "id": "stack",
+          "title": "Design Stack (Title, Tag, Link, Text)",
+          "cells": [
+            {
+              "id": "design-stack",
+              "props": {
+                "width": 720,
+                "title": "Design Stack",
+                "icon": "table-2",
+                "columns": [
+                  { "key": "tool", "label": "Tool", "type": "title", "icon": "type", "width": "30%" },
+                  { "key": "category", "label": "Category", "type": "tag", "icon": "layout-grid", "width": "26%" },
+                  { "key": "website", "label": "Website", "type": "link", "icon": "link" },
+                  { "key": "renews", "label": "Renews", "type": "text", "icon": "calendar", "width": "18%" }
+                ],
+                "tagTones": {
+                  "Design": "violet",
+                  "Issue tracking": "blue",
+                  "Hosting": "gray",
+                  "Website": "pink",
+                  "Video": "green"
+                },
+                "rows": [
+                  { "id": "figma", "tool": "Figma", "logo": "pen-tool", "category": "Design", "website": "https://figma.com", "renews": "Mar 12, 2026" },
+                  { "id": "linear", "tool": "Linear", "logo": "layers", "category": "Issue tracking", "website": "https://linear.app", "renews": "Jan 4, 2026" },
+                  { "id": "vercel", "tool": "Vercel", "logo": "triangle", "category": "Hosting", "website": "https://vercel.com", "renews": "Aug 21, 2026" },
+                  { "id": "framer", "tool": "Framer", "logo": "sparkles", "category": "Website", "website": "https://framer.com", "renews": "May 2, 2026" },
+                  { "id": "loom", "tool": "Loom", "logo": "video", "category": "Video", "website": "https://loom.com", "renews": "Nov 18, 2026" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "numbers",
+          "title": "Numbers, Amber Tag & Untitled Row",
+          "cells": [
+            {
+              "id": "numbers",
+              "props": {
+                "width": 720,
+                "title": "Q4 Ledger",
+                "columns": [
+                  { "key": "item", "label": "Line item", "type": "title", "width": "30%" },
+                  { "key": "status", "label": "Status", "type": "tag", "width": "22%" },
+                  { "key": "amount", "label": "Amount", "type": "number", "width": "22%" },
+                  { "key": "owner", "label": "Owner", "type": "text" }
+                ],
+                "tagTones": {
+                  "Pending": "amber",
+                  "Cleared": "green",
+                  "Draft": "gray"
+                },
+                "rows": [
+                  { "id": "r1", "item": "Annual enterprise seats", "status": "Cleared", "amount": 12345679, "owner": "Operations" },
+                  { "id": "r2", "item": "Refund adjustment", "status": "Pending", "amount": -4200, "owner": "Billing" },
+                  { "id": "r3", "item": "Unit rate", "status": "Cleared", "amount": 42.5, "owner": "Finance" },
+                  { "id": "r4", "item": "", "status": "Draft", "amount": 0, "owner": "Unassigned" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "readonly-empty",
+          "title": "Read-Only & Empty",
+          "cells": [
+            {
+              "id": "read-only",
+              "props": {
+                "width": 660,
+                "title": "Vendors",
+                "editable": false,
+                "columns": [
+                  { "key": "name", "label": "Vendor", "type": "title", "width": "34%" },
+                  { "key": "tier", "label": "Tier", "type": "tag", "width": "24%" },
+                  { "key": "seats", "label": "Seats", "type": "number", "width": "18%" },
+                  { "key": "region", "label": "Region", "type": "text" }
+                ],
+                "tagTones": {
+                  "Core": "blue",
+                  "Optional": "gray"
+                },
+                "rows": [
+                  { "id": "v1", "name": "Fastmail", "tier": "Core", "seats": 48, "region": "EU" },
+                  { "id": "v2", "name": "Cloudflare", "tier": "Core", "seats": 120, "region": "Global" }
+                ]
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "width": 660,
+                "title": "Open Tasks",
+                "columns": [
+                  { "key": "task", "label": "Task", "type": "title", "width": "40%" },
+                  { "key": "stage", "label": "Stage", "type": "tag", "width": "25%" },
+                  { "key": "due", "label": "Due", "type": "text" }
+                ],
+                "rows": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

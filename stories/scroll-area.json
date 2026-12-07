@@ -1,0 +1,119 @@
+{
+  "slug": "scroll-area",
+  "name": "Scroll Area",
+  "category": "Data display",
+  "description": "Scrollable container with an overlaid slim pill scrollbar, hover/always visibility modes, horizontal and vertical scrolling, and soft edge fades.",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants",
+      "rows": [
+        {
+          "id": "vertical",
+          "title": "vertical",
+          "cells": [
+            {
+              "id": "always",
+              "props": {
+                "width": 260,
+                "height": 148,
+                "type": "always",
+                "items": [
+                  "01 · Auth service",
+                  "02 · Billing worker",
+                  "03 · Cache proxy",
+                  "04 · Event router",
+                  "05 · Job scheduler",
+                  "06 · Metrics ingest",
+                  "07 · Queue consumer",
+                  "08 · Search indexer",
+                  "09 · Webhook relay",
+                  "10 · Trace collector"
+                ]
+              }
+            },
+            {
+              "id": "fade-always",
+              "props": {
+                "width": 260,
+                "height": 148,
+                "type": "always",
+                "fade": true,
+                "items": [
+                  "01 · Auth service",
+                  "02 · Billing worker",
+                  "03 · Cache proxy",
+                  "04 · Event router",
+                  "05 · Job scheduler",
+                  "06 · Metrics ingest",
+                  "07 · Queue consumer",
+                  "08 · Search indexer",
+                  "09 · Webhook relay",
+                  "10 · Trace collector"
+                ]
+              }
+            },
+            {
+              "id": "bar-hover",
+              "state": "hover",
+              "props": {
+                "width": 260,
+                "height": 148,
+                "type": "always",
+                "items": [
+                  "01 · Auth service",
+                  "02 · Billing worker",
+                  "03 · Cache proxy",
+                  "04 · Event router",
+                  "05 · Job scheduler",
+                  "06 · Metrics ingest",
+                  "07 · Queue consumer",
+                  "08 · Search indexer"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "horizontal",
+          "title": "horizontal",
+          "cells": [
+            {
+              "id": "chips-always",
+              "props": {
+                "width": 320,
+                "orientation": "horizontal",
+                "type": "always",
+                "chips": [
+                  "architecture.md",
+                  "deployment.yaml",
+                  "observability.ts",
+                  "permissions.json",
+                  "rate-limiter.rs",
+                  "schema.sql"
+                ]
+              }
+            },
+            {
+              "id": "chips-fade",
+              "props": {
+                "width": 320,
+                "orientation": "horizontal",
+                "type": "always",
+                "fade": true,
+                "chips": [
+                  "architecture.md",
+                  "deployment.yaml",
+                  "observability.ts",
+                  "permissions.json",
+                  "rate-limiter.rs",
+                  "schema.sql"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

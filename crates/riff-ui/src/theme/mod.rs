@@ -5,8 +5,10 @@
 //! gpui-component [`Theme`] is kept in step so wrapped gpui-component widgets
 //! use the same palette.
 //!
-//! Not carried over: `--riff-font-mono` / `--riff-mono` name macOS fonts only,
-//! so monospace text keeps gpui-component's per-platform mono font.
+//! `font_mono` carries `--riff-font-mono` / `--riff-mono`, synchronized with
+//! gpui-component's resolved platform monospace family (`Menlo` on macOS,
+//! `Consolas` on Windows, `DejaVu Sans Mono` on Linux, falling back to an
+//! installed monospace family when missing).
 //!
 //! Several tokens are translucent (`--riff-ink` is `rgba(0, 0, 0, 0.88)`), so
 //! their on-screen color depends on what is behind them, as in the browser.
@@ -176,6 +178,8 @@ pub struct RiffTheme {
     pub radius: Pixels,
     pub radius_lg: Pixels,
     pub font_family: SharedString,
+    /// `--riff-font-mono` / `--riff-mono`
+    pub font_mono: SharedString,
     /// `--riff-shadow-card`
     pub shadow_card: Vec<BoxShadow>,
     /// `--riff-shadow-popover`
@@ -231,6 +235,7 @@ impl RiffTheme {
             radius: px(RADIUS),
             radius_lg: px(RADIUS_LG),
             font_family: FONT_FAMILY.into(),
+            font_mono: gpui_kit::base::TypographyTokens::default().mono,
             shadow_card,
             shadow_popover,
             ease: Easing::cubic_bezier(0.22, 1., 0.36, 1.).expect("valid control points"),
@@ -321,12 +326,17 @@ pub(crate) fn init(cx: &mut App) {
     });
     set_mode(Theme::global(cx).mode, cx);
 
-    // A mode change made through gpui-component (e.g. following the system
-    // appearance) switches the riff tokens too.
+    // A mode or monospace font change made through gpui-component (e.g.
+    // following the system appearance) switches the riff tokens too.
     cx.observe_global::<Theme>(|cx| {
-        let mode = Theme::global(cx).mode;
-        if RiffTheme::global(cx).mode != mode {
-            cx.set_global(RiffTheme::new(mode));
+        let theme = Theme::global(cx);
+        let mode = theme.mode;
+        let mono = theme.mono_font_family.clone();
+        let current = RiffTheme::global(cx);
+        if current.mode != mode || current.font_mono != mono {
+            let mut next = RiffTheme::new(mode);
+            next.font_mono = mono;
+            cx.set_global(next);
         }
     })
     .detach();
@@ -335,7 +345,9 @@ pub(crate) fn init(cx: &mut App) {
 /// Switches both the riff tokens and the gpui-component theme to `mode`.
 pub fn set_mode(mode: ThemeMode, cx: &mut App) {
     Theme::change(mode, None, cx);
-    cx.set_global(RiffTheme::new(mode));
+    let mut next = RiffTheme::new(mode);
+    next.font_mono = Theme::global(cx).mono_font_family.clone();
+    cx.set_global(next);
 }
 
 #[cfg(test)]

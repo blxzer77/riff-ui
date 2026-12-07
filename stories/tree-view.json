@@ -1,0 +1,181 @@
+{
+  "slug": "tree-view",
+  "name": "Tree View",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Hierarchy & Guides",
+      "rows": [
+        {
+          "id": "workspace",
+          "title": "Workspace & Selection",
+          "cells": [
+            {
+              "id": "workspace",
+              "props": {
+                "width": 280,
+                "defaultExpanded": ["prompts", "evals"],
+                "defaultSelected": "prompts/system",
+                "items": [
+                  {
+                    "id": "prompts",
+                    "label": "prompts",
+                    "icon": "folder",
+                    "openIcon": "folder-open",
+                    "children": [
+                      { "id": "prompts/system", "label": "system.md", "icon": "file-text", "meta": "4 KB" },
+                      { "id": "prompts/tools", "label": "tools.md", "icon": "file-text", "meta": "2 KB" }
+                    ]
+                  },
+                  {
+                    "id": "evals",
+                    "label": "evals",
+                    "icon": "folder",
+                    "openIcon": "folder-open",
+                    "children": [
+                      { "id": "evals/suite", "label": "regression.json", "icon": "file-code", "meta": "12 KB" }
+                    ]
+                  },
+                  { "id": "agent", "label": "agent.yaml", "icon": "file-code", "meta": "1 KB" }
+                ]
+              }
+            },
+            {
+              "id": "no-guides",
+              "props": {
+                "width": 260,
+                "guides": false,
+                "defaultExpanded": ["research"],
+                "defaultSelected": "research/notes",
+                "items": [
+                  {
+                    "id": "research",
+                    "label": "Research",
+                    "meta": "3",
+                    "children": [
+                      { "id": "research/notes", "label": "Quarterly benchmarks" },
+                      { "id": "research/draft", "label": "Architecture review" },
+                      { "id": "research/plan", "label": "Migration checklist" }
+                    ]
+                  },
+                  {
+                    "id": "archive",
+                    "label": "Archive",
+                    "meta": "12",
+                    "children": [
+                      { "id": "archive/old", "label": "Legacy spec" }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "edge-cases",
+          "title": "Empty, Disabled & Deep",
+          "cells": [
+            {
+              "id": "empty-disabled",
+              "props": {
+                "width": 260,
+                "defaultExpanded": ["drafts"],
+                "emptyText": "No files yet",
+                "items": [
+                  {
+                    "id": "drafts",
+                    "label": "drafts",
+                    "icon": "folder",
+                    "openIcon": "folder-open",
+                    "children": []
+                  },
+                  {
+                    "id": "locked",
+                    "label": "secrets.env",
+                    "icon": "lock",
+                    "meta": "locked",
+                    "disabled": true
+                  },
+                  {
+                    "id": "readme",
+                    "label": "README.md",
+                    "icon": "file-text",
+                    "meta": "3 KB"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "deep-nested",
+              "props": {
+                "width": 220,
+                "defaultExpanded": ["l1", "l2", "l3", "l4"],
+                "defaultSelected": "leaf",
+                "items": [
+                  {
+                    "id": "l1",
+                    "label": "crates",
+                    "children": [
+                      {
+                        "id": "l2",
+                        "label": "riff-ui",
+                        "children": [
+                          {
+                            "id": "l3",
+                            "label": "src",
+                            "children": [
+                              {
+                                "id": "l4",
+                                "label": "tree_view",
+                                "children": [
+                                  { "id": "leaf", "label": "long-module-filename.rs" }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "focus-row",
+          "title": "Focus Ring",
+          "cells": [
+            {
+              "id": "focus",
+              "state": "focus",
+              "props": {
+                "width": 260,
+                "defaultExpanded": ["src"],
+                "items": [
+                  {
+                    "id": "src",
+                    "label": "src",
+                    "icon": "folder",
+                    "openIcon": "folder-open",
+                    "children": [
+                      { "id": "src/main", "label": "main.rs", "icon": "file-code" }
+                    ]
+                  },
+                  { "id": "cargo", "label": "Cargo.toml", "icon": "file-text" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

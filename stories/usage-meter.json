@@ -1,0 +1,129 @@
+{
+  "slug": "usage-meter",
+  "name": "Usage Meter",
+  "category": "Data display",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Usage States",
+      "rows": [
+        {
+          "id": "full-and-warn",
+          "title": "OK (Full) & Running Low",
+          "cells": [
+            {
+              "id": "full-ok",
+              "props": {
+                "width": 460,
+                "title": "Acme AI",
+                "plan": "Pro plan",
+                "resetAt": "2027-06-01T12:00:00Z",
+                "total": 10000,
+                "periods": [
+                  { "id": "month", "label": "This month" },
+                  { "id": "last", "label": "Last month" },
+                  { "id": "7d", "label": "7 days" }
+                ],
+                "defaultPeriod": "month",
+                "used": [
+                  { "label": "Chat", "value": 3980 },
+                  { "label": "Search", "value": 1640 },
+                  { "label": "Image", "value": 1120 },
+                  { "label": "API", "value": 680 }
+                ],
+                "daily": [
+                  { "label": "Oct 1", "value": 310 },
+                  { "label": "Oct 2", "value": 420 },
+                  { "label": "Oct 3", "value": 390 },
+                  { "label": "Oct 4", "value": 180 },
+                  { "label": "Oct 5", "value": 210 },
+                  { "label": "Oct 6", "value": 460 },
+                  { "label": "Oct 7", "value": 520 },
+                  { "label": "Oct 8", "value": 490 },
+                  { "label": "Oct 9", "value": 610 },
+                  { "label": "Oct 10", "value": 540 },
+                  { "label": "Oct 11", "value": null },
+                  { "label": "Oct 12", "value": null },
+                  { "label": "Oct 13", "value": null },
+                  { "label": "Oct 14", "value": null }
+                ],
+                "limits": [
+                  { "label": "Seats", "used": 8, "total": 10 },
+                  { "label": "Storage", "used": 3.2, "total": 5, "unit": "GB" },
+                  { "label": "Projects", "used": 12, "total": null }
+                ]
+              }
+            },
+            {
+              "id": "warn",
+              "props": {
+                "width": 440,
+                "title": "Workspace",
+                "plan": "Team plan",
+                "resetAt": "2027-06-01T12:00:00Z",
+                "total": 10000,
+                "used": [
+                  { "label": "Chat", "value": 4800 },
+                  { "label": "Search", "value": 2100 },
+                  { "label": "Image", "value": 1700 }
+                ],
+                "limits": [
+                  { "label": "Seats", "used": 9, "total": 10 },
+                  { "label": "Storage", "used": 4.5, "total": 5, "unit": "GB" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "limit-and-compact",
+          "title": "Limit Reached & Compact",
+          "cells": [
+            {
+              "id": "limit-over",
+              "props": {
+                "width": 440,
+                "title": "API Tokens",
+                "plan": "Starter",
+                "unit": "tokens",
+                "total": 5000,
+                "used": [
+                  { "label": "Completions", "value": 3400 },
+                  { "label": "Embeddings", "value": 1450 },
+                  { "label": "Tools", "value": 750 }
+                ],
+                "limits": [
+                  { "label": "Seats", "used": 5, "total": 5 },
+                  { "label": "Keys", "used": 10, "total": 10 },
+                  { "label": "Webhooks", "used": 4, "total": null }
+                ]
+              }
+            },
+            {
+              "id": "compact",
+              "props": {
+                "width": 360,
+                "title": "Acme AI",
+                "plan": "Pro",
+                "total": 10000,
+                "periods": [
+                  { "id": "month", "label": "Month" },
+                  { "id": "7d", "label": "7d" }
+                ],
+                "defaultPeriod": "month",
+                "used": [
+                  { "label": "Chat", "value": 3100 },
+                  { "label": "API", "value": 1200 }
+                ],
+                "limits": [
+                  { "label": "Seats", "used": 4, "total": 10 },
+                  { "label": "Projects", "used": 6, "total": null }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

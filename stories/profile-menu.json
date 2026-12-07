@@ -1,0 +1,109 @@
+{
+  "slug": "profile-menu",
+  "name": "Profile Menu",
+  "category": "Navigation",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants",
+      "rows": [
+        {
+          "id": "basic",
+          "title": "Basic & Setup",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 320,
+                "name": "Lena Hartmann",
+                "email": "lena.hartmann@fastmail.com"
+              }
+            },
+            {
+              "id": "with-setup",
+              "props": {
+                "width": 320,
+                "name": "Lena Hartmann",
+                "email": "lena.hartmann@fastmail.com",
+                "setup": {
+                  "done": 3,
+                  "total": 5,
+                  "next": "Add a profile photo"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "title": "Complete & Custom",
+          "cells": [
+            {
+              "id": "complete",
+              "props": {
+                "width": 320,
+                "name": "Devon Reyes",
+                "email": "devon.reyes@workspace.io",
+                "setup": {
+                  "done": 5,
+                  "total": 5,
+                  "next": "Add a profile photo"
+                }
+              }
+            },
+            {
+              "id": "custom-items",
+              "props": {
+                "width": 320,
+                "name": "Sora Takahashi",
+                "email": "sora.takahashi@long-domain-example.dev",
+                "photo": true,
+                "items": [
+                  { "id": "settings", "label": "Settings", "icon": "settings" },
+                  { "id": "language", "label": "Language", "icon": "language" },
+                  { "id": "apps", "label": "Integrations", "icon": "apps", "badge": "Beta" },
+                  { "id": "logout", "label": "Sign out", "icon": "logout" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "pointer",
+          "title": "Hover & Active",
+          "cells": [
+            {
+              "id": "hover",
+              "state": "hover",
+              "props": {
+                "width": 320,
+                "name": "Lena Hartmann",
+                "email": "lena.hartmann@fastmail.com",
+                "setup": {
+                  "done": 2,
+                  "total": 4,
+                  "next": "Verify email"
+                }
+              }
+            },
+            {
+              "id": "active",
+              "state": "active",
+              "props": {
+                "width": 320,
+                "name": "Lena Hartmann",
+                "email": "lena.hartmann@fastmail.com"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

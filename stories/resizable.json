@@ -1,0 +1,108 @@
+{
+  "slug": "resizable",
+  "name": "Resizable",
+  "category": "Data display",
+  "description": "Horizontal and vertical split panes sized in percent, with hairline dividers, optional pill grips, collapsible panes, and keyboard/drag resizing.",
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Layouts",
+      "rows": [
+        {
+          "id": "basic",
+          "title": "horizontal",
+          "cells": [
+            {
+              "id": "two-pane-grip",
+              "props": {
+                "width": 400,
+                "height": 160,
+                "direction": "horizontal",
+                "withHandle": true,
+                "panels": [
+                  { "label": "Sidebar", "defaultSize": 32 },
+                  { "label": "Editor", "defaultSize": 68 }
+                ]
+              }
+            },
+            {
+              "id": "three-pane-plain",
+              "props": {
+                "width": 440,
+                "height": 160,
+                "direction": "horizontal",
+                "withHandle": false,
+                "panels": [
+                  { "label": "Files", "defaultSize": 25 },
+                  { "label": "Code", "defaultSize": 50 },
+                  { "label": "Preview", "defaultSize": 25 }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "vertical-nested",
+          "title": "vertical & nested",
+          "cells": [
+            {
+              "id": "vertical-grip",
+              "props": {
+                "width": 320,
+                "height": 180,
+                "direction": "vertical",
+                "withHandle": true,
+                "panels": [
+                  { "label": "Output", "defaultSize": 60 },
+                  { "label": "Logs", "defaultSize": 40 }
+                ]
+              }
+            },
+            {
+              "id": "nested",
+              "props": {
+                "width": 420,
+                "height": 180,
+                "nested": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states",
+          "cells": [
+            {
+              "id": "handle-hover",
+              "state": "hover",
+              "props": {
+                "width": 320,
+                "height": 120,
+                "direction": "horizontal",
+                "withHandle": true,
+                "panels": [
+                  { "label": "Left", "defaultSize": 40 },
+                  { "label": "Right", "defaultSize": 60 }
+                ]
+              }
+            },
+            {
+              "id": "handle-focus",
+              "state": "focus",
+              "props": {
+                "width": 320,
+                "height": 120,
+                "direction": "horizontal",
+                "withHandle": true,
+                "panels": [
+                  { "label": "Left", "defaultSize": 40 },
+                  { "label": "Right", "defaultSize": 60 }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

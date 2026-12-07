@@ -212,6 +212,14 @@ impl Props {
         }
     }
 
+    /// Reads a JSON array of integers.
+    pub fn i64s(&self, key: &str) -> Option<Vec<i64>> {
+        match self.0.get(key)? {
+            Value::Array(items) => items.iter().map(Value::as_i64).collect(),
+            _ => None,
+        }
+    }
+
     /// Reads a JSON object as nested [`Props`].
     pub fn object(&self, key: &str) -> Option<Props> {
         self.0.get(key)?.as_object().cloned().map(Props)

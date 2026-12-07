@@ -1,0 +1,85 @@
+{
+  "slug": "empty-state",
+  "name": "Empty State",
+  "category": "Feedback",
+  "description": "Placeholder for an empty list, table, or panel — icon tile, title, balanced text, and first-step action, framed or bare.",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants",
+      "rows": [
+        {
+          "id": "framed",
+          "title": "framed",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 440,
+                "title": "No schedules yet",
+                "text": "Runs you ask an agent to repeat show up here, with their next time.",
+                "action": "New schedule",
+                "actionIcon": "plus"
+              }
+            },
+            {
+              "id": "custom-icon",
+              "props": {
+                "width": 440,
+                "icon": "search",
+                "title": "No matching runs",
+                "text": "Try another search or clear the filters you set.",
+                "action": "Clear filters"
+              }
+            }
+          ]
+        },
+        {
+          "id": "minimal",
+          "title": "minimal",
+          "cells": [
+            {
+              "id": "no-icon",
+              "props": {
+                "width": 380,
+                "icon": "none",
+                "title": "Nothing queued",
+                "text": "Tasks waiting for a worker appear here."
+              }
+            },
+            {
+              "id": "bare-tall",
+              "props": {
+                "width": 380,
+                "height": 220,
+                "bare": true,
+                "tall": true,
+                "title": "Nothing open",
+                "text": "Pick a run to see its steps, tokens and cost."
+              }
+            }
+          ]
+        },
+        {
+          "id": "actions",
+          "title": "actions",
+          "cells": [
+            {
+              "id": "two-actions",
+              "props": {
+                "width": 440,
+                "icon": "folder",
+                "title": "No files attached",
+                "text": "Drop documents here or pick from your workspace.",
+                "actions": [
+                  { "label": "Upload file", "variant": "primary" },
+                  { "label": "Browse", "variant": "secondary" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@
 
 | 原库组件 | riff-ui 模块 | 底座 | 状态 | 备注 |
 | -------- | ------------ | ---- | ---- | ---- |
-| `styles/tokens.css` | `theme` | 自研 | 完成 | 对齐 2026-11-20 15:11 版的 39 个 token。`--riff-font-mono` / `--riff-mono` 未实现，用 gpui-component 的等宽字体。同时同步到 gpui-component 的 `Theme` |
+| `styles/tokens.css` | `theme` | 自研 | 完成 | 对齐 2026-11-20 15:11 版的 39 个 token；`--riff-font-mono` / `--riff-mono` 已通过 `RiffTheme::font_mono` 对齐并与 gpui-component 的 `Theme`（含 `mono_font_family`）同步 |
 | `button` | `button` | base | 完成 | 行为用 gpui-base `Button`，外观全部自绘（按下缩到 97% 需要整体缩放，GPUI 的 div 做不到）。已与原库逐格对齐（见下）。模糊淡入用多层高斯采样近似；文字超宽时 `…` 省略并悬停用 `riff_ui::tooltip::Tooltip` 显示全文 |
 | `icon-button` | `icon_button` | base | 完成 | 普通按钮用 gpui-base `Button`，设 `pressed` 时切为 gpui-base `Toggle`（提供 `aria-pressed`）；外观自绘（含 `:active` 95% 缩放、`reduce_motion` 下跳过缩放）。已与原库 35 格（亮/暗 Stacked 与 Overlay）逐格对齐。悬停/聚焦提示已切换为自研 `riff_ui::tooltip::Tooltip` |
 | `badge` | `badge` | 自研 | 完成 | 六色调胶囊标签（`neutral` / `info` / `success` / `warning` / `danger` / `purple`），支持 `sm`/`md`、`dot`、`live`（1.8s 脉冲光环，支持冻结帧与 `reduce_motion`）、`icon`、等宽数字 `count`（`max+` 上限与千分位分组）及空值不渲染。已与原库 47 格（亮/暗 Stacked 与 Overlay）对照对齐 |
@@ -47,6 +47,18 @@
 | `dropzone` | `dropzone` | 自研 | 完成 | `Dropzone`（浅灰外托盘与虚线拖放区、三页扇形文档堆叠图形、拖拽激活计数、6 类彩色扩展名徽章、确定进度条与剩余时间估算、校验与上传失败错误行及 `Retry`/`Remove`/`Clear` 页脚与 `autoplay` 演示）。已与原库 6 格（亮/暗 Stacked 与 Overlay）对照对齐 |
 | `filter-menu` | `filter_menu` | 自研 | 完成 | `FilterMenu`（外托盘卡片、顶部可移除已选标签与 `Clear all`、可折叠复选框分组与 `chip_prefix`/各组计数、`↑`/`↓`/`←`/`→`/`Home`/`End`/`Enter`/`Space` 焦点漫游与底部键盘键帽提示条）。已与原库 3 格（亮/暗 Stacked 与 Overlay）对照对齐 |
 | `stepper-form` | `stepper_form` | 自研 | 完成 | `StepperForm`（多步向导外托盘、顶部带状态编号/对勾步骤条、前缀输入框 / Email 标签芯片 / 蓝圈选中方案卡 / 可回跳 `Edit` 审阅清单 / 提交中与 `StepperSuccess` 完了页；GPUI 侧静态对比含字段校验与标签回显，自由交互演示支持步骤跳转与方案选择）。已与原库 6 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `empty-state` | `empty_state` | 自研 | 完成 | `EmptyState`（浅灰虚线圆角框或 `bare` 无框、默认空盒图形 / 自定义图标 / `no_icon`、标题、`-0.01em` 追踪说明文案、`tall` 增高及单/多操作按钮；GPUI 无 CSS `text-wrap: balance`，多行说明按自然行宽折行）。已与原库 5 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `breadcrumb` | `breadcrumb` | 自研 | 完成 | `Breadcrumb`（可点击路径项与末项当前态、图标、`/` 与 `>` 两种分隔符、`max_items` 自动折叠中间层级为 `…` 按钮并弹出下拉菜单、超宽单段截断与 `Tooltip` 全文、悬停态与焦点环）。已与原库 9 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `pagination` | `pagination` | base | 完成 | `Pagination`（基于 gpui-base `Pagination` / `PaginationState`；`sm 28 / md 32px` 两尺寸、`compact` 紧凑页码文本、`boundary_count` / `sibling_count` 省略窗口、`show_edges` 首尾页按钮、等宽数字与按 `'0'` 测量的页码按钮最小宽度、`Arrow`/`Home`/`End` 导航及禁用/当前态）。已与原库 9 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `code-block` | `code_block` | 自研 | 完成 | `CodeBlock`（灰外托盘 + 内白卡、头部语言徽标与文件名及复制按钮（写入剪贴板并切换为绿色对勾）、零依赖词法高亮覆盖 JS/TS、JSON、Bash、Python 含跨行注释、可选行号与高亮行蓝条、超宽横向滚动及 `max_height` 纵向滚动；同步补齐 `RiffTheme::font_mono`）。已与原库 7 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `scroll-area` | `scroll_area` | 自研 | 完成 | `ScrollArea`（纵向/横向/双向滚动容器、`Always` / `Hover` / `Scroll` 三种自绘浮层滚动条显现模式、指针拖拽拇指直跳及轨道点击、`fade` 边缘渐隐遮罩）。已与原库 5 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `resizable` | `resizable` | 自研 | 完成 | `ResizablePanelGroup` / `ResizablePanel` / `ResizableHandle`（水平/垂直多面板百分比分配、完整移植原库 `shift()` 联动压缩算法、`min_size`/`max_size` 与 `collapsible`/`collapsed_size` 折叠阈值、可拖拽分割条与中间胶囊握把、键盘方向键/`Home`/`End` 调节与双击重置）。已与原库 6 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `progress-tracker` | `progress_tracker` | base | 完成 | `ProgressTracker`（进度条基于 gpui-base `Progress`；入职清单卡片、顶部计数与进度条、圆形对勾与完成项删除线动画、右侧可选图标、`auto_play` 演示步进及点击/键盘切换）。已与原库 4 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `notification-stack` | `notification_stack` | 自研 | 完成 | `NotificationStack`（叠放通知卡片栈、后排卡片露底与层级缩放/透明度、`Orbit` / `Grid` / `Rays` 三种径向渐隐背景几何纹理、操作按钮与单条/全部关闭流程）。已与原库 4 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `profile-menu` | `profile_menu` | base | 完成 | `ProfileMenu`（安装进度条基于 gpui-base `Progress`；浅灰外托盘 + 内白卡、默认蓝色人物头像 / 圆形图片头像、5 枚 `1.5px` 描边内置菜单图标与自定义 SVG、红色胶囊徽章、`↑`/`↓`/`Home`/`End`/`Enter`/`Space` 键盘导航及底部 `Profile setup` 进度条与 `Next:` 快捷按钮）。已与原库 6 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `tree-view` | `tree_view` | 自研 | 完成 | `TreeView`（32px 行高、每层 `18px` 缩进且上限 45% 宽、旋转 90° 箭头仅折叠不改选中而行点击兼顾选中与展开、开合双态图标与右对齐等宽 `meta`、随选中直接子项变深的 `1px` 缩进引导线、空分支占位与禁用态、完整 WAI-ARIA 键盘导航含 `*` 展开同级与 700ms 键入跳转）。已与原库 5 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `usage-meter` | `usage_meter` | base | 完成 | `UsageMeter`（额度条基于 gpui-base `Progress`；外托盘卡片、周期单选切换胶囊、`28px` `-0.02em` 等宽大数字与 `ok`/`warn`/`limit` 百分比徽点及光环、分段堆叠条带 `2px` 卡片色间隔与悬停联动浮层提示、图例列表、每日柱状迷你图含未来短桩、多列额度条含 `-45°` 斜纹无限轨道、`≤400px` 紧凑单列排版及随状态转实的底部按钮）。已与原库 4 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `data-table` | `data_table` | base | 完成 | `DataTable`（语义表结构基于 gpui-base `Table` 族、行内文本编辑基于 gpui-base `InputState`/`Input`；外托盘卡片、标题与 100 步撤销/重做按钮、`Title`/`Tag`（6 色调）/`Link`/`Number`（千分位与真减号 `−`）/`Text` 五类列、`asc`/`desc`/`none` 排序、半选/全选复选框与批量删除栏、拖拽与键盘单元格/区域选区、行内编辑与标签浮层选择器、TSV 复制/剪切/粘贴与底部单元格汇总；原库 `.ui-dt button { font: inherit }` 优先级在 16px 根字号页面下把 `Add row` 误覆写为 16px，GPUI 按声明值 `14px` 渲染）。已与原库 4 格（亮/暗 Stacked 与 Overlay）对照对齐 |
 
 ### button 与原库的对齐
 

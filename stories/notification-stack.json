@@ -1,0 +1,115 @@
+{
+  "slug": "notification-stack",
+  "name": "Notification Stack",
+  "category": "Feedback",
+  "description": "Stacked announcement cards with behind-card depth peeking, top-right radial-faded line-art patterns, badges, action buttons, and dismiss flow.",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants",
+      "rows": [
+        {
+          "id": "stacked",
+          "title": "stacked",
+          "cells": [
+            {
+              "id": "three-orbit",
+              "props": {
+                "width": 360,
+                "notices": [
+                  {
+                    "id": "release",
+                    "badge": "Release",
+                    "title": "Agent memory is live",
+                    "text": "Agents can now recall workspace conventions across runs.",
+                    "action": { "label": "Read changelog", "href": "/changelog", "external": true },
+                    "pattern": "orbit"
+                  },
+                  {
+                    "id": "maint",
+                    "badge": "Notice",
+                    "title": "Scheduled maintenance",
+                    "text": "We'll be offline on Sunday from 02:00 to 03:00 UTC.",
+                    "action": { "label": "View status", "href": "/status", "external": true },
+                    "pattern": "grid"
+                  },
+                  {
+                    "id": "invite",
+                    "badge": "Team",
+                    "title": "Invite accepted",
+                    "text": "Maya joined the workspace and can now launch runs.",
+                    "action": { "label": "View team" },
+                    "pattern": "rays"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "two-grid",
+              "props": {
+                "width": 360,
+                "notices": [
+                  {
+                    "id": "maint",
+                    "badge": "Notice",
+                    "title": "Scheduled maintenance",
+                    "text": "We'll be offline on Sunday from 02:00 to 03:00 UTC.",
+                    "action": { "label": "View status", "href": "/status", "external": true },
+                    "pattern": "grid"
+                  },
+                  {
+                    "id": "next",
+                    "badge": "Backup",
+                    "title": "Snapshot complete",
+                    "text": "Your nightly database snapshot finished cleanly.",
+                    "action": { "label": "Inspect snapshot" },
+                    "pattern": "rays"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "single",
+          "title": "single & states",
+          "cells": [
+            {
+              "id": "single-rays",
+              "props": {
+                "width": 360,
+                "notices": [
+                  {
+                    "id": "keys",
+                    "badge": "Security",
+                    "title": "Rotate API token",
+                    "text": "Your production token expires in 7 days.",
+                    "action": { "label": "Manage tokens" },
+                    "pattern": "rays"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hover",
+              "state": "hover",
+              "props": {
+                "width": 360,
+                "notices": [
+                  {
+                    "id": "h1",
+                    "badge": "Update",
+                    "title": "CLI v2.4 ready",
+                    "text": "Run riff update to install the latest release.",
+                    "action": { "label": "See notes", "href": "/notes", "external": true },
+                    "pattern": "orbit"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

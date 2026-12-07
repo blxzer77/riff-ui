@@ -1,0 +1,103 @@
+{
+  "slug": "code-block",
+  "name": "Code Block",
+  "category": "Text",
+  "description": "Code card in a tray with filename or language header, copy button, line numbers, highlighted lines, wrapping, and built-in syntax highlighting.",
+  "sections": [
+    {
+      "id": "languages",
+      "title": "Languages & Features",
+      "rows": [
+        {
+          "id": "ts-numbered",
+          "title": "ts + highlight",
+          "cells": [
+            {
+              "id": "reviewer",
+              "props": {
+                "width": 520,
+                "language": "ts",
+                "filename": "agents/reviewer.ts",
+                "showLineNumbers": true,
+                "highlightLines": [6, 7],
+                "code": "import { defineAgent } from \"@acme/agents\";\n\nexport const reviewer = defineAgent({\n  name: \"Code reviewer\",\n  model: \"claude-opus\",\n  // Ask before anything leaves the repo\n  approval: { required: true, timeout: \"2h\" },\n  maxSteps: 24,\n});"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bash-json",
+          "title": "bash & json",
+          "cells": [
+            {
+              "id": "bash",
+              "props": {
+                "width": 360,
+                "language": "bash",
+                "code": "export RIFF_ENV=prod\nnpm install @acme/agents # latest"
+              }
+            },
+            {
+              "id": "json",
+              "props": {
+                "width": 360,
+                "language": "json",
+                "filename": "result.json",
+                "code": "{\n  \"status\": \"ok\",\n  \"tokens\": 1420,\n  \"cached\": true\n}"
+              }
+            }
+          ]
+        },
+        {
+          "id": "python-wrap",
+          "title": "python & options",
+          "cells": [
+            {
+              "id": "python",
+              "props": {
+                "width": 380,
+                "language": "python",
+                "showLineNumbers": true,
+                "code": "@retry(times=3)\ndef fetch_run(self, run_id):\n    # Load trace\n    return client.get(run_id) or None"
+              }
+            },
+            {
+              "id": "plain-headless",
+              "props": {
+                "width": 340,
+                "copyable": false,
+                "wrap": true,
+                "code": "Plain text without a header or copy button wraps cleanly inside its white card."
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states",
+          "cells": [
+            {
+              "id": "copy-hover",
+              "state": "hover",
+              "props": {
+                "width": 340,
+                "language": "bash",
+                "code": "cargo test --workspace"
+              }
+            },
+            {
+              "id": "max-height",
+              "props": {
+                "width": 360,
+                "language": "json",
+                "filename": "payload.json",
+                "maxHeight": 100,
+                "code": "{\n  \"a\": 1,\n  \"b\": 2,\n  \"c\": 3,\n  \"d\": 4,\n  \"e\": 5,\n  \"f\": 6\n}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "pagination",
+  "name": "Pagination",
+  "category": "Navigation",
+  "description": "Range indicator, previous/next arrows, fixed-slot tabular page numbers with ellipses, and optional rows-per-page selector.",
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants",
+      "rows": [
+        {
+          "id": "standard",
+          "title": "standard",
+          "cells": [
+            {
+              "id": "start",
+              "props": {
+                "width": 620,
+                "page": 1,
+                "total": 1284,
+                "pageSize": 25
+              }
+            },
+            {
+              "id": "middle",
+              "props": {
+                "width": 620,
+                "page": 26,
+                "total": 1284,
+                "pageSize": 25
+              }
+            }
+          ]
+        },
+        {
+          "id": "positions",
+          "title": "positions",
+          "cells": [
+            {
+              "id": "end",
+              "props": {
+                "width": 620,
+                "page": 52,
+                "total": 1284,
+                "pageSize": 25
+              }
+            },
+            {
+              "id": "with-sizes",
+              "props": {
+                "width": 760,
+                "page": 2,
+                "total": 1284,
+                "pageSize": 25,
+                "pageSizes": [25, 50, 100]
+              }
+            }
+          ]
+        },
+        {
+          "id": "modes",
+          "title": "modes",
+          "cells": [
+            {
+              "id": "compact",
+              "props": {
+                "width": 320,
+                "page": 3,
+                "total": 240,
+                "pageSize": 20,
+                "compact": true
+              }
+            },
+            {
+              "id": "page-count",
+              "props": {
+                "width": 520,
+                "page": 3,
+                "pageCount": 12
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "width": 360,
+                "page": 1,
+                "total": 0,
+                "pageSize": 25
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states",
+          "cells": [
+            {
+              "id": "disabled",
+              "props": {
+                "width": 560,
+                "page": 4,
+                "total": 420,
+                "pageSize": 20,
+                "disabled": true
+              }
+            },
+            {
+              "id": "hover",
+              "state": "hover",
+              "props": {
+                "width": 560,
+                "page": 4,
+                "total": 420,
+                "pageSize": 20
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

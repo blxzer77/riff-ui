@@ -975,11 +975,7 @@ impl RenderOnce for ColorPickerPanel {
                     .child(
                         div()
                             .flex_none()
-                            .font_family(
-                                gpui_kit::component::Theme::global(cx)
-                                    .mono_font_family
-                                    .clone(),
-                            )
+                            .font_family(theme.font_mono.clone())
                             .text_size(px(12.))
                             .text_color(look.muted)
                             .child("#"),
@@ -991,11 +987,7 @@ impl RenderOnce for ColorPickerPanel {
                             .h_full()
                             .flex()
                             .items_center()
-                            .font_family(
-                                gpui_kit::component::Theme::global(cx)
-                                    .mono_font_family
-                                    .clone(),
-                            )
+                            .font_family(theme.font_mono.clone())
                             .text_size(px(12.))
                             .font_weight(FontWeight::MEDIUM)
                             .text_color(look.strong)
@@ -1340,9 +1332,7 @@ impl RenderOnce for ColorPicker {
         let on_open = self.on_open_change.clone();
         let on_open_k = self.on_open_change.clone();
 
-        let mono_font = gpui_kit::component::Theme::global(cx)
-            .mono_font_family
-            .clone();
+        let mono_font = theme.font_mono.clone();
 
         let mut trigger_btn = div()
             .id((self.id.clone(), "trigger"))
