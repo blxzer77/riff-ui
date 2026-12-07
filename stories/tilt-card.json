@@ -1,0 +1,80 @@
+{
+  "slug": "tilt-card",
+  "name": "Tilt Card",
+  "category": "Cards",
+  "description": "A card that tilts in 3D towards the pointer, with a soft glare that follows it and a smooth spring back",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States & glare",
+      "rows": [
+        {
+          "id": "membership",
+          "title": "membership",
+          "props": { "preset": "membership", "width": 320, "height": 200 },
+          "cells": [
+            { "id": "resting", "props": {} },
+            {
+              "id": "active-center",
+              "props": { "active": true, "pointer": { "x": 0.5, "y": 0.5 } }
+            },
+            {
+              "id": "active-angled",
+              "props": { "active": true, "pointer": { "x": 0.25, "y": 0.25 } }
+            },
+            {
+              "id": "no-glare",
+              "props": { "active": true, "glare": false, "pointer": { "x": 0.5, "y": 0.5 } }
+            },
+            { "id": "focus", "state": "focus", "props": {} }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radius",
+      "title": "Corner radius",
+      "rows": [
+        {
+          "id": "radii",
+          "title": "12 / 20 / 28",
+          "props": { "preset": "membership", "width": 280, "height": 176 },
+          "cells": [
+            { "id": "r-12", "props": { "radius": 12 } },
+            { "id": "r-20", "props": { "radius": 20 } },
+            { "id": "r-28", "props": { "radius": 28 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surfaces",
+      "title": "Light & dark surface",
+      "rows": [
+        {
+          "id": "showcase",
+          "title": "showcase",
+          "props": { "preset": "showcase", "width": 300, "height": 184 },
+          "cells": [
+            { "id": "resting", "props": {} },
+            {
+              "id": "glare-corner",
+              "props": { "active": true, "pointer": { "x": 0.75, "y": 0.28 } }
+            },
+            {
+              "id": "high-tilt",
+              "props": {
+                "active": true,
+                "maxTilt": 16,
+                "scale": 1.04,
+                "perspective": 700,
+                "pointer": { "x": 0.28, "y": 0.28 }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

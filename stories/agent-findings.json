@@ -1,0 +1,207 @@
+{
+  "slug": "agent-findings",
+  "name": "Agent Findings",
+  "category": "Agents",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Swarm states",
+      "rows": [
+        {
+          "id": "active",
+          "title": "Active",
+          "props": {
+            "now": 1760000000000,
+            "rows": 4,
+            "agents": [
+              {
+                "id": "sec",
+                "name": "Security",
+                "avatar": "claude",
+                "step": "Auditing token verification paths",
+                "done": 9,
+                "total": 14,
+                "status": "running"
+              },
+              {
+                "id": "perf",
+                "name": "Perf",
+                "avatar": "openai",
+                "step": "Profiling checkout SQL queries",
+                "done": 6,
+                "total": 10,
+                "status": "running"
+              },
+              {
+                "id": "types",
+                "name": "Type safety",
+                "avatar": "gemini",
+                "done": 12,
+                "total": 12
+              },
+              {
+                "id": "schema",
+                "name": "Schema lint",
+                "done": 4,
+                "total": 8,
+                "status": "failed"
+              }
+            ],
+            "findings": [
+              {
+                "id": "f1",
+                "agentId": "sec",
+                "title": "JWT audience claim not checked on webhook",
+                "severity": "critical",
+                "location": "src/auth/verify.ts:64",
+                "at": 1759999998000
+              },
+              {
+                "id": "f2",
+                "agentId": "perf",
+                "title": "N+1 query inside invoice line loader",
+                "severity": "warning",
+                "location": "src/billing/load.ts:118",
+                "at": 1759999962000
+              },
+              {
+                "id": "f3",
+                "agentId": "types",
+                "title": "Unchecked cast on Stripe metadata payload",
+                "severity": "warning",
+                "location": "src/billing/stripe.ts:42",
+                "at": 1759999760000
+              },
+              {
+                "id": "f4",
+                "agentId": "schema",
+                "title": "Nullable column added without default value",
+                "severity": "note",
+                "location": "migrations/042_vat.sql:9",
+                "at": 1759996400000
+              },
+              {
+                "id": "f5",
+                "agentId": "sec",
+                "title": "Permissive CORS origin in staging config",
+                "severity": "warning",
+                "location": "config/cors.json:14",
+                "at": 1759900000000
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "wide",
+              "props": {
+                "width": 640
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 420
+              }
+            }
+          ]
+        },
+        {
+          "id": "settled",
+          "title": "Settled",
+          "cells": [
+            {
+              "id": "done",
+              "props": {
+                "width": 640,
+                "title": "Pre-release audit",
+                "rows": 3,
+                "now": 1760000000000,
+                "agents": [
+                  {
+                    "id": "sec",
+                    "name": "Security",
+                    "avatar": "claude",
+                    "done": 14,
+                    "total": 14
+                  },
+                  {
+                    "id": "perf",
+                    "name": "Perf",
+                    "avatar": "openai",
+                    "done": 10,
+                    "total": 10
+                  },
+                  {
+                    "id": "docs",
+                    "name": "Docs check",
+                    "done": 6,
+                    "total": 6
+                  }
+                ],
+                "findings": [
+                  {
+                    "id": "s1",
+                    "agentId": "perf",
+                    "title": "Large inline SVG asset in pricing bundle",
+                    "severity": "warning",
+                    "location": "src/pages/pricing.tsx:21",
+                    "at": 1759999880000
+                  },
+                  {
+                    "id": "s2",
+                    "agentId": "docs",
+                    "title": "Deprecated flag still mentioned in CLI guide",
+                    "severity": "note",
+                    "location": "docs/cli.md:88",
+                    "at": 1759999400000
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "no-findings",
+              "props": {
+                "width": 640,
+                "now": 1760000000000,
+                "agents": [
+                  {
+                    "id": "sec",
+                    "name": "Security",
+                    "avatar": "claude",
+                    "step": "Scanning API handlers",
+                    "done": 3,
+                    "total": 12
+                  },
+                  {
+                    "id": "types",
+                    "name": "Type safety",
+                    "avatar": "gemini",
+                    "done": 8,
+                    "total": 8
+                  }
+                ],
+                "findings": []
+              }
+            },
+            {
+              "id": "no-agents",
+              "props": {
+                "width": 640,
+                "now": 1760000000000,
+                "agents": [],
+                "findings": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "agent-ledger",
+  "name": "Agent Ledger",
+  "category": "Agents",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Ledger states",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Wide",
+          "props": {
+            "agent": "Billing agent",
+            "now": 1760000000000,
+            "entries": [
+              {
+                "id": "deploy",
+                "action": "Deployed",
+                "target": "pricing-page",
+                "system": "Vercel",
+                "icon": "vercel",
+                "at": 1759999940000,
+                "detail": "Production build #418",
+                "reversible": true,
+                "dependsOn": ["pr"]
+              },
+              {
+                "id": "notify",
+                "action": "Posted summary",
+                "target": "#revops",
+                "system": "Slack",
+                "icon": "slack",
+                "at": 1759999820000,
+                "detail": "Sent to 24 channel members",
+                "reversible": false,
+                "dependsOn": ["price"]
+              },
+              {
+                "id": "pr",
+                "action": "Opened PR",
+                "target": "#842 Update tier limits",
+                "system": "GitHub",
+                "icon": "github",
+                "at": 1759999580000,
+                "detail": "3 files changed, +48 −12",
+                "reversible": true,
+                "dependsOn": ["price"]
+              },
+              {
+                "id": "deals",
+                "action": "Updated 14 deals",
+                "target": "Enterprise Q4",
+                "system": "HubSpot",
+                "icon": "hubspot",
+                "at": 1759999280000,
+                "change": ["$29/mo", "$39/mo"],
+                "reversible": true,
+                "dependsOn": ["price"]
+              },
+              {
+                "id": "price",
+                "action": "Updated price",
+                "target": "Pro plan",
+                "system": "Stripe",
+                "icon": "stripe",
+                "at": 1759998920000,
+                "change": ["$29/mo", "$39/mo"],
+                "reversible": true
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 640
+              }
+            },
+            {
+              "id": "point-at",
+              "props": {
+                "width": 640,
+                "pointAt": "price"
+              }
+            },
+            {
+              "id": "undone",
+              "props": {
+                "width": 640,
+                "undone": ["price", "deals"]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 420
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

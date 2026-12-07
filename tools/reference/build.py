@@ -256,6 +256,17 @@ def stage_component(slug, component, tmp):
             dest = tmp / "client-context.patched.js"
             dest.write_text(patched)
             return dest
+    if slug == "agent-queue":
+        src = component.read_text()
+        if "window.setTimeout" in src:
+            # Upstream riff-uiux AgentQueue destructures a `window` prop,
+            # shadowing global `window` in its useEffect timer hook.
+            patched = src.replace("window.setTimeout", "globalThis.setTimeout").replace(
+                "window.clearTimeout", "globalThis.clearTimeout"
+            )
+            dest = tmp / "agent-queue.patched.js"
+            dest.write_text(patched)
+            return dest
     return component
 
 

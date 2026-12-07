@@ -1,0 +1,327 @@
+{
+  "slug": "memory-graph",
+  "name": "Memory Graph",
+  "category": "Agents",
+  "description": "Radial agent memory and tool graph with live recalling/using states, rounded orthogonal connectors, overflow cards, outdated/disabled items, and responsive narrow stacking",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Full ring, active recalling/using & overflow",
+      "rows": [
+        {
+          "id": "ring",
+          "title": "Default & active",
+          "props": {
+            "width": 760,
+            "now": 1731614400000,
+            "title": "Workspace memory",
+            "agent": {
+              "id": "atlas",
+              "name": "Atlas",
+              "subtitle": "Product strategist"
+            },
+            "memories": [
+              {
+                "id": "m1",
+                "text": "Annual plans get 20% discount",
+                "source": "Q4 Pricing deck",
+                "tag": "Pricing",
+                "via": "notion",
+                "artifact": { "name": "pricing-2025.xlsx" },
+                "learned": 1731182400000,
+                "used": 1731603600000,
+                "related": ["m2"]
+              },
+              {
+                "id": "m2",
+                "text": "Checkout requires idempotency keys",
+                "source": "GitHub PR #418",
+                "tag": "API",
+                "via": "github",
+                "artifact": { "name": "checkout-spec.md" },
+                "learned": 1731441600000,
+                "used": 1731613680000,
+                "related": ["m1"]
+              },
+              {
+                "id": "m3",
+                "text": "Use Inter Medium on all headings",
+                "source": "Design tokens",
+                "tag": "Design",
+                "via": "figma",
+                "artifact": { "name": "riff-tokens.fig" },
+                "learned": 1730836800000,
+                "used": 1731528000000
+              },
+              {
+                "id": "m4",
+                "text": "Enterprise MSA caps liability at 12mo",
+                "source": "Legal review",
+                "tag": "Legal",
+                "artifact": { "name": "msa-template.pdf" },
+                "learned": 1731182400000
+              },
+              {
+                "id": "m5",
+                "text": "Release sync every Tuesday 10am",
+                "source": "Team calendar",
+                "tag": "Ops",
+                "artifact": { "name": "Weekly Release Sync", "kind": "calendar" },
+                "learned": 1731441600000
+              },
+              {
+                "id": "m6",
+                "text": "EU invoices require VAT ID line",
+                "source": "Finance thread",
+                "tag": "Billing",
+                "via": "slack",
+                "artifact": { "name": "Re: EU VAT rollout", "kind": "mail" },
+                "learned": 1731441600000
+              }
+            ],
+            "tools": [
+              {
+                "id": "github",
+                "name": "GitHub",
+                "logo": "github",
+                "access": "Read & write",
+                "scope": "riff-org/*",
+                "calls": 42,
+                "used": 1731613680000
+              },
+              {
+                "id": "notion",
+                "name": "Notion",
+                "logo": "notion",
+                "access": "Read only",
+                "scope": "Product wiki",
+                "calls": 19,
+                "used": 1731603600000
+              },
+              {
+                "id": "figma",
+                "name": "Figma",
+                "logo": "figma",
+                "access": "Read only",
+                "scope": "Design system",
+                "calls": 7,
+                "used": 1731528000000
+              },
+              {
+                "id": "slack",
+                "name": "Slack",
+                "logo": "slack",
+                "access": "Post summaries",
+                "scope": "#launches",
+                "calls": 11,
+                "used": 1731441600000
+              }
+            ]
+          },
+          "cells": [
+            { "id": "default", "props": {} },
+            {
+              "id": "active",
+              "props": {
+                "using": ["github"],
+                "recalling": ["m2", "m3"]
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "Overflow & states",
+          "props": {
+            "width": 760,
+            "now": 1731614400000,
+            "agent": {
+              "id": "atlas",
+              "name": "Atlas"
+            }
+          },
+          "cells": [
+            {
+              "id": "overflow",
+              "props": {
+                "title": "Overflow ring",
+                "using": ["github"],
+                "memories": [
+                  {
+                    "id": "o1",
+                    "text": "Annual plans get 20% discount",
+                    "source": "Pricing sheet",
+                    "artifact": { "name": "pricing.xlsx" }
+                  },
+                  {
+                    "id": "o2",
+                    "text": "Checkout needs idempotency keys",
+                    "source": "PR #418",
+                    "artifact": { "name": "spec.md" }
+                  },
+                  {
+                    "id": "o3",
+                    "text": "Export cohorts as UTF-8 CSV",
+                    "source": "Analytics",
+                    "artifact": { "name": "cohorts.csv" }
+                  },
+                  {
+                    "id": "o4",
+                    "text": "Contract clause 4.2 signed",
+                    "source": "Legal",
+                    "artifact": { "name": "contract.docx" }
+                  },
+                  {
+                    "id": "o5",
+                    "text": "Use 10px radius on cards",
+                    "source": "Figma",
+                    "artifact": { "name": "tokens.fig" }
+                  },
+                  {
+                    "id": "o6",
+                    "text": "Archive logs after 90 days",
+                    "source": "Infra",
+                    "artifact": { "name": "retention.pdf" }
+                  },
+                  {
+                    "id": "o7",
+                    "text": "Escalate P0 alerts in 5 min",
+                    "source": "On-call",
+                    "artifact": { "name": "#incidents", "kind": "chat" }
+                  },
+                  {
+                    "id": "o8",
+                    "text": "Staging URLs expire in 72h",
+                    "source": "Deploy docs",
+                    "artifact": { "name": "preview-guide", "kind": "link" }
+                  }
+                ],
+                "tools": [
+                  { "id": "github", "name": "GitHub", "logo": "github", "access": "Read & write", "calls": 42, "used": 1731613680000 },
+                  { "id": "notion", "name": "Notion", "logo": "notion", "access": "Read only", "calls": 19, "used": 1731603600000 },
+                  { "id": "linear", "name": "Linear", "logo": "linear", "access": "Issues", "calls": 28, "used": 1731603600000 },
+                  { "id": "figma", "name": "Figma", "logo": "figma", "access": "Read only", "calls": 7, "used": 1731528000000 },
+                  { "id": "slack", "name": "Slack", "logo": "slack", "access": "Post", "calls": 11, "used": 1731528000000 },
+                  { "id": "stripe", "name": "Stripe", "logo": "stripe", "access": "Read only", "calls": 5, "used": 1731441600000 },
+                  { "id": "vercel", "name": "Vercel", "logo": "vercel", "access": "Deployments", "calls": 14, "used": 1731441600000 }
+                ]
+              }
+            },
+            {
+              "id": "outdated-disabled",
+              "props": {
+                "title": "Outdated & disabled",
+                "memories": [
+                  {
+                    "id": "u1",
+                    "text": "Q4 seat price is $29/mo",
+                    "source": "Updated pricing",
+                    "replaces": "u2",
+                    "artifact": { "name": "q4-pricing.xlsx" }
+                  },
+                  {
+                    "id": "u2",
+                    "text": "Q3 seat price was $24/mo",
+                    "source": "Archived deck",
+                    "outdated": true,
+                    "artifact": { "name": "q3-pricing.pdf" }
+                  },
+                  {
+                    "id": "u3",
+                    "text": "Auto-merge dependabot PRs",
+                    "source": "Paused rule",
+                    "disabled": true,
+                    "artifact": { "name": "ci.yml", "kind": "code" }
+                  }
+                ],
+                "tools": [
+                  { "id": "github", "name": "GitHub", "logo": "github", "access": "Read & write", "calls": 18, "used": 1731603600000 },
+                  { "id": "jira", "name": "Jira", "logo": "jira", "access": "Read only", "disabled": true, "calls": 3, "used": 1731182400000 }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Empty state & narrow stacked",
+      "rows": [
+        {
+          "id": "compact",
+          "title": "Empty & narrow",
+          "props": {
+            "now": 1731614400000
+          },
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 760,
+                "title": "Fresh agent",
+                "agent": {
+                  "id": "nova",
+                  "name": "Nova"
+                },
+                "memories": [],
+                "tools": []
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 480,
+                "title": "Compact workspace",
+                "agent": {
+                  "id": "atlas",
+                  "name": "Atlas",
+                  "subtitle": "Product strategist"
+                },
+                "using": ["github"],
+                "recalling": ["n1"],
+                "memories": [
+                  {
+                    "id": "n1",
+                    "text": "Checkout requires idempotency keys",
+                    "source": "GitHub PR #418",
+                    "via": "github",
+                    "artifact": { "name": "checkout-spec.md" }
+                  },
+                  {
+                    "id": "n2",
+                    "text": "Annual plans get 20% discount",
+                    "source": "Pricing sheet",
+                    "via": "notion",
+                    "artifact": { "name": "pricing-2025.xlsx" }
+                  }
+                ],
+                "tools": [
+                  {
+                    "id": "github",
+                    "name": "GitHub",
+                    "logo": "github",
+                    "access": "Read & write",
+                    "scope": "riff-org/*",
+                    "calls": 42,
+                    "used": 1731613680000
+                  },
+                  {
+                    "id": "notion",
+                    "name": "Notion",
+                    "logo": "notion",
+                    "access": "Read only",
+                    "scope": "Product wiki",
+                    "calls": 19,
+                    "used": 1731603600000
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

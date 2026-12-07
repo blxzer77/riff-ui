@@ -1,0 +1,76 @@
+{
+  "slug": "integration-flow",
+  "name": "Integration Flow",
+  "category": "Product Scenes",
+  "description": "Integration pills rotating along a dashed arc, each beaming its data into a central analysis hub.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "scenes",
+      "title": "Integration flow scenes",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default (720px)",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 720
+              }
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "title": "Custom items (720px)",
+          "cells": [
+            {
+              "id": "custom",
+              "props": {
+                "width": 720,
+                "items": [
+                  {
+                    "name": "GitHub",
+                    "icon": "github",
+                    "mono": true
+                  },
+                  {
+                    "name": "Notion",
+                    "icon": "notion",
+                    "mono": true
+                  },
+                  {
+                    "name": "HubSpot",
+                    "icon": "hubspot"
+                  },
+                  {
+                    "name": "Stripe",
+                    "icon": "stripe"
+                  },
+                  {
+                    "name": "Linear",
+                    "icon": "linear",
+                    "title": "Webhook"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "compact",
+          "title": "Compact (440px)",
+          "cells": [
+            {
+              "id": "compact",
+              "props": {
+                "width": 440
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

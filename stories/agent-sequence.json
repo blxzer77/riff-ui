@@ -1,0 +1,253 @@
+{
+  "slug": "agent-sequence",
+  "name": "Agent Sequence",
+  "category": "Agents",
+  "description": "Sequence diagram of an agent run showing lifelines, activation bars, parallel and retry frames, calls, replies, and detail cards.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "runs",
+      "title": "Sequence runs",
+      "rows": [
+        {
+          "id": "primary",
+          "title": "Complete & live waiting",
+          "cells": [
+            {
+              "id": "complete-run",
+              "props": {
+                "width": 760,
+                "title": "Ship webhook migration",
+                "running": false,
+                "participants": [
+                  {
+                    "id": "you",
+                    "name": "You",
+                    "kind": "person",
+                    "description": "Requested the Stripe webhook migration."
+                  },
+                  {
+                    "id": "lead",
+                    "name": "Lead",
+                    "kind": "agent",
+                    "model": "claude-opus-4",
+                    "description": "Plans tasks and delegates to specialist agents."
+                  },
+                  {
+                    "id": "researcher",
+                    "name": "Researcher",
+                    "kind": "agent",
+                    "model": "claude-sonnet-4",
+                    "description": "Scans handlers and contract fixtures."
+                  },
+                  {
+                    "id": "coder",
+                    "name": "Coder",
+                    "kind": "agent",
+                    "model": "claude-sonnet-4",
+                    "description": "Implements code edits and runs tests."
+                  },
+                  {
+                    "id": "github",
+                    "name": "GitHub",
+                    "kind": "tool",
+                    "logo": "github",
+                    "description": "Repository pull requests and checks."
+                  }
+                ],
+                "messages": [
+                  {
+                    "id": "m1",
+                    "from": "you",
+                    "to": "lead",
+                    "label": "Migrate Stripe webhooks",
+                    "at": 0
+                  },
+                  {
+                    "id": "m2",
+                    "from": "lead",
+                    "to": "lead",
+                    "label": "Draft rollout plan",
+                    "at": 1200
+                  },
+                  {
+                    "id": "m3",
+                    "from": "lead",
+                    "to": "researcher",
+                    "label": "Audit webhook handlers",
+                    "frame": "par",
+                    "at": 2400
+                  },
+                  {
+                    "id": "m4",
+                    "from": "lead",
+                    "to": "github",
+                    "label": "List open PRs",
+                    "frame": "par",
+                    "at": 2600
+                  },
+                  {
+                    "id": "m5",
+                    "from": "github",
+                    "to": "lead",
+                    "label": "3 open PRs",
+                    "kind": "reply",
+                    "reply_to": "m4",
+                    "frame": "par",
+                    "at": 4100
+                  },
+                  {
+                    "id": "m6",
+                    "from": "researcher",
+                    "to": "lead",
+                    "label": "4 handlers mapped",
+                    "kind": "reply",
+                    "reply_to": "m3",
+                    "frame": "par",
+                    "at": 6800
+                  },
+                  {
+                    "id": "m7",
+                    "from": "lead",
+                    "to": "coder",
+                    "label": "Patch signature check",
+                    "frame": "retry",
+                    "at": 8200
+                  },
+                  {
+                    "id": "m8",
+                    "from": "coder",
+                    "to": "lead",
+                    "label": "Replay fixture failed",
+                    "kind": "reply",
+                    "reply_to": "m7",
+                    "status": "failed",
+                    "frame": "retry",
+                    "detail": "AssertionError: missing legacy HMAC fallback header",
+                    "at": 14900
+                  },
+                  {
+                    "id": "m9",
+                    "from": "lead",
+                    "to": "coder",
+                    "label": "Keep v1 header fallback",
+                    "frame": "retry",
+                    "at": 16500
+                  },
+                  {
+                    "id": "m10",
+                    "from": "lead",
+                    "to": "you",
+                    "label": "PR #214 ready for review",
+                    "kind": "reply",
+                    "reply_to": "m1",
+                    "at": 24800
+                  }
+                ]
+              }
+            },
+            {
+              "id": "live-waiting",
+              "props": {
+                "width": 640,
+                "title": "Deploy staging release",
+                "running": true,
+                "participants": [
+                  {
+                    "id": "you",
+                    "name": "You",
+                    "kind": "person"
+                  },
+                  {
+                    "id": "lead",
+                    "name": "Lead",
+                    "kind": "agent",
+                    "model": "claude-opus-4"
+                  },
+                  {
+                    "id": "researcher",
+                    "name": "Researcher",
+                    "kind": "agent",
+                    "model": "claude-sonnet-4"
+                  },
+                  {
+                    "id": "github",
+                    "name": "GitHub",
+                    "kind": "tool",
+                    "logo": "github"
+                  }
+                ],
+                "messages": [
+                  {
+                    "id": "w1",
+                    "from": "you",
+                    "to": "lead",
+                    "label": "Cut v2.8 staging release",
+                    "at": 0
+                  },
+                  {
+                    "id": "w2",
+                    "from": "lead",
+                    "to": "researcher",
+                    "label": "Verify migration order",
+                    "at": 1800
+                  },
+                  {
+                    "id": "w3",
+                    "from": "lead",
+                    "to": "github",
+                    "label": "Check CI matrix",
+                    "at": 2400
+                  },
+                  {
+                    "id": "w4",
+                    "from": "lead",
+                    "to": "you",
+                    "label": "Approve schema lock?",
+                    "status": "waiting",
+                    "detail": "Migration 042 alters billing_invoices index.",
+                    "at": 6200
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty & no times",
+          "cells": [
+            {
+              "id": "empty-and-no-times",
+              "props": {
+                "width": 560,
+                "title": "Idle session",
+                "running": false,
+                "times": false,
+                "participants": [
+                  {
+                    "id": "you",
+                    "name": "You",
+                    "kind": "person"
+                  },
+                  {
+                    "id": "lead",
+                    "name": "Lead",
+                    "kind": "agent"
+                  },
+                  {
+                    "id": "vercel",
+                    "name": "Vercel",
+                    "kind": "tool",
+                    "logo": "vercel"
+                  }
+                ],
+                "messages": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

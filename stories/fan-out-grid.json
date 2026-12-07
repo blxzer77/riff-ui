@@ -1,0 +1,177 @@
+{
+  "slug": "fan-out-grid",
+  "name": "Fan-out Grid",
+  "category": "Agents",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Execution states",
+      "rows": [
+        {
+          "id": "in-progress",
+          "title": "In progress",
+          "props": {
+            "job": "Enrich Q4 leads",
+            "workers": 8,
+            "now": 28400,
+            "retry": true,
+            "tasks": [
+              { "id": "t01", "label": "acme.io", "status": "done", "worker": "w-01", "start": 0, "end": 4100, "cost": 0.012, "result": "420 employees · Series B" },
+              { "id": "t02", "label": "linear.app", "status": "done", "worker": "w-02", "start": 0, "end": 3600, "cost": 0.011, "result": "85 employees · Series B" },
+              { "id": "t03", "label": "vercel.com", "status": "done", "worker": "w-03", "start": 0, "end": 4800, "cost": 0.015, "result": "640 employees · Series E" },
+              { "id": "t04", "label": "stripe.com", "status": "done", "worker": "w-04", "start": 0, "end": 5200, "cost": 0.018, "result": "8,000 employees · Private" },
+              { "id": "t05", "label": "raycast.com", "status": "done", "worker": "w-05", "start": 0, "end": 3400, "cost": 0.010, "result": "42 employees · Series A" },
+              { "id": "t06", "label": "figma.com", "status": "done", "worker": "w-06", "start": 0, "end": 4400, "cost": 0.014, "result": "1,400 employees · Public" },
+              { "id": "t07", "label": "notion.so", "status": "done", "worker": "w-07", "start": 0, "end": 4900, "cost": 0.016, "result": "800 employees · Series C" },
+              { "id": "t08", "label": "loom.com", "status": "done", "worker": "w-08", "start": 0, "end": 3900, "cost": 0.011, "result": "290 employees · Acquired" },
+              { "id": "t09", "label": "retool.com", "status": "done", "worker": "w-01", "start": 4100, "end": 8300, "cost": 0.013, "result": "410 employees · Series C" },
+              { "id": "t10", "label": "supabase.com", "status": "done", "worker": "w-02", "start": 3600, "end": 7900, "cost": 0.012, "result": "130 employees · Series C" },
+              { "id": "t11", "label": "planetscale.com", "status": "failed", "worker": "w-03", "start": 4800, "end": 11200, "cost": 0.009, "attempts": 3, "error": "HTTP 429 rate limited" },
+              { "id": "t12", "label": "posthog.com", "status": "done", "worker": "w-04", "start": 5200, "end": 9100, "cost": 0.011, "result": "75 employees · Series B" },
+              { "id": "t13", "label": "clerk.com", "status": "done", "worker": "w-05", "start": 3400, "end": 7200, "cost": 0.010, "result": "95 employees · Series B" },
+              { "id": "t14", "label": "resend.com", "status": "done", "worker": "w-06", "start": 4400, "end": 8100, "cost": 0.009, "result": "28 employees · Seed" },
+              { "id": "t15", "label": "fly.io", "status": "done", "worker": "w-07", "start": 4900, "end": 9600, "cost": 0.013, "result": "110 employees · Series C" },
+              { "id": "t16", "label": "railway.app", "status": "done", "worker": "w-08", "start": 3900, "end": 8400, "cost": 0.011, "result": "48 employees · Series A" },
+              { "id": "t17", "label": "neon.tech", "status": "done", "worker": "w-01", "start": 8300, "end": 12900, "cost": 0.014, "result": "120 employees · Series B" },
+              { "id": "t18", "label": "turso.tech", "status": "done", "worker": "w-02", "start": 7900, "end": 11800, "cost": 0.010, "result": "24 employees · Seed" },
+              { "id": "t19", "label": "upstash.com", "status": "done", "worker": "w-04", "start": 9100, "end": 13400, "cost": 0.011, "result": "36 employees · Series A" },
+              { "id": "t20", "label": "modal.com", "status": "done", "worker": "w-05", "start": 7200, "end": 11500, "cost": 0.013, "result": "55 employees · Series A" },
+              { "id": "t21", "label": "trigger.dev", "status": "done", "worker": "w-06", "start": 8100, "end": 12600, "cost": 0.011, "result": "19 employees · Seed" },
+              { "id": "t22", "label": "inngest.com", "status": "failed", "worker": "w-07", "start": 9600, "end": 16100, "cost": 0.008, "attempts": 3, "error": "DNS timeout after 6s" },
+              { "id": "t23", "label": "temporal.io", "status": "done", "worker": "w-08", "start": 8400, "end": 13200, "cost": 0.015, "result": "280 employees · Series B" },
+              { "id": "t24", "label": "convex.dev", "status": "done", "worker": "w-03", "start": 11200, "end": 15400, "cost": 0.012, "result": "38 employees · Series A" },
+              { "id": "t25", "label": "liveblocks.io", "status": "done", "worker": "w-01", "start": 12900, "end": 17300, "cost": 0.011, "result": "26 employees · Seed" },
+              { "id": "t26", "label": "partykit.io", "status": "done", "worker": "w-02", "start": 11800, "end": 16200, "cost": 0.010, "result": "14 employees · Acquired" },
+              { "id": "t27", "label": "deno.com", "status": "done", "worker": "w-04", "start": 13400, "end": 17900, "cost": 0.013, "result": "40 employees · Series A" },
+              { "id": "t28", "label": "bun.sh", "status": "done", "worker": "w-05", "start": 11500, "end": 15900, "cost": 0.012, "result": "22 employees · Seed" },
+              { "id": "t29", "label": "astral.sh", "status": "done", "worker": "w-06", "start": 12600, "end": 17100, "cost": 0.011, "result": "18 employees · Seed" },
+              { "id": "t30", "label": "biomejs.dev", "status": "done", "worker": "w-08", "start": 13200, "end": 17600, "cost": 0.009, "result": "Open source · Maintainers" },
+              { "id": "t31", "label": "zed.dev", "status": "done", "worker": "w-03", "start": 15400, "end": 20100, "cost": 0.014, "result": "34 employees · Series A" },
+              { "id": "t32", "label": "warp.dev", "status": "done", "worker": "w-07", "start": 16100, "end": 20800, "cost": 0.013, "result": "65 employees · Series B" },
+              { "id": "t33", "label": "cursor.com", "status": "done", "worker": "w-01", "start": 17300, "end": 21900, "cost": 0.016, "result": "90 employees · Series B" },
+              { "id": "t34", "label": "v0.dev", "status": "done", "worker": "w-02", "start": 16200, "end": 21100, "cost": 0.012, "result": "Product · Vercel" },
+              { "id": "t35", "label": "mintlify.com", "status": "done", "worker": "w-04", "start": 17900, "end": 22400, "cost": 0.010, "result": "32 employees · Series A" },
+              { "id": "t36", "label": "fern.build", "status": "failed", "worker": "w-05", "start": 15900, "end": 22900, "cost": 0.007, "attempts": 3, "error": "TLS handshake failed" },
+              { "id": "t37", "label": "stainless.com", "status": "done", "worker": "w-06", "start": 17100, "end": 21600, "cost": 0.011, "result": "29 employees · Series A" },
+              { "id": "t38", "label": "speakeasy.com", "status": "done", "worker": "w-08", "start": 17600, "end": 22100, "cost": 0.011, "result": "35 employees · Series A" },
+              { "id": "t39", "label": "scalar.com", "status": "done", "worker": "w-03", "start": 20100, "end": 24400, "cost": 0.009, "result": "16 employees · Seed" },
+              { "id": "t40", "label": "dub.co", "status": "done", "worker": "w-07", "start": 20800, "end": 25100, "cost": 0.010, "result": "12 employees · Seed" },
+              { "id": "t41", "label": "cal.com", "status": "done", "worker": "w-01", "start": 21900, "end": 26100, "cost": 0.012, "result": "46 employees · Series A" },
+              { "id": "t42", "label": "attio.com", "status": "done", "worker": "w-02", "start": 21100, "end": 25400, "cost": 0.013, "result": "110 employees · Series B" },
+              { "id": "t43", "label": "plain.com", "status": "done", "worker": "w-04", "start": 22400, "end": 26600, "cost": 0.011, "result": "38 employees · Series A" },
+              { "id": "t44", "label": "pylon.com", "status": "done", "worker": "w-06", "start": 21600, "end": 25900, "cost": 0.012, "result": "52 employees · Series A" },
+              { "id": "t45", "label": "knock.app", "status": "done", "worker": "w-08", "start": 22100, "end": 26300, "cost": 0.011, "result": "31 employees · Series A" },
+              { "id": "t46", "label": "novu.co", "status": "retrying", "worker": "w-03", "start": 24400, "cost": 0.006, "attempts": 2, "error": "Retrying after 503" },
+              { "id": "t47", "label": "workos.com", "status": "retrying", "worker": "w-07", "start": 25100, "cost": 0.006, "attempts": 2, "error": "Backoff 1.5s" },
+              { "id": "t48", "label": "stytch.com", "status": "retrying", "worker": "w-05", "start": 22900, "cost": 0.005, "attempts": 2, "error": "Connection reset" },
+              { "id": "t49", "label": "descope.com", "status": "running", "worker": "w-01", "start": 26100, "cost": 0.004 },
+              { "id": "t50", "label": "kinde.com", "status": "running", "worker": "w-02", "start": 25400, "cost": 0.004 },
+              { "id": "t51", "label": "unkey.com", "status": "running", "worker": "w-04", "start": 26600, "cost": 0.003 },
+              { "id": "t52", "label": "zuplo.com", "status": "running", "worker": "w-06", "start": 25900, "cost": 0.004 },
+              { "id": "t53", "label": "tigrisdata.com", "status": "running", "worker": "w-08", "start": 26300, "cost": 0.003 },
+              { "id": "t54", "label": "turbot.com", "status": "running", "worker": "w-03", "start": 27000, "cost": 0.002 },
+              { "id": "t55", "label": "tinybird.co", "status": "queued" },
+              { "id": "t56", "label": "clickhouse.com", "status": "queued" },
+              { "id": "t57", "label": "motherduck.com", "status": "queued" },
+              { "id": "t58", "label": "duckdb.org", "status": "queued" },
+              { "id": "t59", "label": "hex.tech", "status": "queued" },
+              { "id": "t60", "label": "omni.co", "status": "queued" },
+              { "id": "t61", "label": "evidence.dev", "status": "queued" },
+              { "id": "t62", "label": "metabase.com", "status": "queued" },
+              { "id": "t63", "label": "lightdash.com", "status": "queued" },
+              { "id": "t64", "label": "cube.dev", "status": "queued" },
+              { "id": "t65", "label": "airbyte.com", "status": "queued" },
+              { "id": "t66", "label": "fivetran.com", "status": "queued" },
+              { "id": "t67", "label": "dagster.io", "status": "queued" },
+              { "id": "t68", "label": "prefect.io", "status": "queued" },
+              { "id": "t69", "label": "dbt.com", "status": "queued" },
+              { "id": "t70", "label": "sqlmesh.com", "status": "queued" },
+              { "id": "t71", "label": "polars.rs", "status": "queued" },
+              { "id": "t72", "label": "lancedb.com", "status": "queued" }
+            ]
+          },
+          "cells": [
+            {
+              "id": "wide",
+              "props": {
+                "width": 640
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 420
+              }
+            }
+          ]
+        },
+        {
+          "id": "finished",
+          "title": "Finished",
+          "cells": [
+            {
+              "id": "wide",
+              "props": {
+                "width": 640,
+                "job": "Enrich Q4 leads",
+                "workers": 8,
+                "now": 34200,
+                "tasks": [
+                  { "id": "f01", "label": "acme.io", "status": "done", "worker": "w-01", "start": 0, "end": 4100, "cost": 0.012, "result": "420 employees" },
+                  { "id": "f02", "label": "linear.app", "status": "done", "worker": "w-02", "start": 0, "end": 3600, "cost": 0.011, "result": "85 employees" },
+                  { "id": "f03", "label": "vercel.com", "status": "done", "worker": "w-03", "start": 0, "end": 4800, "cost": 0.015, "result": "640 employees" },
+                  { "id": "f04", "label": "stripe.com", "status": "done", "worker": "w-04", "start": 0, "end": 5200, "cost": 0.018, "result": "8,000 employees" },
+                  { "id": "f05", "label": "raycast.com", "status": "done", "worker": "w-05", "start": 0, "end": 3400, "cost": 0.010, "result": "42 employees" },
+                  { "id": "f06", "label": "figma.com", "status": "done", "worker": "w-06", "start": 0, "end": 4400, "cost": 0.014, "result": "1,400 employees" },
+                  { "id": "f07", "label": "notion.so", "status": "done", "worker": "w-07", "start": 0, "end": 4900, "cost": 0.016, "result": "800 employees" },
+                  { "id": "f08", "label": "loom.com", "status": "done", "worker": "w-08", "start": 0, "end": 3900, "cost": 0.011, "result": "290 employees" },
+                  { "id": "f09", "label": "retool.com", "status": "done", "worker": "w-01", "start": 4100, "end": 8300, "cost": 0.013, "result": "410 employees" },
+                  { "id": "f10", "label": "supabase.com", "status": "done", "worker": "w-02", "start": 3600, "end": 7900, "cost": 0.012, "result": "130 employees" },
+                  { "id": "f11", "label": "posthog.com", "status": "done", "worker": "w-03", "start": 4800, "end": 9100, "cost": 0.011, "result": "75 employees" },
+                  { "id": "f12", "label": "clerk.com", "status": "done", "worker": "w-04", "start": 5200, "end": 9400, "cost": 0.010, "result": "95 employees" },
+                  { "id": "f13", "label": "resend.com", "status": "done", "worker": "w-05", "start": 3400, "end": 7500, "cost": 0.009, "result": "28 employees" },
+                  { "id": "f14", "label": "fly.io", "status": "done", "worker": "w-06", "start": 4400, "end": 9100, "cost": 0.013, "result": "110 employees" },
+                  { "id": "f15", "label": "railway.app", "status": "done", "worker": "w-07", "start": 4900, "end": 9600, "cost": 0.011, "result": "48 employees" },
+                  { "id": "f16", "label": "neon.tech", "status": "done", "worker": "w-08", "start": 3900, "end": 8800, "cost": 0.014, "result": "120 employees" },
+                  { "id": "f17", "label": "turso.tech", "status": "done", "worker": "w-01", "start": 8300, "end": 12400, "cost": 0.010, "result": "24 employees" },
+                  { "id": "f18", "label": "upstash.com", "status": "done", "worker": "w-02", "start": 7900, "end": 12100, "cost": 0.011, "result": "36 employees" },
+                  { "id": "f19", "label": "modal.com", "status": "done", "worker": "w-03", "start": 9100, "end": 13600, "cost": 0.013, "result": "55 employees" },
+                  { "id": "f20", "label": "trigger.dev", "status": "done", "worker": "w-04", "start": 9400, "end": 13800, "cost": 0.011, "result": "19 employees" },
+                  { "id": "f21", "label": "temporal.io", "status": "done", "worker": "w-05", "start": 7500, "end": 12300, "cost": 0.015, "result": "280 employees" },
+                  { "id": "f22", "label": "convex.dev", "status": "done", "worker": "w-06", "start": 9100, "end": 13400, "cost": 0.012, "result": "38 employees" },
+                  { "id": "f23", "label": "liveblocks.io", "status": "done", "worker": "w-07", "start": 9600, "end": 14100, "cost": 0.011, "result": "26 employees" },
+                  { "id": "f24", "label": "deno.com", "status": "done", "worker": "w-08", "start": 8800, "end": 13500, "cost": 0.013, "result": "40 employees" },
+                  { "id": "f25", "label": "bun.sh", "status": "done", "worker": "w-01", "start": 12400, "end": 16800, "cost": 0.012, "result": "22 employees" },
+                  { "id": "f26", "label": "astral.sh", "status": "done", "worker": "w-02", "start": 12100, "end": 16500, "cost": 0.011, "result": "18 employees" },
+                  { "id": "f27", "label": "zed.dev", "status": "done", "worker": "w-03", "start": 13600, "end": 18200, "cost": 0.014, "result": "34 employees" },
+                  { "id": "f28", "label": "warp.dev", "status": "done", "worker": "w-04", "start": 13800, "end": 18500, "cost": 0.013, "result": "65 employees" },
+                  { "id": "f29", "label": "cursor.com", "status": "done", "worker": "w-05", "start": 12300, "end": 17100, "cost": 0.016, "result": "90 employees" },
+                  { "id": "f30", "label": "mintlify.com", "status": "done", "worker": "w-06", "start": 13400, "end": 17900, "cost": 0.010, "result": "32 employees" },
+                  { "id": "f31", "label": "stainless.com", "status": "done", "worker": "w-07", "start": 14100, "end": 18600, "cost": 0.011, "result": "29 employees" },
+                  { "id": "f32", "label": "speakeasy.com", "status": "done", "worker": "w-08", "start": 13500, "end": 18000, "cost": 0.011, "result": "35 employees" },
+                  { "id": "f33", "label": "scalar.com", "status": "done", "worker": "w-01", "start": 16800, "end": 21200, "cost": 0.009, "result": "16 employees" },
+                  { "id": "f34", "label": "dub.co", "status": "done", "worker": "w-02", "start": 16500, "end": 20900, "cost": 0.010, "result": "12 employees" },
+                  { "id": "f35", "label": "cal.com", "status": "done", "worker": "w-03", "start": 18200, "end": 22700, "cost": 0.012, "result": "46 employees" },
+                  { "id": "f36", "label": "attio.com", "status": "done", "worker": "w-04", "start": 18500, "end": 23100, "cost": 0.013, "result": "110 employees" },
+                  { "id": "f37", "label": "plain.com", "status": "done", "worker": "w-05", "start": 17100, "end": 21600, "cost": 0.011, "result": "38 employees" },
+                  { "id": "f38", "label": "pylon.com", "status": "done", "worker": "w-06", "start": 17900, "end": 22500, "cost": 0.012, "result": "52 employees" },
+                  { "id": "f39", "label": "knock.app", "status": "done", "worker": "w-07", "start": 18600, "end": 23200, "cost": 0.011, "result": "31 employees" },
+                  { "id": "f40", "label": "workos.com", "status": "done", "worker": "w-08", "start": 18000, "end": 22600, "cost": 0.014, "result": "135 employees" },
+                  { "id": "f41", "label": "stytch.com", "status": "done", "worker": "w-01", "start": 21200, "end": 25900, "cost": 0.012, "result": "92 employees" },
+                  { "id": "f42", "label": "descope.com", "status": "done", "worker": "w-02", "start": 20900, "end": 25500, "cost": 0.011, "result": "64 employees" },
+                  { "id": "f43", "label": "kinde.com", "status": "done", "worker": "w-03", "start": 22700, "end": 27400, "cost": 0.010, "result": "48 employees" },
+                  { "id": "f44", "label": "unkey.com", "status": "done", "worker": "w-04", "start": 23100, "end": 27800, "cost": 0.009, "result": "14 employees" },
+                  { "id": "f45", "label": "zuplo.com", "status": "done", "worker": "w-05", "start": 21600, "end": 26300, "cost": 0.011, "result": "27 employees" },
+                  { "id": "f46", "label": "tinybird.co", "status": "done", "worker": "w-06", "start": 22500, "end": 27100, "cost": 0.013, "result": "74 employees" },
+                  { "id": "f47", "label": "clickhouse.com", "status": "done", "worker": "w-07", "start": 23200, "end": 28400, "cost": 0.016, "result": "310 employees" },
+                  { "id": "f48", "label": "motherduck.com", "status": "done", "worker": "w-08", "start": 22600, "end": 27900, "cost": 0.014, "result": "62 employees" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

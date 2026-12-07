@@ -1,0 +1,56 @@
+{
+  "slug": "glow-keyboard",
+  "name": "Glow Keyboard",
+  "category": "Product Scenes",
+  "description": "Floating glass AI chat composer above an interactive ISO-DE QWERTZ glass keyboard and a morphing gradient floor.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "scenes",
+      "title": "Glow keyboard scenes",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default (720px)",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 720
+              }
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "title": "Custom placeholder (720px)",
+          "cells": [
+            {
+              "id": "custom",
+              "props": {
+                "width": 720,
+                "placeholder": "Search docs or run a command...",
+                "prompts": [
+                  "Summarize Q3 roadmap",
+                  "Draft release notes"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "compact",
+          "title": "Compact (480px)",
+          "cells": [
+            {
+              "id": "compact",
+              "props": {
+                "width": 480
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

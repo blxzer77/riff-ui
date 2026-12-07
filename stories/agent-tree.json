@@ -1,0 +1,167 @@
+{
+  "slug": "agent-tree",
+  "name": "Agent Tree",
+  "category": "Agents",
+  "description": "Multi-agent live hierarchy tree with summary counts, waiting/failed resolution popovers, rolled-up costs, and responsive branching",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Active hierarchy, folded branch & narrow stacked",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Wide & folded",
+          "props": {
+            "width": 760,
+            "now": 1700000180000,
+            "root": {
+              "id": "lead",
+              "name": "Orchestrator",
+              "model": "opus-4.5",
+              "status": "running",
+              "task": "Coordinate Q4 pricing launch across research, engineering and QA",
+              "cost": 0.18,
+              "started": 1700000000000,
+              "children": [
+                {
+                  "id": "research",
+                  "name": "Researcher",
+                  "model": "sonnet-4.5",
+                  "status": "done",
+                  "task": "Compare competitor tier pricing and usage caps",
+                  "cost": 0.12,
+                  "started": 1700000005000,
+                  "ended": 1700000090000,
+                  "children": [
+                    {
+                      "id": "docs",
+                      "name": "Docs Crawler",
+                      "model": "haiku-4.5",
+                      "status": "done",
+                      "task": "Extract pricing tables from 14 vendor pages",
+                      "cost": 0.04,
+                      "started": 1700000008000,
+                      "ended": 1700000053000
+                    },
+                    {
+                      "id": "bench",
+                      "name": "Benchmark",
+                      "model": "haiku-4.5",
+                      "status": "done",
+                      "task": "Normalize seats and API overage tiers",
+                      "cost": 0.03,
+                      "started": 1700000053000,
+                      "ended": 1700000088000
+                    }
+                  ]
+                },
+                {
+                  "id": "coder",
+                  "name": "Engineer",
+                  "model": "opus-4.5",
+                  "status": "waiting",
+                  "task": "Apply billing migration and update checkout API",
+                  "ask": "Run schema migration 042 on staging database?",
+                  "cost": 0.24,
+                  "started": 1700000040000,
+                  "children": [
+                    {
+                      "id": "tests",
+                      "name": "Test Runner",
+                      "model": "haiku-4.5",
+                      "status": "running",
+                      "task": "Verify checkout unit and webhook suites",
+                      "cost": 0.05,
+                      "started": 1700000110000
+                    }
+                  ]
+                },
+                {
+                  "id": "reviewer",
+                  "name": "QA Auditor",
+                  "model": "haiku-4.5",
+                  "status": "failed",
+                  "task": "Run staging smoke suite against preview build",
+                  "error": "Timeout reaching preview server after 30s",
+                  "cost": 0.06,
+                  "started": 1700000095000,
+                  "ended": 1700000125000
+                }
+              ]
+            }
+          },
+          "cells": [
+            { "id": "active", "props": {} },
+            { "id": "folded", "props": { "defaultCollapsed": ["research"] } }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "Narrow stacked",
+          "props": {
+            "width": 440,
+            "now": 1700000180000,
+            "root": {
+              "id": "lead",
+              "name": "Orchestrator",
+              "model": "opus-4.5",
+              "status": "running",
+              "task": "Coordinate Q4 pricing launch across research, engineering and QA",
+              "cost": 0.18,
+              "started": 1700000000000,
+              "children": [
+                {
+                  "id": "research",
+                  "name": "Researcher",
+                  "model": "sonnet-4.5",
+                  "status": "done",
+                  "task": "Compare competitor tier pricing and usage caps",
+                  "cost": 0.12,
+                  "started": 1700000005000,
+                  "ended": 1700000090000,
+                  "children": [
+                    {
+                      "id": "docs",
+                      "name": "Docs Crawler",
+                      "model": "haiku-4.5",
+                      "status": "done",
+                      "task": "Extract pricing tables from 14 vendor pages",
+                      "cost": 0.04,
+                      "started": 1700000008000,
+                      "ended": 1700000053000
+                    }
+                  ]
+                },
+                {
+                  "id": "coder",
+                  "name": "Engineer",
+                  "model": "opus-4.5",
+                  "status": "waiting",
+                  "task": "Apply billing migration and update checkout API",
+                  "ask": "Run schema migration 042 on staging database?",
+                  "cost": 0.24,
+                  "started": 1700000040000
+                },
+                {
+                  "id": "reviewer",
+                  "name": "QA Auditor",
+                  "model": "haiku-4.5",
+                  "status": "failed",
+                  "task": "Run staging smoke suite against preview build",
+                  "error": "Timeout reaching preview server after 30s",
+                  "cost": 0.06,
+                  "started": 1700000095000,
+                  "ended": 1700000125000
+                }
+              ]
+            }
+          },
+          "cells": [
+            { "id": "stacked", "props": {} }
+          ]
+        }
+      ]
+    }
+  ]
+}

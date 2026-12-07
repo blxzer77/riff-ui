@@ -1,0 +1,56 @@
+{
+  "slug": "autonomy-dial",
+  "name": "Autonomy Dial",
+  "category": "Agents",
+  "sections": [
+    {
+      "id": "levels",
+      "title": "Autonomy levels",
+      "rows": [
+        {
+          "id": "default-and-ask",
+          "title": "If risky & Always ask",
+          "cells": [
+            {
+              "id": "if-risky",
+              "props": {
+                "width": 400,
+                "level": 1,
+                "pinned": ["spend"]
+              }
+            },
+            {
+              "id": "always-ask",
+              "props": {
+                "width": 400,
+                "level": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "auto-and-narrow",
+          "title": "Full auto & narrow",
+          "cells": [
+            {
+              "id": "full-auto",
+              "props": {
+                "width": 400,
+                "level": 2,
+                "pinned": ["spend"]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 320,
+                "level": 1,
+                "pinned": ["spend"]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

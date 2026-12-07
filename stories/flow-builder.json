@@ -1,0 +1,281 @@
+{
+  "slug": "flow-builder",
+  "name": "Flow Builder",
+  "category": "Agents",
+  "description": "Visual workflow builder with triggers, agent steps, conditional branches, live run status, and inline step insertion.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Workflow states",
+      "rows": [
+        {
+          "id": "branching",
+          "title": "Default & running",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 640,
+                "height": 480,
+                "name": "Inbound lead triage",
+                "can_run": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "kind": "trigger",
+                    "title": "Webhook",
+                    "detail": "POST /leads",
+                    "icon": "webhook"
+                  },
+                  {
+                    "id": "s2",
+                    "kind": "agent",
+                    "title": "Qualify lead",
+                    "detail": "Sales agent",
+                    "note": "Enriches domain and scores ICP fit"
+                  },
+                  {
+                    "id": "s3",
+                    "kind": "branch",
+                    "title": "If / else",
+                    "detail": "score >= 80",
+                    "icon": "branch",
+                    "paths": [
+                      {
+                        "id": "p-yes",
+                        "label": "Yes",
+                        "steps": [
+                          {
+                            "id": "s4",
+                            "kind": "action",
+                            "title": "Update record",
+                            "detail": "CRM · Leads",
+                            "icon": "database"
+                          },
+                          {
+                            "id": "s5",
+                            "kind": "action",
+                            "title": "Post message",
+                            "detail": "#sales-hot",
+                            "icon": "slack"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "p-no",
+                        "label": "No",
+                        "steps": [
+                          {
+                            "id": "s6",
+                            "kind": "wait",
+                            "title": "Wait",
+                            "detail": "2 days",
+                            "icon": "wait"
+                          },
+                          {
+                            "id": "s7",
+                            "kind": "action",
+                            "title": "Send email",
+                            "detail": "Nurture sequence",
+                            "icon": "mail"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "running",
+              "props": {
+                "width": 640,
+                "height": 480,
+                "name": "Inbound lead triage",
+                "can_stop": true,
+                "status": {
+                  "s1": "done",
+                  "s2": "done",
+                  "s3": "done",
+                  "s4": "running",
+                  "p-no": "skipped",
+                  "s6": "skipped"
+                },
+                "steps": [
+                  {
+                    "id": "s1",
+                    "kind": "trigger",
+                    "title": "Webhook",
+                    "detail": "POST /leads",
+                    "icon": "webhook"
+                  },
+                  {
+                    "id": "s2",
+                    "kind": "agent",
+                    "title": "Qualify lead",
+                    "detail": "Sales agent",
+                    "note": "Scored 92/100 · Enterprise"
+                  },
+                  {
+                    "id": "s3",
+                    "kind": "branch",
+                    "title": "If / else",
+                    "detail": "score >= 80",
+                    "icon": "branch",
+                    "paths": [
+                      {
+                        "id": "p-yes",
+                        "label": "Yes",
+                        "steps": [
+                          {
+                            "id": "s4",
+                            "kind": "action",
+                            "title": "Post message",
+                            "detail": "#sales-hot",
+                            "icon": "slack",
+                            "note": "Sending alert to account owner"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "p-no",
+                        "label": "No",
+                        "steps": [
+                          {
+                            "id": "s6",
+                            "kind": "action",
+                            "title": "Send email",
+                            "detail": "Nurture sequence",
+                            "icon": "mail"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "edge",
+          "title": "Failed, selected, empty & narrow",
+          "cells": [
+            {
+              "id": "failed",
+              "props": {
+                "width": 640,
+                "height": 420,
+                "name": "Invoice sync",
+                "can_run": true,
+                "status": {
+                  "s1": "done",
+                  "s2": "failed",
+                  "s3": "skipped"
+                },
+                "steps": [
+                  {
+                    "id": "s1",
+                    "kind": "trigger",
+                    "title": "Schedule",
+                    "detail": "Hourly",
+                    "icon": "schedule"
+                  },
+                  {
+                    "id": "s2",
+                    "kind": "action",
+                    "title": "HTTP request",
+                    "detail": "POST /v2/invoices",
+                    "icon": "http",
+                    "note": "502 Bad Gateway from billing API"
+                  },
+                  {
+                    "id": "s3",
+                    "kind": "action",
+                    "title": "Post message",
+                    "detail": "#finance-ops",
+                    "icon": "message"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "selected",
+              "props": {
+                "width": 640,
+                "height": 420,
+                "name": "Support escalation",
+                "can_run": true,
+                "default_selected": "s2",
+                "steps": [
+                  {
+                    "id": "s1",
+                    "kind": "trigger",
+                    "title": "Form submitted",
+                    "detail": "Enterprise helpdesk",
+                    "icon": "form"
+                  },
+                  {
+                    "id": "s2",
+                    "kind": "agent",
+                    "title": "Ask an agent",
+                    "detail": "Triage bot",
+                    "note": "Summarizes ticket and pulls account tier"
+                  },
+                  {
+                    "id": "s3",
+                    "kind": "action",
+                    "title": "Assign owner",
+                    "detail": "On-call queue",
+                    "icon": "user"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "width": 640,
+                "height": 300,
+                "name": "Untitled workflow",
+                "steps": []
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 440,
+                "height": 420,
+                "name": "Weekly digest",
+                "can_run": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "kind": "trigger",
+                    "title": "Schedule",
+                    "detail": "Mon 09:00",
+                    "icon": "schedule"
+                  },
+                  {
+                    "id": "s2",
+                    "kind": "agent",
+                    "title": "Summarize PRs",
+                    "detail": "Repo agent"
+                  },
+                  {
+                    "id": "s3",
+                    "kind": "action",
+                    "title": "Send email",
+                    "detail": "Engineering",
+                    "icon": "mail"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

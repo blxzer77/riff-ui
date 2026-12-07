@@ -99,6 +99,88 @@
 | `region-dach` | `region_dach` | 自研 | 完成 | `RegionDach`（复用共享 `map_render` 管线：支持 DACH 及 US/CN/IN/BR/JP 六区域投影边界、周邻国家径向渐隐描边、高亮区域阴影与流动粉彩边界光晕，左上角区域切换菜单、冻结帧与 `reduce_motion`）。已与原库 2 格（亮/暗 Stacked 与 Overlay）对照对齐 |
 | `task-board` | `task_board` | base | 完成 | `TaskBoard`（搜索/新建/标题编辑基于 gpui-base `InputState`/`Input`；面包屑头与星标收藏、任务计数/实时搜索/多选标签筛选菜单/紧凑视图切换、多列看板含 6 类状态矢量图标/优先级柱/工时/截止日（含临期与逾期粉红态）/子任务环/PR 号/颜色标签/首字母头像/列内快速新建与空列虚线槽、点击展开右侧滑出详情编辑抽屉含状态·优先级·标签·负责人编辑与删除；原库 `.ui-tb button { margin: 0 }` 优先级覆盖了 `.ui-tb__add { margin-left: auto }`，GPUI 按声明右对齐 `+` 按钮）。已与原库 2 格（亮/暗 Stacked 与 Overlay）对照对齐 |
 | `client-context` | `client_context` | base | 完成 | `ClientContext`（搜索/新建客户基于 gpui-base `InputState`，多行输入基于 `TextareaState`；灰托盘+白卡、头部品牌方标/同步按钮/客户切换与行内新建菜单、4 列 KPI 迷你折线图（`≤680px` 折为 2×2）点击联动 Financials、4 段标签栏（Context/Reports/Financials/Settings）、带 `@` 报告联想与文件附件的输入器、带内联 `@Report` 胶囊/PDF·XLSX·CSV·DOC 文件徽标/Stripe 矢量图标与检索高亮的时间线、可展开报告与设置开关；原库 `.ui-cx` 漏写 `box-sizing: border-box` 导致外框宽 912px 且其编译产物 `me: ClientContextSub1` 误遮蔽时间线子组件，已在 `tools/reference/build.py` 临时目录做无侵入打桩以完成视觉对照，GPUI 遵循 `max-width: 900px` 盒模型）。已与原库 2 格（亮/暗 Stacked 与 Overlay）对照对齐 |
+| `text-reveal` | `text_reveal` | 自研 | 完成 | `TextReveal`（逐字/逐词/逐行模糊淡入揭示、`up`/`down`/`none` 方向位移动画、多层偏移残影与 `swash` 采样近似 CSS `filter: blur()`、可配置延迟与步进、`reduce_motion` 静止展示）。已与原库 6 格（亮/暗对照）验证 |
+| `empty-calendar` | `empty_calendar` | 自研 | 完成 | `EmptyCalendar`（空日程插画：三层斜叠磨砂日历卡片、日期角标、彩色事件占位条、微妙悬浮阴影与亮暗主题适配）。已与原库 4 格（亮/暗对照）验证 |
+| `enrichment-orbit` | `enrichment_orbit` | 自研 | 完成 | `EnrichmentOrbit`（数据富集轨道插画：中心核心徽标与多层同心旋转虚线轨道、沿轨道分布的品牌/数据源节点胶囊及脉冲光点，支持冻结帧与 `reduce_motion`）。已与原库 3 格（亮/暗对照）验证 |
+| `frost-cloud` | `frost_cloud` | 自研 | 完成 | `FrostCloud`（毛玻璃云团插画：多层柔焦 `RenderImage` 云朵渐变光晕与柔和描边高亮，支持亮暗配色、多尺寸与微幅呼吸漂移）。已与原库 4 格（亮/暗对照）验证 |
+| `gradient-floor` | `gradient_floor` | 自研 | 完成 | `GradientFloor`（底部流动渐变辉光背景：三色多波峰路径经可分离高斯模糊渲染为 `RenderImage` 并在底边柔化，支持色板定制、冻结帧与 `reduce_motion`）。已与原库 4 格（亮/暗对照）验证 |
+| `blur-crossfade` | `blur_crossfade` | 自研 | 完成 | `BlurCrossfade`（多状态柔焦交叉淡变容器：离场/进场双层淡变叠加微缩放与高斯模糊过渡，支持自动轮播、手动切换、冻结帧与 `reduce_motion`）。已与原库 7 格（亮/暗对照）验证 |
+| `prompt-library` | `prompt_library` | base | 完成 | `PromptLibrary`（搜索与变量编辑基于 gpui-base `InputState`/`TextareaState`；外托盘白卡、分类筛选胶囊、模板列表与快捷搜索、变量槽位 `{{var}}` 实时填充预览及一键复制/使用回调）。已与原库 3 格（亮/暗对照）验证 |
+| `integration-picker` | `integration_picker` | base | 完成 | `IntegrationPicker`（搜索框基于 gpui-base `InputState`；多选集成应用选择器、分类标签、自绘品牌徽标网格、已选状态高亮/勾选徽章与连接回调）。已与原库 4 格（亮/暗对照）验证 |
+| `invoice-credit` | `invoice_credit` | base | 完成 | `InvoiceCredit`（金额/备注输入基于 gpui-base `InputState`；发票贷项/抵扣卡片、等宽数字账单明细、抵扣金额校验与预览汇总及提交/取消操作）。已与原库 3 格（亮/暗对照）验证 |
+| `pricing-plans` | `pricing_plans` | 自研 | 完成 | `PricingPlans`（多档位定价对比卡片：月付/年付分段切换及省幅徽章、推荐档位强调边框与渐变按钮、功能清单对勾、等宽价格与窄屏单列自适应）。已与原库 4 格（亮/暗对照）验证 |
+| `glow-cloud` | `glow_cloud` | 自研 | 完成 | `GlowCloud`（卡片辉光云朵插画：多瓣渐变发光云团经高斯模糊光栅化为 `RenderImage`，搭配悬浮交互与亮暗主题适配）。已与原库 4 格（亮/暗对照）验证 |
+| `layer-stack` | `layer_stack` | 自研 | 完成 | `LayerStack`（层叠斜透视面板插画：三层错落堆叠卡片、悬停展开间距动画、阴影深度层次与冻结帧）。已与原库 3 格（亮/暗对照）验证 |
+| `lead-sourcing` | `lead_sourcing` | 自研 | 完成 | `LeadSourcing`（潜在客户发掘卡片插画：多渠道信号节点汇入线索评分卡、匹配度胶囊与自动高亮循环）。已与原库 2 格（亮/暗对照）验证 |
+| `outreach-branches` | `outreach_branches` | 自研 | 完成 | `OutreachBranches`（多分支触达流程卡片插画：圆角正交连线串联触发器、条件分支与多渠道发送节点及活跃光脉）。已与原库 2 格（亮/暗对照）验证 |
+| `ghosted-chat` | `ghosted_chat` | 自研 | 完成 | `GhostedChat`（轻量渐隐对话气泡插画：半透明多轮消息骨架卡片与边缘渐隐遮罩，适合作为功能卡片背景视觉）。已与原库 2 格（亮/暗对照）验证 |
+| `tab-overload` | `tab_overload` | 自研 | 完成 | `TabOverload`（标签页过载插画：拥挤浏览器标签栏叠层与一键收束整理视觉，支持悬停展开与亮暗主题）。已与原库 2 格（亮/暗对照）验证 |
+| `team-invite` | `team_invite` | 自研 | 完成 | `TeamInvite`（团队邀请卡片插画：成员头像群组、角色权限胶囊与发出邀请状态流转）。已与原库 2 格（亮/暗对照）验证 |
+| `agent-team` | `agent_team` | 自研 | 完成 | `AgentTeam`（AI Agent 团队协同卡片插画：多角色像素徽记卡片与任务分工状态标签）。已与原库 2 格（亮/暗对照）验证 |
+| `integration-grid` | `integration_grid` | 自研 | 完成 | `IntegrationGrid`（集成生态瓦片网格插画：内置多枚品牌矢量图标磁贴、边缘径向渐隐遮罩与悬停高亮）。已与原库 4 格（亮/暗对照）验证 |
+| `logo-cluster` | `logo_cluster` | 自研 | 完成 | `LogoCluster`（错落聚集品牌微标插画：多层圆角白/暗磁贴带微妙阴影与微幅浮动，支持冻结帧）。已与原库 2 格（亮/暗对照）验证 |
+| `agent-checkpoints` | `agent_checkpoints` | 自研 | 完成 | `AgentCheckpoints`（多分支 Agent 检查点历史时间线：自动泳道分配与分支合并连线、耗时与费用格式化、键盘导航及点击/快捷键回滚 `on_rewind`）。已与原库 3 格（亮/暗对照）验证 |
+| `agent-inbox` | `agent_inbox` | 自研 | 完成 | `AgentInbox`（Agent 待办收件箱：外托盘白卡、状态/优先级徽标、待审批条目展开、行内批准/拒绝与打开详情回调及空态）。已与原库 3 格（亮/暗对照）验证 |
+| `agent-ledger` | `agent_ledger` | 自研 | 完成 | `AgentLedger`（Agent 费用与用量账本：顶部等宽汇总与预算进度、按任务/模型分组明细列表、筛选切换与导出/点击回调）。已与原库 4 格（亮/暗对照）验证 |
+| `agent-steering` | `agent_steering` | 自研 | 完成 | `AgentSteering`（Agent 运行中实时干预指令条：支持输入指令与 `@` 目标选择、快捷指令胶囊、中断/插队/排队三种投递模式及 `width` 撑满适配）。已与原库 4 格（亮/暗对照）验证 |
+| `autonomy-dial` | `autonomy_dial` | 自研 | 完成 | `AutonomyDial`（Agent 自主权档位旋钮/分段调节器：刻度圆弧与指示针、从人工确认到全自动多档切换、各档位能力说明与键盘调节）。已与原库 4 格（亮/暗对照）验证 |
+| `away-summary` | `away_summary` | 自研 | 完成 | `AwaySummary`（离线期间 Agent 进展摘要卡片：时间区间、完成/待处理/异常指标计数、关键成果折叠清单与快速跳转按钮）。已与原库 4 格（亮/暗对照）验证 |
+| `conflict-radar` | `conflict_radar` | 自研 | 完成 | `ConflictRadar`（多 Agent 文件冲突雷达：展示并行 Agent 修改的重叠文件与行段、冲突严重度徽章、展开对比与一键仲裁回调）。已与原库 4 格（亮/暗对照）验证 |
+| `fan-out-grid` | `fan_out_grid` | 自研 | 完成 | `FanOutGrid`（扇出并行子任务网格：顶部总览与进度条、自适应多列子任务卡片含状态/耗时/费用及点击展开详情）。已与原库 3 格（亮/暗对照）验证 |
+| `judge-bracket` | `judge_bracket` | 自研 | 完成 | `JudgeBracket`（多方案评审对阵淘汰赛图：多轮锦标赛连线、候选模型得分与评审理由卡片、胜出路径高亮与点击查看详情）。已与原库 4 格（亮/暗对照）验证 |
+| `parallel-attempts` | `parallel_attempts` | 自研 | 完成 | `ParallelAttempts`（并行尝试方案对比面板：横向多列展示不同模型/温度的并行执行进度、测试结果、耗时/费用及一键采纳胜出方案）。已与原库 3 格（亮/暗对照）验证 |
+| `root-cause-tree` | `root_cause_tree` | 自研 | 完成 | `RootCauseTree`（故障根因分析树：可折叠因果层级节点、置信度/证据标签、正交树形连线与定位根因节点高亮）。已与原库 3 格（亮/暗对照）验证 |
+| `running-now` | `running_now` | 自研 | 完成 | `RunningNow`（实时运行中 Agent 紧凑状态条：3×3 像素徽记闪烁、当前步骤微光、实时计时/费用及展开/停止控制）。已与原库 5 格（亮/暗对照）验证 |
+| `agent-plan` | `agent_plan` | base | 完成 | `AgentPlan`（暂停/继续控制与行内编辑基于 gpui-base `InputState`；多步骤执行计划卡片、顶部汇总与运行状态胶囊、完成/进行中/待办/跳过图标、内嵌干预指令条及折叠子步骤）。已与原库 6 格（亮/暗对照）验证 |
+| `agent-tree` | `agent_tree` | 自研 | 完成 | `AgentTree`（动态派发 Agent 层级树：圆角正交父子连线、单卡实时耗时/费用/模型与审批操作、展开详情与窄屏堆叠）。已与原库 3 格（亮/暗对照）验证 |
+| `agent-trail` | `agent_trail` | 自研 | 完成 | `AgentTrail`（单 Agent 执行轨迹时间线：按工具调用/思考/文件改动串联竖轴、耗时与结果摘要、点击展开负载详情与折叠长链路）。已与原库 4 格（亮/暗对照）验证 |
+| `approval-gates` | `approval_gates` | 自研 | 完成 | `ApprovalGates`（多道审批关卡管道：串联风险等级徽章、审批人状态、单关批准/驳回与一键放行及策略说明）。已与原库 6 格（亮/暗对照）验证 |
+| `commit-trail` | `commit_trail` | 自研 | 完成 | `CommitTrail`（Agent 自动提交记录时间线：等宽短 SHA、分支/PR 胶囊、增删行数统计、文件变更展开及回滚/检出操作）。已与原库 4 格（亮/暗对照）验证 |
+| `cost-waterfall` | `cost_waterfall` | 自研 | 完成 | `CostWaterfall`（费用瀑布拆解图：按步骤/工具/缓存命中堆叠展示 token 与美元成本、比例条与悬停明细浮层及总额汇总）。已与原库 6 格（亮/暗对照）验证 |
+| `decision-tree` | `decision_tree` | 自研 | 完成 | `DecisionTree`（Agent 决策分支树：展示条件判断节点、已选路径实线高亮与未选路径淡化、分支概率/理由及交互展开）。已与原库 4 格（亮/暗对照）验证 |
+| `fallback-chain` | `fallback_chain` | 自研 | 完成 | `FallbackChain`（模型/工具容错降级链路：顺序展示主备节点、超时/限流失败标记、命中回退高亮及重试延迟统计）。已与原库 3 格（亮/暗对照）验证 |
+| `permission-request` | `permission_request` | 自研 | 完成 | `PermissionRequest`（高危工具权限审批卡：风险等级着色、命令/路径参数预览、单次允许/本会话始终允许/拒绝操作及超时/决策回执）。已与原库 8 格（亮/暗对照）验证 |
+| `rate-limit-planner` | `rate_limit_planner` | base | 完成 | `RateLimitPlanner`（配额调节滑块与输入基于 gpui-base；RPM/TPM 限流配额规划面板、并发预估曲线、超限预警与自动节流开关）。已与原库 5 格（亮/暗对照）验证 |
+| `reasoning-summary` | `reasoning_summary` | 自研 | 完成 | `ReasoningSummary`（推理过程结构化摘要卡：可折叠关键假设/证据/结论分区、置信度指示与来源跳转）。已与原库 3 格（亮/暗对照）验证 |
+| `trace-waterfall` | `trace_waterfall` | 自研 | 完成 | `TraceWaterfall`（分布式执行 Span 耗时瀑布图：树形折叠缩进、按时间比例对齐的彩色甘特条、刻度尺及点击弹出 Span 详情浮层）。已与原库 4 格（亮/暗对照）验证 |
+| `agent-findings` | `agent_findings` | 自研 | 完成 | `AgentFindings`（多 Agent 审查发现汇总：顶部 Agent 过滤行与清除胶囊、按严重度/时间排序的发现列表、文件定位标签与点击展开详情）。已与原库 5 格（亮/暗对照）验证 |
+| `agent-fleet` | `agent_fleet` | 自研 | 完成 | `AgentFleet`（大规模 Agent 舰队监控树：子树费用汇总、深度路径高亮、交互式展开/切换与问题解决弹层及窄屏适配）。已与原库 6 格（亮/暗对照）验证 |
+| `agent-queue` | `agent_queue` | 自研 | 完成 | `AgentQueue`（Agent 待执行任务队列：运行中与排队项分离、优先级标记、拖拽/按钮调整顺序、取消及立即执行回调）。已与原库 6 格（亮/暗对照）验证 |
+| `agent-recap` | `agent_recap` | 自研 | 完成 | `AgentRecap`（任务收尾复盘卡片：成果要点、修改文件与测试结果徽章、总耗时/总费用指标及一键分享/继续按钮）。已与原库 4 格（亮/暗对照）验证 |
+| `approval-card` | `approval_card` | 自研 | 完成 | `ApprovalCard`（独立审批决策卡片：操作摘要、影响范围/差异预览、批准/拒绝/要求修改按钮与审批后只读回执状态）。已与原库 9 格（亮/暗对照）验证 |
+| `context-map` | `context_map` | 自研 | 完成 | `ContextMap`（上下文来源分布树图：按比例矩形区块可视化 System/Files/Tools/History 占用、悬停高亮明细与一键裁剪操作）。已与原库 6 格（亮/暗对照）验证 |
+| `context-window` | `context_window` | 自研 | 完成 | `ContextWindow`（Token 上下文窗口仪表盘：型号胶囊、大字号用量与剩余统计、200 格矩阵点阵占比、分类折叠明细与 `Compact` 压缩按钮）。已与原库 7 格（亮/暗对照）验证 |
+| `review-center` | `review_center` | 自研 | 完成 | `ReviewCenter`（多变更统一审阅中心：左侧筛选列表与右侧变更详情双栏、逐项通过/退回/批注与全部批准流程）。已与原库 5 格（亮/暗对照）验证 |
+| `scheduled-runs` | `scheduled_runs` | 自研 | 完成 | `ScheduledRuns`（定时 Agent 任务管理面板：Cron 周期标签、下次运行倒计时、最近执行状态点、启用开关与立即运行触发）。已与原库 4 格（亮/暗对照）验证 |
+| `tool-access-map` | `tool_access_map` | 自研 | 完成 | `ToolAccessMap`（Agent 工具访问权限矩阵：按标签切换权限表/调用日志、读写/受限/禁用权限编辑、调用重放与拦截工具详情）。已与原库 5 格（亮/暗对照）验证 |
+| `inline-diff` | `inline_diff` | 自研 | 完成 | `InlineDiff`（行内代码差异审阅组件：支持 Unified 与 Split 双视图、增删行绿/红高亮与行内字符级 diff、逐块 Accept/Reject 审阅与折叠未改动上下文）。已与原库 6 格（亮/暗对照）验证 |
+| `run-controls` | `run_controls` | 自研 | 完成 | `RunControls`（Agent 运行控制条：状态指示灯与实时计时、暂停/继续/单步/停止按钮、速度倍率切换与键盘快捷键提示）。已与原库 6 格（亮/暗对照）验证 |
+| `agent-lanes` | `agent_lanes` | 自研 | 完成 | `AgentLanes`（多 Agent 并行泳道时间轴：按时间刻度排布各 Agent 执行段、工具徽标、受控审批/拒绝操作及窄屏自适应）。已与原库 5 格（亮/暗对照）验证 |
+| `delegate-board` | `delegate_board` | base | 完成 | `DelegateBoard`（新建/筛选输入基于 gpui-base `InputState`；多列委派任务看板：按状态列组织委派卡、Agent 认领徽章、详情展开与状态流转回调）。已与原库 4 格（亮/暗对照）验证 |
+| `tool-call-card` | `tool_call_card` | 自研 | 完成 | `ToolCallCard`（结构化工具调用卡片：内置工具图标、运行中/成功/失败/待批状态、耗时与参数/返回值 JSON 折叠面板及重试/复制操作）。已与原库 10 格（亮/暗对照）验证 |
+| `memory-panel` | `memory_panel` | base | 完成 | `MemoryPanel`（搜索与记忆条目编辑基于 gpui-base `InputState`/`TextareaState`；分类/置信度标签、新增/编辑/锁定/遗忘记忆流程及来源链接）。已与原库 4 格（亮/暗对照）验证 |
+| `diff-timeline` | `diff_timeline` | 自研 | 完成 | `DiffTimeline`（累计代码增删净值面积折线图 + 文件级比例变更条：绿色新增/红色删除/虚线净增曲线、单文件分段条与二进制标注、悬停/键盘聚焦联动高亮）。已与原库 6 格（亮/暗对照）验证 |
+| `flow-builder` | `flow_builder` | 自研 | 完成 | `FlowBuilder`（可视化 Agent 工作流编排器：Trigger/Agent/If-else 分支节点卡片、圆角正交连线与线上 `+` 插入步骤菜单、`Run test` 逐步运行态高亮与分支高亮）。已与原库 6 格（亮/暗对照）验证 |
+| `agent-sequence` | `agent_sequence` | 自研 | 完成 | `AgentSequence`（多 Agent 交互时序图：顶部参与者泳道与生命线、带方向箭头的同步/异步消息与返回虚线、激活条及点击查看消息负载）。已与原库 3 格（亮/暗对照）验证 |
+| `agent-monitor` | `agent_monitor` | 自研 | 完成 | `AgentMonitor`（实时单 Agent 活动监视器：步骤列表、精确耗时四舍五入格式化、资源与 token 指标、实时输出流预览与异常告警态）。已与原库 12 格（亮/暗对照）验证 |
+| `agent-handoff` | `agent_handoff` | 自研 | 完成 | `AgentHandoff`（Agent 交接上下文审视面板：左右参与者列与中间交接记录、展开查看保留/丢失的上下文条目、单条恢复 `Add back` 及参与者卡片窥视/重新指派）。已与原库 3 格（亮/暗对照）验证 |
+| `collaboration-stream` | `collaboration_stream` | 自研 | 完成 | `CollaborationStream`（多 Agent 实时协作消息流：顶部参与者过滤胶囊与 Live 指示、带 `to` 目标与引用块及附件芯片的气泡、内联品牌图标、`Needs you` 回复操作及底部输入条）。已与原库 7 格（亮/暗对照）验证 |
+| `agent-crew` | `agent_crew` | 自研 | 完成 | `AgentCrew`（常驻全览多层级 Agent 编组树：3×3 对称像素徽记、按分支着色的圆角正交连线与交汇点、0–1 上下文用量条（80% 橙/95% 红）与 token 限额、工具微标与交接摘要、项目切换下拉及点击展开详情与干预操作）。已与原库 5 格（亮/暗 Stacked 与 Live）对照对齐 |
+| `agent-cursors` | `agent_cursors` | base | 完成 | `AgentCursors`（批注回复基于 gpui-base `InputState`；多人/多 Agent 协同文档：内联增删建议高亮与接受/拒绝浮层、带姓名与费用的彩色光标旗标、头像跟随筛选、可调整尺寸图片与可编辑表格、气泡批注引脚及靠底自动向上翻转）。已与原库 7 格（亮/暗对照）对齐 |
+| `agent-graph` | `agent_graph` | 自研 | 完成 | `AgentGraph`（双轨道实时 Agent 拓扑网络：中心主 Agent + 内环子 Agent + 外环工具与人工节点、按调用频次加粗的圆角正交路由连线与呼吸脉动光点、头部粗体统计与告警筛选胶囊、点击节点打开详情浮层及 Esc/空处点击关闭）。已与原库 4 格（亮/暗 Stacked 与 Live）对照对齐 |
+| `glow-keyboard` | `glow_keyboard` | 自研 | 完成 | `GlowKeyboard`（2200×1200 等比缩放舞台：三遍 O(W×H) 滑窗盒模糊实时合成流动渐变地板、按键涌浪与四层悬浮输入器辉光至单张无缝 `RenderImage`、发光圆球与 79 键 ISO-DE QWERTZ 玻璃键盘，支持虚拟点击、物理键盘输入、回车提交与自动演示）。已与原库 3 格（亮/暗对照）对齐 |
+| `integration-flow` | `integration_flow` | 自研 | 完成 | `IntegrationFlow`（集成数据流场景：三色径向辉光背景网格、沿虚线弧形轨道旋转的玻璃集成胶囊（Slack/Snowflake/Okta/ClickUp 等品牌图标）与汇聚至中心分析枢纽的数据光束）。已与原库 3 格（亮/暗对照）对齐 |
+| `live-session` | `live_session` | 自研 | 完成 | `LiveSession`（组合 `CollaborationStream`、`AgentPlan`、`ContextWindow` 与 `AgentSteering` 的双栏实时协作工作台，左侧自适应高度跟随右侧边栏并在窄屏自动切换单列堆叠）。已与原库 5 格（亮/暗 Stacked 与 Live）对照对齐 |
+| `memory-graph` | `memory_graph` | 自研 | 完成 | `MemoryGraph`（中心 Agent 与四周记忆/工具辐射图谱：圆角正交连线、回忆/调用实时脉冲态、文档/应用矢量图标、`+N more` 溢出展开、过期/禁用态及点击打开记忆与工具详情弹层跳转）。已与原库 6 格（亮/暗 Stacked 与 Live）对照对齐 |
+| `project-flow` | `project_flow` | 自研 | 完成 | `ProjectFlow`（2312×1644 项目工作流动画场景：点阵径向背景、客户/任务/子任务/备注/角色卡片、虚线圆角连接器、时间轴阶段与边缘渐隐遮罩；用自研矢量头像替代原库专有 memoji PNG 资源）。已与原库 3 格（亮/暗 Stacked 与 Live）对照对齐 |
+| `voice-orb` | `voice_orb` | 自研 | 完成 | `VoiceOrb`（3D 斐波那契球面语音光球：2× HiDPI 软件光栅化 `RenderImage`、`idle`/`listening`/`thinking`/`speaking` 四态球面变形与柔和径向辉光、指针排斥交互、跳动省略号状态标签及点击/Enter/Space 按钮语义）。已与原库 8 格（亮/暗对照）对齐 |
+| `cover-flow` | `cover_flow` | 自研 | 完成 | `CoverFlow`（3D 透视旋转封面画廊：精确投影单应性 2× HiDPI 软件渲染、内置多款矢量封面艺术、实时地板倒影与景深压暗、弹簧阻尼切卡、指针拖拽/滚轮/键盘左右切换及指示刻度）。已与原库 5 格（亮/暗对照）对齐 |
+| `inspect-agent-card` | `inspect_agent_card` | 自研 | 完成 | `InspectAgentCard`（3D 倾斜设计稿审视 Agent 卡片：精确 CSS `perspective(1100px) rotateX/Y/Z` 单应性 + `swash` Inter 字形 2× HiDPI 软件合成、斜线填充内边距/蓝色选框/角手柄/红色间距虚线/`W Fill 236px` 尺寸标与手型光标、双轴边缘渐隐及镜像/平展变体）。已与原库 4 格（亮/暗对照）对齐 |
+| `inspect-composer` | `inspect_composer` | 自研 | 完成 | `InspectComposer`（3D 倾斜设计稿审视聊天输入框：与 `InspectAgentCard` 同源的 2× HiDPI 投影单应性 + `swash` 管线、含上方渐隐对比卡、工具栏/Gmail·Slack·ClickUp 图标及 Message/Toolbar/Footer 三行轮播标注）。已与原库 5 格（亮/暗对照）对齐 |
+| `integration-beam` | `integration_beam` | 自研 | 完成 | `IntegrationBeam`（中心枢纽与两侧应用节点的三次贝塞尔连线束：自绘多款品牌徽标、沿曲线流向中心的同步脉冲光点、悬停提示与点击暂停及窄屏上下堆叠）。已与原库 4 格（亮/暗对照）对齐 |
+| `model-wheel` | `model_wheel` | 自研 | 完成 | `ModelWheel`（3D 圆柱滚筒 AI 模型选择器：精确 `rotateX` 圆柱面 `f64` 逆单应性 2× HiDPI 光栅化、`swash` 文字与 8 大模型品牌矢量图标、22%–78% 垂直边缘渐隐、居中高亮胶囊及棘轮吸附拖拽/滚轮/键盘物理动效）。已与原库 3 格（亮/暗对照）对齐 |
+| `side-folder` | `side_folder` | 自研 | 完成 | `SideFolder`（侧卧玻璃蓝文件夹：2× HiDPI 软件合成含背板高光/三页扇形纸张/左侧铰链 3D `rotateY` 翻开且保持真实 `blur(4.5cqw)` 磨砂质感的前口袋；注：Chromium 无头模式在 3D 旋转遮罩层上丢弃了 `backdrop-filter`，GPUI 保留了规范要求的磨砂效果）。已与原库 6 格（亮/暗对照）对齐 |
+| `tilt-card` | `tilt_card` | 自研 | 完成 | `TiltCard`（指针跟随高光与抬升卡片：精确柔光径向高光 `RenderImage`、边缘高光唇、弹簧回弹缓动与焦点/禁用态；因 GPUI 无法对任意 live 子元素树做 3D 透视变形，倾斜态采用 2D 抬升阴影 + 实时高光 + 微视差平滑降级）。已与原库 11 格（亮/暗对照）验证 |
 
 ### button 与原库的对齐
 

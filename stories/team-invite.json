@@ -1,0 +1,36 @@
+{
+  "slug": "team-invite",
+  "name": "Team Invite",
+  "category": "Card Illustrations",
+  "description": "Two connected teammates with a third avatar dragged into an empty dashed slot by a cursor before joining the team",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "phases",
+      "title": "Animation keyframes",
+      "rows": [
+        {
+          "id": "waiting-and-joined",
+          "title": "Waiting (0ms) & Joined (2800ms)",
+          "props": {
+            "width": 480
+          },
+          "cells": [
+            {
+              "id": "waiting",
+              "props": {
+                "freezeMs": 0
+              }
+            },
+            {
+              "id": "joined",
+              "props": {
+                "freezeMs": 2800
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "pricing-plans",
+  "name": "Pricing Plans",
+  "category": "Billing",
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Pricing plan states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Yearly USD, Monthly EUR, empty & narrow",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } },
+            { "id": "monthly-eur", "props": { "variant": "monthly-eur" } },
+            { "id": "empty", "props": { "variant": "empty" } },
+            { "id": "narrow", "props": { "variant": "narrow" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

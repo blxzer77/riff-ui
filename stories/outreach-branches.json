@@ -1,0 +1,32 @@
+{
+  "slug": "outreach-branches",
+  "name": "Outreach Branches",
+  "category": "Card Illustrations",
+  "freeze_ms": 1500,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Animation states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Resting (0ms) & Flowing pulses (1500ms)",
+          "cells": [
+            {
+              "id": "resting",
+              "props": {
+                "freezeMs": 0
+              }
+            },
+            {
+              "id": "flowing",
+              "props": {
+                "freezeMs": 1500
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "slug": "delegate-board",
+  "name": "Delegate Board",
+  "category": "Agents",
+  "description": "Assign queued agent tasks across workers with live busy-until clocks, queue cost rollups, suggestion previews, and Auto/Manual routing.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Board states",
+      "rows": [
+        {
+          "id": "manual",
+          "title": "Manual & suggested",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "title": "Delegate",
+                "mode": "manual",
+                "now": 1765117200000,
+                "width": 720,
+                "agents": [
+                  {
+                    "id": "a1",
+                    "name": "Atlas",
+                    "model": "Claude Sonnet",
+                    "avatar": "github",
+                    "current": 6,
+                    "rate": 0.04
+                  },
+                  {
+                    "id": "a2",
+                    "name": "Nova",
+                    "model": "GPT-5",
+                    "avatar": "figma",
+                    "rate": 0.03
+                  },
+                  {
+                    "id": "a3",
+                    "name": "Kestrel",
+                    "model": "Claude Haiku",
+                    "rate": 0.02
+                  }
+                ],
+                "tasks": [
+                  {
+                    "id": "u1",
+                    "title": "Audit OAuth token scopes",
+                    "estimate": 12,
+                    "tools": ["github", "slack"]
+                  },
+                  {
+                    "id": "u2",
+                    "title": "Backfill EU invoice tax IDs",
+                    "estimate": 18,
+                    "tools": ["stripe", "notion"]
+                  },
+                  {
+                    "id": "u3",
+                    "title": "Sync design tokens",
+                    "estimate": 8,
+                    "tools": ["figma"]
+                  },
+                  {
+                    "id": "q1",
+                    "title": "Migrate checkout webhooks",
+                    "estimate": 14,
+                    "tools": ["stripe"],
+                    "agent_id": "a1"
+                  },
+                  {
+                    "id": "q2",
+                    "title": "Verify replay fixtures",
+                    "estimate": 9,
+                    "tools": ["github"],
+                    "agent_id": "a1"
+                  },
+                  {
+                    "id": "q3",
+                    "title": "Update contract tests",
+                    "estimate": 11,
+                    "tools": ["github"],
+                    "agent_id": "a1"
+                  },
+                  {
+                    "id": "q4",
+                    "title": "Post rollout summary",
+                    "estimate": 5,
+                    "tools": ["slack"],
+                    "agent_id": "a1"
+                  },
+                  {
+                    "id": "q5",
+                    "title": "Archive stale feature flags",
+                    "estimate": 7,
+                    "tools": ["linear"],
+                    "agent_id": "a1"
+                  },
+                  {
+                    "id": "q6",
+                    "title": "Refresh spacing audit",
+                    "estimate": 12,
+                    "tools": ["figma"],
+                    "agent_id": "a2"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "suggested",
+              "props": {
+                "title": "Delegate",
+                "mode": "manual",
+                "now": 1765117200000,
+                "width": 720,
+                "suggestion": {
+                  "task_id": "u1",
+                  "agent_id": "a2"
+                },
+                "agents": [
+                  {
+                    "id": "a1",
+                    "name": "Atlas",
+                    "model": "Claude Sonnet",
+                    "avatar": "github",
+                    "current": 6,
+                    "rate": 0.04
+                  },
+                  {
+                    "id": "a2",
+                    "name": "Nova",
+                    "model": "GPT-5",
+                    "avatar": "figma",
+                    "rate": 0.03
+                  },
+                  {
+                    "id": "a3",
+                    "name": "Kestrel",
+                    "model": "Claude Haiku",
+                    "rate": 0.02
+                  }
+                ],
+                "tasks": [
+                  {
+                    "id": "u1",
+                    "title": "Audit OAuth token scopes",
+                    "estimate": 12,
+                    "tools": ["github", "slack"]
+                  },
+                  {
+                    "id": "u2",
+                    "title": "Backfill EU invoice tax IDs",
+                    "estimate": 18,
+                    "tools": ["stripe"]
+                  },
+                  {
+                    "id": "q1",
+                    "title": "Migrate checkout webhooks",
+                    "estimate": 14,
+                    "tools": ["stripe"],
+                    "agent_id": "a1"
+                  },
+                  {
+                    "id": "q2",
+                    "title": "Refresh spacing audit",
+                    "estimate": 12,
+                    "tools": ["figma"],
+                    "agent_id": "a2"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "variants",
+          "title": "Auto & narrow",
+          "cells": [
+            {
+              "id": "auto_empty",
+              "props": {
+                "title": "Delegate",
+                "mode": "auto",
+                "now": 1765117200000,
+                "width": 720,
+                "agents": [
+                  {
+                    "id": "a1",
+                    "name": "Atlas",
+                    "model": "Claude Sonnet",
+                    "avatar": "github",
+                    "current": 9,
+                    "rate": 0.04
+                  },
+                  {
+                    "id": "a2",
+                    "name": "Kestrel",
+                    "model": "Claude Haiku",
+                    "rate": 0.02
+                  }
+                ],
+                "tasks": [
+                  {
+                    "id": "q1",
+                    "title": "Reconcile Stripe payouts",
+                    "estimate": 15,
+                    "tools": ["stripe"],
+                    "agent_id": "a1"
+                  },
+                  {
+                    "id": "q2",
+                    "title": "Send weekly digest",
+                    "estimate": 6,
+                    "tools": ["slack"],
+                    "agent_id": "a1"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Delegate",
+                "mode": "manual",
+                "now": 1765117200000,
+                "width": 420,
+                "agents": [
+                  {
+                    "id": "a1",
+                    "name": "Atlas",
+                    "model": "Claude Sonnet",
+                    "avatar": "github",
+                    "current": 8,
+                    "rate": 0.04
+                  },
+                  {
+                    "id": "a2",
+                    "name": "Kestrel",
+                    "model": "Claude Haiku"
+                  }
+                ],
+                "tasks": [
+                  {
+                    "id": "u1",
+                    "title": "Audit OAuth token scopes",
+                    "estimate": 12,
+                    "tools": ["github"]
+                  },
+                  {
+                    "id": "q1",
+                    "title": "Migrate checkout webhooks",
+                    "estimate": 14,
+                    "tools": ["stripe"],
+                    "agent_id": "a1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

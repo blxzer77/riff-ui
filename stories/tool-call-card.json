@@ -1,0 +1,205 @@
+{
+  "slug": "tool-call-card",
+  "name": "Tool Call Card",
+  "category": "Agents",
+  "description": "Expandable tool call cards with live timers, syntax-highlighted JSON payloads, height capping, error retry banners, and stacked groups.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "cards",
+      "title": "Tool call cards",
+      "rows": [
+        {
+          "id": "collapsed",
+          "title": "Collapsed",
+          "props": {
+            "width": 440
+          },
+          "cells": [
+            {
+              "id": "success",
+              "props": {
+                "name": "search_docs",
+                "status": "success",
+                "summary": "Found 8 matching sections",
+                "icon": "search",
+                "duration": 420
+              }
+            },
+            {
+              "id": "running",
+              "props": {
+                "name": "query_invoices",
+                "status": "running",
+                "summary": "Scanning Q4 ledger",
+                "icon": "database"
+              }
+            },
+            {
+              "id": "error",
+              "props": {
+                "name": "send_webhook",
+                "status": "error",
+                "summary": "POST /v1/hooks/stripe",
+                "icon": "globe",
+                "open_on_error": false,
+                "error": "HTTP 504 Gateway Timeout after 3 retries"
+              }
+            }
+          ]
+        },
+        {
+          "id": "expanded",
+          "title": "Expanded",
+          "props": {
+            "width": 440,
+            "default_open": true
+          },
+          "cells": [
+            {
+              "id": "success_json",
+              "props": {
+                "name": "create_refund",
+                "status": "success",
+                "summary": "inv_9482 · $48.00",
+                "icon": "terminal",
+                "duration": 1280,
+                "args": "{\"invoice_id\":\"inv_9482\",\"amount_cents\":4800,\"notify_customer\":true,\"reason\":null}",
+                "result": "{\"id\":\"re_71f0a\",\"status\":\"succeeded\",\"settled\":true,\"fee_cents\":0}"
+              }
+            },
+            {
+              "id": "running_wait",
+              "props": {
+                "name": "fetch_logs",
+                "status": "running",
+                "summary": "eu-west-1 · last 15m",
+                "icon": "globe",
+                "args": "{\"region\":\"eu-west-1\",\"minutes\":15,\"level\":\"error\"}"
+              }
+            },
+            {
+              "id": "error_retry",
+              "props": {
+                "name": "send_email",
+                "status": "error",
+                "summary": "billing@acme.io",
+                "icon": "mail",
+                "can_retry": true,
+                "args": "{\"to\":\"billing@acme.io\",\"template\":\"invoice_receipt\",\"attempt\":3}",
+                "error": "SMTP 421 rate limit exceeded; retry after 30s"
+              }
+            },
+            {
+              "id": "capped_long",
+              "props": {
+                "name": "inspect_schema",
+                "status": "success",
+                "summary": "14 columns",
+                "icon": "file",
+                "duration": 640,
+                "max_code_height": 140,
+                "result": "{\"table\":\"invoices\",\"columns\":[\"id\",\"customer_id\",\"currency\",\"subtotal_cents\",\"tax_cents\",\"total_cents\",\"status\",\"issued_at\",\"due_at\",\"paid_at\",\"vat_id\",\"country\",\"region\",\"updated_at\"],\"row_count\":48210,\"indexed\":true}"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "groups",
+      "title": "Tool call groups",
+      "rows": [
+        {
+          "id": "group_states",
+          "title": "Group states",
+          "props": {
+            "kind": "group",
+            "width": 440
+          },
+          "cells": [
+            {
+              "id": "collapsed",
+              "props": {
+                "cards": [
+                  {
+                    "name": "search_docs",
+                    "status": "success",
+                    "summary": "8 hits",
+                    "icon": "search",
+                    "duration": 620
+                  },
+                  {
+                    "name": "query_ledger",
+                    "status": "success",
+                    "summary": "48 rows",
+                    "icon": "database",
+                    "duration": 1180
+                  },
+                  {
+                    "name": "read_policy",
+                    "status": "success",
+                    "summary": "refunds.md",
+                    "icon": "file",
+                    "duration": 600
+                  }
+                ]
+              }
+            },
+            {
+              "id": "expanded_mixed",
+              "props": {
+                "default_open": true,
+                "cards": [
+                  {
+                    "name": "search_docs",
+                    "status": "success",
+                    "summary": "Found webhook spec",
+                    "icon": "search",
+                    "duration": 520
+                  },
+                  {
+                    "name": "send_webhook",
+                    "status": "error",
+                    "summary": "HTTP 504",
+                    "icon": "globe",
+                    "duration": 940,
+                    "open_on_error": false,
+                    "error": "Upstream endpoint timed out"
+                  },
+                  {
+                    "name": "log_audit",
+                    "status": "success",
+                    "summary": "Recorded incident #412",
+                    "icon": "terminal",
+                    "duration": 440
+                  }
+                ]
+              }
+            },
+            {
+              "id": "running",
+              "props": {
+                "cards": [
+                  {
+                    "name": "search_docs",
+                    "status": "success",
+                    "summary": "3 guides",
+                    "icon": "search",
+                    "duration": 380
+                  },
+                  {
+                    "name": "query_invoices",
+                    "status": "running",
+                    "summary": "Scanning EU accounts",
+                    "icon": "database"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "slug": "tool-access-map",
+  "name": "Tool Access Map",
+  "category": "Agents",
+  "description": "Hub-and-spoke agent tool map with orthogonal rounded connectors, blocked tools, multi-agent tabs, and inline Calls detail panel.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Tool maps & calls panel",
+      "rows": [
+        {
+          "id": "multi-agent",
+          "title": "Default & switched tab",
+          "props": {
+            "width": 640,
+            "title": "Tool access",
+            "tools": [
+              { "id": "slack", "name": "Slack", "icon": "slack", "description": "Post thread updates" },
+              { "id": "github", "name": "GitHub", "icon": "github", "description": "Read PR diffs and checks" },
+              { "id": "stripe", "name": "Stripe", "icon": "stripe", "description": "Inspect invoices and webhooks" },
+              { "id": "notion", "name": "Notion", "icon": "notion", "description": "Search incident runbooks" },
+              { "id": "figma", "name": "Figma", "icon": "figma", "description": "Read design tokens" },
+              { "id": "postgres", "name": "Postgres", "icon": "postgres", "description": "Query read replicas" }
+            ],
+            "agents": [
+              {
+                "id": "billing",
+                "name": "Billing agent",
+                "model": "Claude Opus",
+                "avatar": "claude",
+                "status": "running",
+                "task": "Reconcile failed EU VAT webhook retries across Q3 enterprise invoices",
+                "tools": [
+                  {
+                    "id": "slack",
+                    "calls": [
+                      { "id": "k1", "status": "done", "input": "{\"channel\":\"#billing-ops\",\"text\":\"Checking retry queue\"}", "output": "{\"ok\":true}", "at": 14000, "duration": 290 },
+                      { "id": "k2", "status": "done", "input": "{\"channel\":\"#billing-ops\",\"text\":\"Found 3 failed VAT hooks\"}", "output": "{\"ok\":true}", "at": 46000, "duration": 420 }
+                    ]
+                  },
+                  {
+                    "id": "github",
+                    "calls": [
+                      { "id": "g1", "status": "done", "input": "{\"repo\":\"acme/billing\",\"pr\":418}", "output": "{\"files\":6,\"checks\":\"pass\"}", "at": 22000, "duration": 380 },
+                      { "id": "g2", "status": "failed", "input": "{\"repo\":\"acme/billing\",\"ref\":\"v2.14.3\",\"check\":\"webhook-e2e\"}", "error": "HTTP 429 rate limit exceeded on check-runs endpoint", "at": 58000, "duration": 940, "replay": true }
+                    ]
+                  },
+                  {
+                    "id": "stripe",
+                    "calls": [
+                      { "id": "s1", "status": "done", "input": "{\"customer\":\"cus_eu_942\",\"limit\":5}", "output": "{\"invoices\":4}", "at": 31000, "duration": 510 },
+                      { "id": "s2", "status": "running", "input": "{\"event\":\"evt_1Q9xVat\",\"action\":\"replay_webhook\"}", "at": 79000 }
+                    ]
+                  },
+                  {
+                    "id": "notion",
+                    "calls": []
+                  }
+                ]
+              },
+              {
+                "id": "release",
+                "name": "Release bot",
+                "model": "GPT-5",
+                "avatar": "openai",
+                "status": "done",
+                "task": "Draft v2.15 release notes from merged pull requests",
+                "tools": [
+                  {
+                    "id": "slack",
+                    "calls": [
+                      { "id": "rk1", "status": "done", "input": "{\"channel\":\"#releases\",\"text\":\"v2.15 notes ready\"}", "output": "{\"ok\":true}", "at": 92000, "duration": 240 }
+                    ]
+                  },
+                  {
+                    "id": "github",
+                    "calls": [
+                      { "id": "rg1", "status": "done", "input": "{\"repo\":\"acme/app\",\"since\":\"v2.14.0\"}", "output": "{\"merged\":26}", "at": 18000, "duration": 610 }
+                    ]
+                  },
+                  {
+                    "id": "notion",
+                    "calls": [
+                      { "id": "rn1", "status": "done", "input": "{\"page\":\"Release v2.15\"}", "output": "{\"updated\":true}", "at": 74000, "duration": 330 }
+                    ]
+                  },
+                  {
+                    "id": "postgres",
+                    "calls": []
+                  }
+                ]
+              },
+              {
+                "id": "triage",
+                "name": "Triage agent",
+                "model": "Gemini 2.5",
+                "avatar": "gemini",
+                "status": "waiting",
+                "task": "Waiting for approval before updating Figma tokens",
+                "tools": [
+                  { "id": "slack", "calls": [] },
+                  { "id": "figma", "calls": [] }
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "default_agent": "billing"
+              }
+            },
+            {
+              "id": "switched-agent",
+              "props": {
+                "default_agent": "release"
+              }
+            }
+          ]
+        },
+        {
+          "id": "modes",
+          "title": "Single, panel & narrow",
+          "props": {
+            "title": "Tool access"
+          },
+          "cells": [
+            {
+              "id": "single-agent",
+              "props": {
+                "width": 640,
+                "tools": [
+                  { "id": "github", "name": "GitHub", "icon": "github" },
+                  { "id": "slack", "name": "Slack", "icon": "slack" },
+                  { "id": "stripe", "name": "Stripe", "icon": "stripe" },
+                  { "id": "notion", "name": "Notion", "icon": "notion" }
+                ],
+                "agents": [
+                  {
+                    "id": "solo",
+                    "name": "Deploy guard",
+                    "model": "Claude Sonnet",
+                    "avatar": "claude",
+                    "status": "done",
+                    "task": "Verified migration checksums and canary latency",
+                    "tools": [
+                      {
+                        "id": "github",
+                        "calls": [
+                          { "id": "sg1", "status": "done", "input": "{\"sha\":\"9c4a12e\"}", "output": "{\"checks\":14}", "at": 12000, "duration": 310 }
+                        ]
+                      },
+                      {
+                        "id": "slack",
+                        "calls": [
+                          { "id": "sk1", "status": "done", "input": "{\"channel\":\"#deploy\"}", "output": "{\"ok\":true}", "at": 26000, "duration": 180 }
+                        ]
+                      },
+                      { "id": "notion", "calls": [] }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "calls-panel",
+              "props": {
+                "width": 640,
+                "default_agent": "billing",
+                "open_tool": "github",
+                "can_replay": true,
+                "tools": [
+                  { "id": "slack", "name": "Slack", "icon": "slack", "description": "Post thread updates" },
+                  { "id": "github", "name": "GitHub", "icon": "github", "description": "Read PR diffs and checks" },
+                  { "id": "stripe", "name": "Stripe", "icon": "stripe", "description": "Inspect invoices and webhooks" },
+                  { "id": "notion", "name": "Notion", "icon": "notion", "description": "Search incident runbooks" }
+                ],
+                "agents": [
+                  {
+                    "id": "billing",
+                    "name": "Billing agent",
+                    "model": "Claude Opus",
+                    "avatar": "claude",
+                    "status": "running",
+                    "task": "Reconcile failed EU VAT webhook retries",
+                    "tools": [
+                      {
+                        "id": "github",
+                        "calls": [
+                          { "id": "g1", "status": "done", "input": "{\"repo\":\"acme/billing\",\"pr\":418}", "output": "{\"files\":6,\"checks\":\"pass\"}", "at": 22000, "duration": 380 },
+                          { "id": "g2", "status": "failed", "input": "{\"repo\":\"acme/billing\",\"ref\":\"v2.14.3\",\"check\":\"webhook-e2e\"}", "error": "HTTP 429 rate limit exceeded on check-runs endpoint", "at": 58000, "duration": 940, "replay": true }
+                        ]
+                      },
+                      {
+                        "id": "slack",
+                        "calls": [
+                          { "id": "k1", "status": "done", "input": "{\"channel\":\"#billing-ops\"}", "output": "{\"ok\":true}", "at": 14000, "duration": 290 }
+                        ]
+                      },
+                      { "id": "stripe", "calls": [] }
+                    ]
+                  },
+                  {
+                    "id": "release",
+                    "name": "Release bot",
+                    "model": "GPT-5",
+                    "avatar": "openai",
+                    "status": "done",
+                    "tools": [
+                      { "id": "github", "calls": [] }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 460,
+                "default_agent": "billing",
+                "tools": [
+                  { "id": "slack", "name": "Slack", "icon": "slack" },
+                  { "id": "github", "name": "GitHub", "icon": "github" },
+                  { "id": "stripe", "name": "Stripe", "icon": "stripe" },
+                  { "id": "notion", "name": "Notion", "icon": "notion" },
+                  { "id": "figma", "name": "Figma", "icon": "figma" },
+                  { "id": "postgres", "name": "Postgres", "icon": "postgres" }
+                ],
+                "agents": [
+                  {
+                    "id": "billing",
+                    "name": "Billing agent",
+                    "model": "Claude Opus",
+                    "avatar": "claude",
+                    "status": "running",
+                    "task": "Reconcile failed EU VAT webhook retries",
+                    "tools": [
+                      {
+                        "id": "slack",
+                        "calls": [
+                          { "id": "nk1", "status": "done", "input": "{\"channel\":\"#ops\"}", "output": "ok", "at": 14000, "duration": 310 }
+                        ]
+                      },
+                      {
+                        "id": "github",
+                        "calls": [
+                          { "id": "ng1", "status": "failed", "input": "{\"pr\":418}", "error": "HTTP 429", "at": 42000, "duration": 780 }
+                        ]
+                      },
+                      {
+                        "id": "stripe",
+                        "calls": [
+                          { "id": "ns1", "status": "running", "input": "{\"event\":\"evt_92\"}", "at": 68000 }
+                        ]
+                      },
+                      { "id": "notion", "calls": [] }
+                    ]
+                  },
+                  {
+                    "id": "release",
+                    "name": "Release bot",
+                    "model": "GPT-5",
+                    "avatar": "openai",
+                    "status": "done",
+                    "tools": [
+                      { "id": "github", "calls": [] }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

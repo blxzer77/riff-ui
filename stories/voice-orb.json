@@ -1,0 +1,104 @@
+{
+  "slug": "voice-orb",
+  "name": "Voice Orb",
+  "category": "Product Scenes",
+  "description": "3D Fibonacci-sphere voice orb with idle, listening, thinking, and speaking projections, radial glow, pointer repulsion, and pulsing status caption.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "all",
+          "title": "Idle, listening, thinking & speaking",
+          "cells": [
+            {
+              "id": "idle",
+              "props": {
+                "state": "idle"
+              }
+            },
+            {
+              "id": "listening",
+              "props": {
+                "state": "listening",
+                "level": 0.65
+              }
+            },
+            {
+              "id": "thinking",
+              "props": {
+                "state": "thinking"
+              }
+            },
+            {
+              "id": "speaking",
+              "props": {
+                "state": "speaking",
+                "level": 0.72
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Customization & button mode",
+      "rows": [
+        {
+          "id": "custom",
+          "title": "Custom accent, size, labels & pressable",
+          "cells": [
+            {
+              "id": "violet-listening",
+              "props": {
+                "state": "listening",
+                "level": 0.65,
+                "accent": "#7c5cff",
+                "size": 180,
+                "label": {
+                  "listening": "Capturing audio"
+                }
+              }
+            },
+            {
+              "id": "violet-speaking",
+              "props": {
+                "state": "speaking",
+                "level": 0.72,
+                "accent": "#7c5cff",
+                "size": 180,
+                "label": {
+                  "speaking": "Responding"
+                }
+              }
+            },
+            {
+              "id": "no-label-button",
+              "props": {
+                "state": "idle",
+                "size": 180,
+                "label": false,
+                "pressable": true
+              }
+            },
+            {
+              "id": "dense-thinking",
+              "props": {
+                "state": "thinking",
+                "size": 180,
+                "dots": 720,
+                "accent": "#10b981",
+                "label": {
+                  "thinking": "Reasoning"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "slug": "agent-lanes",
+  "name": "Agent Lanes",
+  "category": "Agents",
+  "description": "Live multi-agent timeline with tasks growing into now, curved hand-offs between agents, and approvals directly on waiting blocks.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "timelines",
+      "title": "Team timelines",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Live team & 2h window",
+          "cells": [
+            {
+              "id": "team-live",
+              "props": {
+                "width": 720,
+                "title": "Agents",
+                "now": 1800000,
+                "span": 1800000,
+                "agents": [
+                  { "id": "a1", "name": "Claude", "model": "Sonnet 4.5", "avatar": "claude" },
+                  { "id": "a2", "name": "Codex", "model": "GPT-5", "avatar": "openai" },
+                  { "id": "a3", "name": "Gemini", "model": "2.5 Pro", "avatar": "gemini" },
+                  { "id": "a4", "name": "Alex Rivera", "model": "Planner" }
+                ],
+                "tasks": [
+                  {
+                    "id": "t0",
+                    "agentId": "a4",
+                    "title": "Scope webhook rotation",
+                    "status": "done",
+                    "start": 120000,
+                    "end": 540000,
+                    "handoffTo": "t1",
+                    "tools": ["notion", "google"],
+                    "summary": ["Mapped 4 signing consumers", "Drafted rollout checklist"]
+                  },
+                  {
+                    "id": "t1",
+                    "agentId": "a1",
+                    "title": "Audit signature verifier",
+                    "status": "done",
+                    "start": 600000,
+                    "end": 1080000,
+                    "handoffTo": "t2",
+                    "tools": ["github"],
+                    "summary": ["Found 2 single-secret checks"]
+                  },
+                  {
+                    "id": "t1b",
+                    "agentId": "a1",
+                    "title": "Write replay fixtures",
+                    "status": "running",
+                    "start": 1140000,
+                    "tools": ["github"]
+                  },
+                  {
+                    "id": "t2",
+                    "agentId": "a2",
+                    "title": "Deploy dual-secret config",
+                    "status": "waiting",
+                    "start": 1140000,
+                    "ask": "Approve rolling out rotated HMAC keys to staging.",
+                    "tools": ["github", "slack"]
+                  },
+                  {
+                    "id": "t3a",
+                    "agentId": "a3",
+                    "title": "Backfill Stripe events",
+                    "status": "running",
+                    "start": -300000,
+                    "tools": ["stripe"]
+                  },
+                  {
+                    "id": "t3b",
+                    "agentId": "a3",
+                    "title": "Replay dead-letter queue",
+                    "status": "failed",
+                    "start": 480000,
+                    "end": 840000
+                  }
+                ]
+              }
+            },
+            {
+              "id": "two-hour-window",
+              "props": {
+                "width": 720,
+                "title": "Release pipeline",
+                "now": 7200000,
+                "span": 7200000,
+                "agents": [
+                  { "id": "a1", "name": "Claude", "model": "Sonnet 4.5", "avatar": "claude" },
+                  { "id": "a2", "name": "Codex", "model": "GPT-5", "avatar": "openai" },
+                  { "id": "a3", "name": "Gemini", "model": "2.5 Pro", "avatar": "gemini" }
+                ],
+                "tasks": [
+                  {
+                    "id": "r1",
+                    "agentId": "a1",
+                    "title": "Collect merged PRs",
+                    "status": "done",
+                    "start": 900000,
+                    "end": 2700000,
+                    "handoffTo": "r2",
+                    "tools": ["github"]
+                  },
+                  {
+                    "id": "r2",
+                    "agentId": "a2",
+                    "title": "Run contract test matrix",
+                    "status": "done",
+                    "start": 2880000,
+                    "end": 5400000,
+                    "handoffTo": "r3",
+                    "tools": ["github"]
+                  },
+                  {
+                    "id": "r3",
+                    "agentId": "a3",
+                    "title": "Draft release notes & notify",
+                    "status": "running",
+                    "start": 5580000,
+                    "tools": ["notion", "slack"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "variants",
+          "title": "Highlight, idle/failed & narrow (<=520px)",
+          "cells": [
+            {
+              "id": "highlighted-lane",
+              "props": {
+                "width": 720,
+                "title": "Agents",
+                "now": 1800000,
+                "span": 1800000,
+                "highlight": "a2",
+                "agents": [
+                  { "id": "a1", "name": "Claude", "model": "Sonnet 4.5", "avatar": "claude" },
+                  { "id": "a2", "name": "Codex", "model": "GPT-5", "avatar": "openai" },
+                  { "id": "a3", "name": "Gemini", "model": "2.5 Pro", "avatar": "gemini" }
+                ],
+                "tasks": [
+                  {
+                    "id": "h1",
+                    "agentId": "a1",
+                    "title": "Inspect schema diff",
+                    "status": "done",
+                    "start": 240000,
+                    "end": 780000,
+                    "handoffTo": "h2"
+                  },
+                  {
+                    "id": "h2",
+                    "agentId": "a2",
+                    "title": "Generate migration SQL",
+                    "status": "running",
+                    "start": 840000,
+                    "tools": ["github"]
+                  },
+                  {
+                    "id": "h3",
+                    "agentId": "a3",
+                    "title": "Verify read replica lag",
+                    "status": "done",
+                    "start": 420000,
+                    "end": 1260000
+                  }
+                ]
+              }
+            },
+            {
+              "id": "idle-and-failed",
+              "props": {
+                "width": 720,
+                "title": "Nightly jobs",
+                "now": 1800000,
+                "span": 1800000,
+                "agents": [
+                  { "id": "a1", "name": "Billing Bot", "model": "Sonnet 4.5" },
+                  { "id": "a2", "name": "Sync Runner", "model": "GPT-5" }
+                ],
+                "tasks": [
+                  {
+                    "id": "n1",
+                    "agentId": "a1",
+                    "title": "Reconcile Stripe ledger",
+                    "status": "done",
+                    "start": 300000,
+                    "end": 1140000,
+                    "tools": ["stripe"]
+                  },
+                  {
+                    "id": "n2",
+                    "agentId": "a2",
+                    "title": "Export HubSpot contacts",
+                    "status": "failed",
+                    "start": 660000,
+                    "end": 1380000
+                  }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 440,
+                "title": "Agents",
+                "now": 1800000,
+                "span": 1800000,
+                "agents": [
+                  { "id": "a1", "name": "Claude", "model": "Sonnet 4.5", "avatar": "claude" },
+                  { "id": "a2", "name": "Codex", "model": "GPT-5", "avatar": "openai" },
+                  { "id": "a3", "name": "Alex Rivera", "model": "Planner" }
+                ],
+                "tasks": [
+                  {
+                    "id": "m1",
+                    "agentId": "a1",
+                    "title": "Patch webhook middleware",
+                    "status": "running",
+                    "start": 720000,
+                    "tools": ["github"]
+                  },
+                  {
+                    "id": "m2",
+                    "agentId": "a2",
+                    "title": "Approve staging deploy",
+                    "status": "waiting",
+                    "start": 900000,
+                    "ask": "Deploy rotated keys to staging?"
+                  },
+                  {
+                    "id": "m3",
+                    "agentId": "a3",
+                    "title": "Summarize changelog",
+                    "status": "done",
+                    "start": 180000,
+                    "end": 840000,
+                    "handoffTo": "m1"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

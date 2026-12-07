@@ -1,0 +1,196 @@
+{
+  "slug": "agent-steering",
+  "name": "Agent Steering",
+  "category": "Agents",
+  "description": "Live agent plan with inline steering notes, next-step queue, and interrupt composer.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Run states",
+      "rows": [
+        {
+          "id": "active",
+          "title": "Running & paused",
+          "cells": [
+            {
+              "id": "running",
+              "props": {
+                "title": "Migrate checkout webhooks",
+                "agent": "Repo agent",
+                "status": "running",
+                "elapsed_ms": 126000,
+                "width": 440,
+                "can_pause": true,
+                "can_interrupt": true,
+                "can_remove": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Scan webhook handlers and fixtures",
+                    "status": "done",
+                    "duration_ms": 24300
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Rewrite signature verification middleware",
+                    "status": "active",
+                    "elapsed_ms": 18400,
+                    "notes": [
+                      {
+                        "id": "n1",
+                        "text": "Keep legacy HMAC header accepted for 7 days",
+                        "picked": "now"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Update contract tests",
+                    "status": "pending"
+                  },
+                  {
+                    "id": "s4",
+                    "title": "Open pull request with rollout notes",
+                    "status": "pending"
+                  }
+                ],
+                "queue": [
+                  {
+                    "id": "q1",
+                    "text": "Run the Stripe replay fixture before opening the PR"
+                  },
+                  {
+                    "id": "q2",
+                    "text": "Tag @payments-oncall as reviewer"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "paused",
+              "props": {
+                "title": "Audit Q3 pricing rules",
+                "agent": "Billing agent",
+                "status": "paused",
+                "elapsed_ms": 74000,
+                "width": 440,
+                "can_resume": true,
+                "can_interrupt": true,
+                "can_remove": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Load active enterprise price books",
+                    "status": "done",
+                    "duration_ms": 12800
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Compare annual renewal discounts",
+                    "status": "active",
+                    "elapsed_ms": 31200,
+                    "notes": [
+                      {
+                        "id": "n2",
+                        "text": "Exclude pilot cohorts from grandfathering",
+                        "picked": "next"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Summarize margin delta by region",
+                    "status": "pending"
+                  }
+                ],
+                "queue": [
+                  {
+                    "id": "q1",
+                    "text": "Include APAC currency floor in summary"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "variants",
+          "title": "Done & narrow",
+          "cells": [
+            {
+              "id": "done",
+              "props": {
+                "title": "Backfill invoice tax IDs",
+                "agent": "Billing agent",
+                "status": "done",
+                "elapsed_ms": 192000,
+                "width": 440,
+                "can_remove": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Fetch missing EU VAT registrations",
+                    "status": "done",
+                    "duration_ms": 42100
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Patch draft invoice metadata",
+                    "status": "done",
+                    "duration_ms": 89400
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Verify ledger totals match",
+                    "status": "done",
+                    "duration_ms": 60500
+                  }
+                ],
+                "queue": [
+                  {
+                    "id": "q1",
+                    "text": "Notify finance channel after completion"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Prepare release checklist",
+                "agent": "Release agent",
+                "status": "running",
+                "elapsed_ms": 48000,
+                "width": 340,
+                "compose": false,
+                "can_pause": true,
+                "highlight": ["s2"],
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Collect merged pull requests",
+                    "status": "done",
+                    "duration_ms": 16200
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Verify database migration order",
+                    "status": "active",
+                    "elapsed_ms": 9500
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Publish staging changelog",
+                    "status": "pending"
+                  }
+                ],
+                "queue": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

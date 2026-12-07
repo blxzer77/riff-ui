@@ -1,0 +1,165 @@
+{
+  "slug": "permission-request",
+  "name": "Permission Request",
+  "category": "Agents",
+  "description": "Single-right agent permission card with risk badges, impact preview, duration scope selector, and folded decision bar",
+  "sections": [
+    {
+      "id": "pending",
+      "title": "Pending requests",
+      "rows": [
+        {
+          "id": "risk-levels",
+          "title": "Risky, destructive & safe",
+          "props": {
+            "width": 420,
+            "now": 1700000000000
+          },
+          "cells": [
+            {
+              "id": "risky",
+              "props": {
+                "agent": { "name": "Claude", "model": "Sonnet 4.5", "avatar": "claude" },
+                "action": "push to main",
+                "target": "acme/web",
+                "toolIcon": "github",
+                "risk": "risky",
+                "reason": "Applies the verified checkout tax fix after passing CI.",
+                "previewLimit": 3,
+                "preview": [
+                  { "id": "f1", "label": "src/checkout/tax.ts", "meta": "+18 -4", "icon": "file" },
+                  { "id": "f2", "label": "src/checkout/totals.ts", "meta": "+6 -2", "icon": "file" },
+                  { "id": "f3", "label": "Branch main", "meta": "fast-forward", "icon": "branch" },
+                  { "id": "f4", "label": "tests/tax.spec.ts", "meta": "+24", "icon": "file" }
+                ]
+              }
+            },
+            {
+              "id": "destructive",
+              "props": {
+                "agent": { "name": "OpenAI", "model": "o3-mini", "avatar": "openai" },
+                "action": "refund 12 duplicate invoices",
+                "target": "Stripe · prod",
+                "toolIcon": "stripe",
+                "risk": "destructive",
+                "reason": "Reverses double-charged October renewals.",
+                "scopes": ["once", "timed", "always"],
+                "preview": [
+                  { "id": "r1", "label": "12 customer charges", "meta": "$4,320.00", "icon": "dollar" },
+                  { "id": "r2", "label": "Send refund receipts", "meta": "12 emails", "icon": "mail" }
+                ]
+              }
+            },
+            {
+              "id": "safe",
+              "props": {
+                "agent": { "name": "Gemini", "model": "2.5 Pro", "avatar": "gemini" },
+                "action": "send weekly digest",
+                "target": "team@acme.io",
+                "toolIcon": "mail",
+                "risk": "safe",
+                "defaultScope": "timed",
+                "duration": 30
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decided",
+      "title": "Decided states",
+      "rows": [
+        {
+          "id": "outcomes",
+          "title": "Timed, always, denied & expired",
+          "props": {
+            "width": 420,
+            "now": 1700000000000
+          },
+          "cells": [
+            {
+              "id": "allowed-timed",
+              "props": {
+                "agent": { "name": "Claude", "avatar": "claude" },
+                "action": "push to main",
+                "duration": 60,
+                "decision": {
+                  "allow": true,
+                  "scope": "timed",
+                  "at": 1699998920000,
+                  "until": 1700002520000
+                }
+              }
+            },
+            {
+              "id": "allowed-always",
+              "props": {
+                "agent": { "name": "Gemini", "avatar": "gemini" },
+                "action": "read Linear issues",
+                "decision": {
+                  "allow": true,
+                  "scope": "always",
+                  "at": 1699998920000
+                }
+              }
+            },
+            {
+              "id": "denied",
+              "props": {
+                "agent": { "name": "OpenAI", "avatar": "openai" },
+                "action": "refund 12 duplicate invoices",
+                "decision": {
+                  "allow": false,
+                  "scope": "once",
+                  "at": 1699998920000
+                }
+              }
+            },
+            {
+              "id": "expired",
+              "props": {
+                "agent": { "name": "Claude", "avatar": "claude" },
+                "action": "deploy staging cluster",
+                "duration": 60,
+                "decision": {
+                  "allow": true,
+                  "scope": "timed",
+                  "at": 1699990000000,
+                  "until": 1699993600000
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive",
+      "title": "Narrow width",
+      "rows": [
+        {
+          "id": "compact",
+          "title": "340px narrow",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "width": 340,
+                "now": 1700000000000,
+                "agent": { "name": "Ops Agent" },
+                "action": "invite external auditor",
+                "target": "audit@kestrel.dev",
+                "risk": "risky",
+                "reason": "Grants temporary read-only access for Q3 compliance review.",
+                "preview": [
+                  { "id": "u1", "label": "audit@kestrel.dev", "meta": "Viewer", "icon": "user" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

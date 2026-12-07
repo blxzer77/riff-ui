@@ -1,0 +1,72 @@
+{
+  "slug": "gradient-floor",
+  "name": "Gradient Floor",
+  "category": "Backgrounds",
+  "description": "Ambient dual-layer blurred gradient horizon with additive specular bloom",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "palettes",
+      "title": "Palettes",
+      "rows": [
+        {
+          "id": "default-ocean",
+          "title": "Default & Ocean",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 480,
+                "height": 240,
+                "speed": 0,
+                "label": "Default"
+              }
+            },
+            {
+              "id": "ocean",
+              "props": {
+                "width": 480,
+                "height": 240,
+                "speed": 0,
+                "colors": ["#22D3EE", "#3B82F6", "#6366F1"],
+                "label": "Ocean"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Sizing & foreground content",
+      "rows": [
+        {
+          "id": "compact-overlay",
+          "title": "Compact & Content",
+          "cells": [
+            {
+              "id": "compact",
+              "props": {
+                "width": 320,
+                "height": 200,
+                "speed": 0,
+                "colors": ["#A3E635", "#10B981", "#0D9488"],
+                "label": "Compact 320×200"
+              }
+            },
+            {
+              "id": "with-content",
+              "props": {
+                "width": 480,
+                "height": 240,
+                "speed": 0,
+                "headline": "Built to feel alive",
+                "subtitle": "Ambient gradient floor behind foreground content."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

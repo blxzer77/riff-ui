@@ -1,0 +1,220 @@
+{
+  "slug": "agent-handoff",
+  "name": "Agent Handoff",
+  "category": "Agents",
+  "description": "Multi-agent relay showing handoff columns between consecutive agents, carried context items, and what got lost on the way.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "relays",
+      "title": "Relay states",
+      "rows": [
+        {
+          "id": "desktop",
+          "title": "Active & empty relays",
+          "cells": [
+            {
+              "id": "relay",
+              "props": {
+                "width": 920,
+                "can_assign": true,
+                "can_restore": true,
+                "agents": [
+                  {
+                    "id": "researcher",
+                    "name": "Researcher",
+                    "model": "claude-sonnet-4",
+                    "description": "Gathers benchmarks, customer quotes, and release facts from workspace docs.",
+                    "cost": 0.018
+                  },
+                  {
+                    "id": "writer",
+                    "name": "Writer",
+                    "model": "claude-sonnet-4",
+                    "description": "Drafts positioning copy, launch posts, and changelog notes from sourced facts.",
+                    "cost": 0.042
+                  },
+                  {
+                    "id": "reviewer",
+                    "name": "Reviewer",
+                    "model": "gpt-4.1",
+                    "description": "Checks claims against sources, verifies tone, and flags missing caveats.",
+                    "cost": 0.009
+                  }
+                ],
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "title": "Launch post",
+                    "logo": "file-text",
+                    "status": "working",
+                    "agent": "writer",
+                    "note": "Drafting section 3",
+                    "description": "Announce v2.4 streaming workflows with verified customer latency benchmarks.",
+                    "tools": [
+                      { "id": "tl1", "name": "Docs", "logo": "file-text", "detail": "12 files" },
+                      { "id": "tl2", "name": "Search", "logo": "search", "detail": "4 queries" }
+                    ]
+                  },
+                  {
+                    "id": "t2",
+                    "title": "Pricing page copy",
+                    "logo": "globe",
+                    "status": "todo",
+                    "description": "Refresh enterprise tier comparison table before Q3 launch."
+                  },
+                  {
+                    "id": "t3",
+                    "title": "API migration note",
+                    "logo": "file-text",
+                    "status": "done",
+                    "note": "Approved"
+                  },
+                  {
+                    "id": "t4",
+                    "title": "Security FAQ",
+                    "logo": "search",
+                    "status": "warning",
+                    "note": "2 claims unverified"
+                  }
+                ],
+                "handoffs": [
+                  {
+                    "id": "h2",
+                    "from": "researcher",
+                    "to": "writer",
+                    "task": "t3",
+                    "items": [
+                      { "id": "i4", "label": "v2.4 breaking changes", "kind": "decision" },
+                      { "id": "i5", "label": "SDK upgrade guide", "kind": "source" }
+                    ]
+                  },
+                  {
+                    "id": "h1",
+                    "from": "researcher",
+                    "to": "writer",
+                    "task": "t1",
+                    "items": [
+                      { "id": "i1", "label": "benchmarks.md", "kind": "file" },
+                      { "id": "i2", "label": "p99 latency dropped 42%", "kind": "fact" },
+                      {
+                        "id": "i3",
+                        "label": "Enterprise quote caveat",
+                        "kind": "note",
+                        "lost": true,
+                        "why": "Trimmed when handoff summary exceeded 4k tokens."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "h3",
+                    "from": "writer",
+                    "to": "reviewer",
+                    "task": "t4",
+                    "items": [
+                      { "id": "i6", "label": "SOC 2 Type II scope", "kind": "fact" },
+                      {
+                        "id": "i7",
+                        "label": "Regional residency table",
+                        "kind": "file",
+                        "lost": true,
+                        "why": "Attachment reference was dropped during markdown export."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "empty-relay",
+              "props": {
+                "width": 640,
+                "agents": [
+                  {
+                    "id": "researcher",
+                    "name": "Researcher",
+                    "model": "claude-sonnet-4",
+                    "description": "Gathers benchmarks and product release facts."
+                  },
+                  {
+                    "id": "writer",
+                    "name": "Writer",
+                    "model": "claude-sonnet-4",
+                    "description": "Drafts launch posts and changelog entries."
+                  }
+                ],
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "title": "Launch post",
+                    "logo": "file-text",
+                    "status": "todo",
+                    "description": "Announce v2.4 streaming workflows."
+                  }
+                ],
+                "handoffs": []
+              }
+            }
+          ]
+        },
+        {
+          "id": "responsive",
+          "title": "Narrow stack",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "width": 420,
+                "can_restore": true,
+                "agents": [
+                  {
+                    "id": "researcher",
+                    "name": "Researcher",
+                    "model": "claude-sonnet-4",
+                    "description": "Gathers benchmarks and product release facts.",
+                    "cost": 0.014
+                  },
+                  {
+                    "id": "writer",
+                    "name": "Writer",
+                    "model": "claude-sonnet-4",
+                    "description": "Drafts launch posts from sourced facts.",
+                    "cost": 0.031
+                  }
+                ],
+                "tasks": [
+                  {
+                    "id": "t1",
+                    "title": "Launch post",
+                    "logo": "file-text",
+                    "status": "working",
+                    "agent": "writer",
+                    "note": "Drafting section 3"
+                  }
+                ],
+                "handoffs": [
+                  {
+                    "id": "h1",
+                    "from": "researcher",
+                    "to": "writer",
+                    "task": "t1",
+                    "items": [
+                      { "id": "i1", "label": "benchmarks.md", "kind": "file" },
+                      {
+                        "id": "i2",
+                        "label": "Enterprise quote caveat",
+                        "kind": "note",
+                        "lost": true,
+                        "why": "Trimmed during context compaction."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

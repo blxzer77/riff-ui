@@ -6,8 +6,8 @@
 
 原库 riff-uiux 共 220 个组件，分 25 类。
 
-- **不做（44 个）**：App screens 的 43 个屏幕级组件（`settings-*`、`crm`、`agent-chat`、`workflow-builder` 等），以及 `toaster`。它们残留 `X$1` 这类压缩名、依赖 `src/internal/core.tsx`，不能当规格用。riff-ui 只放组件库，屏幕由应用自己用组件拼。
-- **要做（176 个）**：其余各类。原库的组件文件互不引用，每个都是独立的，所以先后顺序看的是 gpui-base 已有哪些行为，以及组件之间共用的样式和交互模式。
+- **不做（49 个）**：App screens 的 43 个屏幕级组件（`settings-*`、`crm`、`agent-chat`、`workflow-builder` 等）、`toaster`，以及 5 个经核实依赖 `src/internal/core.tsx` 或残留 `X$1` 压缩名的组件（`decision-card`、`mission-control`、`mission-timeline`、`run-inspector`、`glass-folder`）。它们不能当规格用；riff-ui 只放组件库，屏幕由应用自己用组件拼。
+- **要做（171 个）**：其余各类干净规格组件。原库的组件文件互不引用，每个都是独立的，所以先后顺序看的是 gpui-base 已有哪些行为，以及组件之间共用的样式和交互模式。
 
 ## 已知遗留
 
@@ -56,14 +56,16 @@
 - `code-block` 已一并解决 `--riff-font-mono` 等宽字体遗留。
 - 阶段 4 的 12 个组件已全部完成；下一阶段进入阶段 5（复合组件）。
 
-### 阶段 5：复合组件
+### 阶段 5：复合与专项组件（已完成，累计 171 / 171，范围内 100%）
 
-按子阶段拆分推进：
+按子阶段推进并全部收官：
 
-- **阶段 5A：Chat（10 个，已完成）**：~~`thinking-loader`~~（已完成）、~~`thinking-state`~~（已完成）、~~`writing-assistant`~~（已完成）、~~`message-actions`~~（已完成）、~~`model-picker`~~（已完成）、~~`comments-panel`~~（已完成）、~~`comment-thread`~~（已完成）、~~`cited-answer`~~（已完成）、~~`ai-answer`~~（已完成）、~~`chat-composer`~~（已完成）。
-- **阶段 5B：Cards + Feedback + 小工具（10 个，已完成）**：~~`shimmer-loader`~~（已完成）、~~`number-ticker`~~（已完成）、~~`grid-background`~~（已完成）、~~`reaction-bar`~~（已完成）、~~`tips-panel`~~（已完成）、~~`setup-guide`~~（已完成）、~~`decision-inbox`~~（已完成）、~~`smart-recommendation`~~（已完成）、~~`project-card`~~（已完成）、~~`email-draft`~~（已完成）；至此 Buttons、Loaders、Numbers、Cards、Feedback 分类中全部纯 2D 组件均已收官（涉及 3D / `filter: blur` / `mix-blend-mode` / `conic-gradient` 的 `tilt-card`、`text-reveal`、`blur-crossfade`、`gradient-floor`、`invoice-credit`、`integration-picker` 留待与用户确认视觉取舍方案）。
-- **阶段 5C：Data display + Analytics（10 个，已完成）**：~~`change-summary`~~（已完成）、~~`kpi-chart`~~（已完成）、~~`compact-breakdown`~~（已完成）、~~`experiment-card`~~（已完成）、~~`trend-chart`~~（已完成）、~~`stat-card`~~（已完成）、~~`breakdown-chart`~~（已完成）、~~`model-usage`~~（已完成）、~~`kpi-board`~~（已完成）、~~`metrics-dashboard`~~（已完成）；至此 Data display（17/17）与 Analytics（2/2）两类全部收官（累计完成 79/176）。
-- **阶段 5D：Inputs + Integrations + Feature sections + Social proof + Maps + Productivity（10 个，已完成）**：~~`integration-settings`~~（已完成）、~~`billing-schedule`~~（已完成）、~~`agent-gallery`~~（已完成）、~~`app-directory`~~（已完成）、~~`logo-marquee`~~（已完成）、~~`testimonial-wall`~~（已完成）、~~`world-map`~~（已完成）、~~`region-dach`~~（已完成，与 `world-map` 共用 `map_render` 矢量光栅化管线）、~~`task-board`~~（已完成）、~~`client-context`~~（已完成）；至此 Integrations（1/1）、Feature sections（1/1）、Social proof（2/2）、Maps（2/2）、Productivity（2/2）五个分类全部收官，累计完成 89/176。
-- **后续子阶段**：Agents（55）、Card illustrations（17）、Product scenes（7），以及其余单个的展示类组件。
+- **阶段 5A：Chat（10 个，已完成）**：~~`thinking-loader`~~、~~`thinking-state`~~、~~`writing-assistant`~~、~~`message-actions`~~、~~`model-picker`~~、~~`comments-panel`~~、~~`comment-thread`~~、~~`cited-answer`~~、~~`ai-answer`~~、~~`chat-composer`~~。
+- **阶段 5B：Cards + Feedback + 小工具（10 个，已完成）**：~~`shimmer-loader`~~、~~`number-ticker`~~、~~`grid-background`~~、~~`reaction-bar`~~、~~`tips-panel`~~、~~`setup-guide`~~、~~`decision-inbox`~~、~~`smart-recommendation`~~、~~`project-card`~~、~~`email-draft`~~。
+- **阶段 5C：Data display + Analytics（10 个，已完成）**：~~`change-summary`~~、~~`kpi-chart`~~、~~`compact-breakdown`~~、~~`experiment-card`~~、~~`trend-chart`~~、~~`stat-card`~~、~~`breakdown-chart`~~、~~`model-usage`~~、~~`kpi-board`~~、~~`metrics-dashboard`~~。
+- **阶段 5D：Inputs + Integrations + Feature sections + Social proof + Maps + Productivity（10 个，已完成）**：~~`integration-settings`~~、~~`billing-schedule`~~、~~`agent-gallery`~~、~~`app-directory`~~、~~`logo-marquee`~~、~~`testimonial-wall`~~、~~`world-map`~~、~~`region-dach`~~、~~`task-board`~~、~~`client-context`~~。
+- **阶段 5E（Wave 1–2）：Text / Motion / Backgrounds / Illustrations / Card Illustrations / Billing / Finance / Integrations / Chat（20 个，已完成）**：~~`text-reveal`~~、~~`empty-calendar`~~、~~`enrichment-orbit`~~、~~`frost-cloud`~~、~~`gradient-floor`~~、~~`blur-crossfade`~~、~~`prompt-library`~~、~~`integration-picker`~~、~~`invoice-credit`~~、~~`pricing-plans`~~、~~`glow-cloud`~~、~~`layer-stack`~~、~~`lead-sourcing`~~、~~`outreach-branches`~~、~~`ghosted-chat`~~、~~`tab-overload`~~、~~`team-invite`~~、~~`agent-team`~~、~~`integration-grid`~~、~~`logo-cluster`~~。
+- **阶段 5F（Wave 3–6）：Agents 专项（46 个，已完成）**：~~`agent-checkpoints`~~、~~`agent-inbox`~~、~~`agent-ledger`~~、~~`agent-steering`~~、~~`autonomy-dial`~~、~~`away-summary`~~、~~`conflict-radar`~~、~~`fan-out-grid`~~、~~`judge-bracket`~~、~~`parallel-attempts`~~、~~`root-cause-tree`~~、~~`running-now`~~、~~`agent-plan`~~、~~`agent-tree`~~、~~`agent-trail`~~、~~`approval-gates`~~、~~`commit-trail`~~、~~`cost-waterfall`~~、~~`decision-tree`~~、~~`fallback-chain`~~、~~`permission-request`~~、~~`rate-limit-planner`~~、~~`reasoning-summary`~~、~~`trace-waterfall`~~、~~`agent-findings`~~、~~`agent-fleet`~~、~~`agent-queue`~~、~~`agent-recap`~~、~~`approval-card`~~、~~`context-map`~~、~~`context-window`~~、~~`review-center`~~、~~`scheduled-runs`~~、~~`tool-access-map`~~、~~`inline-diff`~~、~~`run-controls`~~、~~`agent-lanes`~~、~~`delegate-board`~~、~~`tool-call-card`~~、~~`memory-panel`~~、~~`diff-timeline`~~、~~`flow-builder`~~、~~`agent-sequence`~~、~~`agent-monitor`~~、~~`agent-handoff`~~、~~`collaboration-stream`~~。
+- **阶段 5G（Wave 7–8）：大型 Agents / Product Scenes / 3D 软件单应性及卡片视觉（16 个，已完成）**：~~`agent-crew`~~、~~`agent-cursors`~~、~~`agent-graph`~~、~~`glow-keyboard`~~、~~`integration-flow`~~、~~`live-session`~~、~~`memory-graph`~~、~~`project-flow`~~、~~`voice-orb`~~、~~`cover-flow`~~、~~`inspect-agent-card`~~、~~`inspect-composer`~~、~~`integration-beam`~~、~~`model-wheel`~~、~~`side-folder`~~、~~`tilt-card`~~。
 
-这些组件由前几阶段的部件组合而成，进入后续子阶段前按实际需要细排。其中一部分 Agents 组件带压缩名（`agent-fleet` 等），做之前要逐个确认能不能当规格用。
+至此原库范围内全部 **171 / 171** 个干净规格组件均已在 `riff-ui` 完成复现、单测与亮/暗视觉对照验证（其余 49 个为屏幕级页面、`toaster` 及 `internal/core` / `X$1` 压缩名组件，保持范围外）。

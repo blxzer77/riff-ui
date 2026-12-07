@@ -1,0 +1,107 @@
+{
+  "slug": "blur-crossfade",
+  "name": "Blur Crossfade",
+  "category": "Motion",
+  "description": "Crossfades between states through a soft blur while morphing height or both dimensions.",
+  "sections": [
+    {
+      "id": "morph",
+      "title": "Morph modes",
+      "rows": [
+        {
+          "id": "height",
+          "title": "morph=\"height\"",
+          "cells": [
+            {
+              "id": "short-note",
+              "props": {
+                "contentKey": "note-1",
+                "morph": "height",
+                "width": 340,
+                "variant": "note",
+                "title": "Faster search",
+                "body": "Results now appear as you type across all workspaces."
+              }
+            },
+            {
+              "id": "tall-note",
+              "props": {
+                "contentKey": "note-2",
+                "morph": "height",
+                "width": 340,
+                "variant": "note",
+                "title": "Keyboard shortcuts",
+                "body": "Jump between projects, filter views, and trigger quick actions without leaving the keyboard. Press ? anywhere to inspect every binding."
+              }
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "title": "morph=\"both\"",
+          "cells": [
+            {
+              "id": "publish",
+              "props": {
+                "contentKey": "idle",
+                "morph": "both",
+                "variant": "pill",
+                "label": "Publish",
+                "tone": "neutral"
+              }
+            },
+            {
+              "id": "publishing",
+              "props": {
+                "contentKey": "busy",
+                "morph": "both",
+                "variant": "pill",
+                "label": "Publishing…",
+                "tone": "info"
+              }
+            },
+            {
+              "id": "published",
+              "props": {
+                "contentKey": "done",
+                "morph": "both",
+                "variant": "pill",
+                "label": "Published",
+                "tone": "success"
+              }
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "title": "morph=\"none\" & as=\"span\"",
+          "cells": [
+            {
+              "id": "morph-none",
+              "props": {
+                "contentKey": "none-1",
+                "morph": "none",
+                "width": 260,
+                "variant": "note",
+                "title": "Instant layout",
+                "body": "Crossfades in place without morphing container height."
+              }
+            },
+            {
+              "id": "as-span",
+              "props": {
+                "contentKey": "span-1",
+                "morph": "both",
+                "as": "span",
+                "duration": 260,
+                "blur": 6,
+                "variant": "inline",
+                "label": "Updated just now"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

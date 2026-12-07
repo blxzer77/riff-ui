@@ -1,0 +1,168 @@
+{
+  "slug": "commit-trail",
+  "name": "Commit Trail",
+  "category": "Agents",
+  "description": "Compact branch commit history card with trail spine, inline ref chips, kind tags, expandable details, and merge branches.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "History states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default, open detail, pending & empty",
+          "props": {
+            "branch": "main",
+            "branches": ["main", "feat/tax-fallback", "release/2.19"],
+            "hasMore": true,
+            "refs": {
+              "checkout.ts": "services/checkout/src/checkout.ts",
+              "feat/tax-fallback": "Feature branch · 2 commits ahead",
+              "main": "Default production branch",
+              "tax.ts": "services/checkout/src/tax.ts",
+              "tax.test.ts": "services/checkout/src/tax.test.ts",
+              "migrations.sql": "db/migrations/migrations.sql",
+              "RUNBOOK.md": "docs/ops/RUNBOOK.md"
+            },
+            "commits": [
+              {
+                "id": "c1",
+                "hash": "8f3a91c2b4",
+                "message": "Guard null tax fallback in `checkout.ts`",
+                "author": "Release agent",
+                "coAuthor": "Lena Hart",
+                "agent": true,
+                "time": "26m",
+                "date": "Dec 7, 2026 · 14:12",
+                "kind": "fix",
+                "files": 3,
+                "added": 48,
+                "removed": 12,
+                "body": "Adds a safe fallback when EU tax_rate is null during canary migrations and covers it with unit tests."
+              },
+              {
+                "id": "c2",
+                "hash": "5d1e80a93f",
+                "message": "Merge `feat/tax-fallback` into `main`",
+                "author": "Jonas Weber",
+                "time": "38m",
+                "date": "Dec 7, 2026 · 14:00",
+                "kind": "merge",
+                "tag": "v2.19.1",
+                "commits": [
+                  {
+                    "id": "c2-1",
+                    "hash": "1a4b72e88c",
+                    "message": "Add fallback schema helper in `tax.ts`",
+                    "author": "Release agent",
+                    "agent": true,
+                    "time": "44m",
+                    "date": "Dec 7, 2026 · 13:54",
+                    "kind": "feat",
+                    "files": 2,
+                    "added": 64,
+                    "removed": 4
+                  },
+                  {
+                    "id": "c2-2",
+                    "hash": "9c0f31d52a",
+                    "message": "Add regression suite in `tax.test.ts`",
+                    "author": "Release agent",
+                    "agent": true,
+                    "time": "41m",
+                    "date": "Dec 7, 2026 · 13:57",
+                    "kind": "test",
+                    "files": 1,
+                    "added": 52,
+                    "removed": 0
+                  }
+                ]
+              },
+              {
+                "id": "c3",
+                "hash": "3b7c20f41e",
+                "message": "Tune lock timeout in `migrations.sql`",
+                "author": "Mara Novak",
+                "time": "2h",
+                "date": "Dec 7, 2026 · 12:18",
+                "kind": "perf",
+                "files": 1,
+                "added": 9,
+                "removed": 3
+              },
+              {
+                "id": "c4",
+                "hash": "0e91a5b72d",
+                "message": "Document canary rollback checklist in `RUNBOOK.md`",
+                "author": "Sofia Lind",
+                "time": "3d",
+                "date": "Dec 4, 2026 · 09:40",
+                "kind": "docs",
+                "files": 1,
+                "added": 31,
+                "removed": 6
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "defaultExpanded": ["c2"]
+              }
+            },
+            {
+              "id": "open-detail",
+              "props": {
+                "defaultOpen": "c1"
+              }
+            },
+            {
+              "id": "pending",
+              "props": {
+                "hasMore": false,
+                "commits": [
+                  {
+                    "id": "c0",
+                    "hash": "a1b2c3d4e5",
+                    "message": "Backfill EU tax records in `migrations.sql`",
+                    "author": "Release agent",
+                    "agent": true,
+                    "time": "now",
+                    "kind": "chore",
+                    "pending": true
+                  },
+                  {
+                    "id": "c1",
+                    "hash": "8f3a91c2b4",
+                    "message": "Guard null tax fallback in `checkout.ts`",
+                    "author": "Release agent",
+                    "agent": true,
+                    "time": "26m",
+                    "kind": "fix"
+                  },
+                  {
+                    "id": "c3",
+                    "hash": "3b7c20f41e",
+                    "message": "Tune lock timeout in `migrations.sql`",
+                    "author": "Mara Novak",
+                    "time": "2h",
+                    "kind": "perf"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "hasMore": false,
+                "commits": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

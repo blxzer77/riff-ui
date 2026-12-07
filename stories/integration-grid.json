@@ -1,0 +1,52 @@
+{
+  "slug": "integration-grid",
+  "name": "Integration Grid",
+  "category": "Card Illustrations",
+  "sections": [
+    {
+      "id": "columns",
+      "title": "Column counts",
+      "rows": [
+        {
+          "id": "nine",
+          "title": "9 columns",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "columns": 9,
+                "width": 760
+              }
+            }
+          ]
+        },
+        {
+          "id": "seven",
+          "title": "7 columns",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "columns": 7,
+                "width": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "five",
+          "title": "5 columns",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "columns": 5,
+                "width": 440
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

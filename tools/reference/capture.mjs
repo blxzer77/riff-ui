@@ -45,7 +45,7 @@ const exited = new Promise((resolve) => chrome.once("exit", resolve));
 async function cleanup() {
   if (chrome.exitCode === null && chrome.signalCode === null) chrome.kill();
   await Promise.race([exited, new Promise((r) => setTimeout(r, 5000))]);
-  rmSync(profile, { recursive: true, force: true });
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });
 }
 
 async function fail(message) {

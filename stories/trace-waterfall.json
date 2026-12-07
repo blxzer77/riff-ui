@@ -1,0 +1,211 @@
+{
+  "slug": "trace-waterfall",
+  "name": "Trace Waterfall",
+  "category": "Agents",
+  "description": "Live execution trace timeline with summary stats, adaptive time axis, collapsible span rows, folded child marks, slowest badge, and span details dialog",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "traces",
+      "title": "Finished, folded, live & narrow waterfall",
+      "rows": [
+        {
+          "id": "finished-folded",
+          "title": "Finished & folded",
+          "props": {
+            "width": 720,
+            "markSlowest": true,
+            "root": {
+              "id": "root",
+              "name": "Release planner",
+              "kind": "agent",
+              "start": 0,
+              "end": 14200,
+              "input": "Prepare Q4 release notes and verify staging API",
+              "output": "Drafted release notes and flagged 1 preview timeout",
+              "children": [
+                {
+                  "id": "research",
+                  "name": "Researcher",
+                  "kind": "subagent",
+                  "detail": "2 calls",
+                  "start": 400,
+                  "end": 6800,
+                  "children": [
+                    {
+                      "id": "plan-llm",
+                      "name": "Plan queries",
+                      "kind": "llm",
+                      "model": "sonnet-4.5",
+                      "start": 500,
+                      "end": 2400,
+                      "cost": 0.018,
+                      "tokensIn": 1840,
+                      "tokensOut": 420
+                    },
+                    {
+                      "id": "fetch-prs",
+                      "name": "GitHub PRs",
+                      "kind": "tool",
+                      "detail": "42 merged",
+                      "start": 2500,
+                      "end": 6600,
+                      "cost": 0.002
+                    }
+                  ]
+                },
+                {
+                  "id": "synth-llm",
+                  "name": "Draft release notes",
+                  "kind": "llm",
+                  "model": "opus-4.5",
+                  "start": 7000,
+                  "end": 12800,
+                  "cost": 0.094,
+                  "tokensIn": 4210,
+                  "tokensOut": 1360,
+                  "input": "Summarize 42 merged PRs into New, Improved, Fixed",
+                  "output": "Generated structured release notes for v2.14"
+                },
+                {
+                  "id": "smoke-tool",
+                  "name": "Staging smoke",
+                  "kind": "tool",
+                  "detail": "POST /health",
+                  "start": 12900,
+                  "end": 14100,
+                  "error": "504 Gateway Timeout on preview host"
+                }
+              ]
+            }
+          },
+          "cells": [
+            { "id": "finished", "props": {} },
+            { "id": "folded", "props": { "defaultCollapsed": ["research"] } }
+          ]
+        },
+        {
+          "id": "live-narrow",
+          "title": "Live running & narrow",
+          "cells": [
+            {
+              "id": "live",
+              "props": {
+                "width": 720,
+                "now": 9200,
+                "markSlowest": true,
+                "root": {
+                  "id": "root",
+                  "name": "Release planner",
+                  "kind": "agent",
+                  "start": 0,
+                  "input": "Prepare Q4 release notes and verify staging API",
+                  "children": [
+                    {
+                      "id": "research",
+                      "name": "Researcher",
+                      "kind": "subagent",
+                      "detail": "2 calls",
+                      "start": 400,
+                      "end": 5800,
+                      "children": [
+                        {
+                          "id": "plan-llm",
+                          "name": "Plan queries",
+                          "kind": "llm",
+                          "model": "sonnet-4.5",
+                          "start": 500,
+                          "end": 2200,
+                          "cost": 0.018,
+                          "tokensIn": 1840,
+                          "tokensOut": 420
+                        },
+                        {
+                          "id": "fetch-prs",
+                          "name": "GitHub PRs",
+                          "kind": "tool",
+                          "detail": "42 merged",
+                          "start": 2300,
+                          "end": 5700,
+                          "cost": 0.002
+                        }
+                      ]
+                    },
+                    {
+                      "id": "synth-llm",
+                      "name": "Draft release notes",
+                      "kind": "llm",
+                      "model": "opus-4.5",
+                      "start": 6000,
+                      "cost": 0.052,
+                      "tokensIn": 4210,
+                      "tokensOut": 640
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 480,
+                "markSlowest": true,
+                "root": {
+                  "id": "root",
+                  "name": "Release planner",
+                  "kind": "agent",
+                  "start": 0,
+                  "end": 14200,
+                  "input": "Prepare Q4 release notes and verify staging API",
+                  "children": [
+                    {
+                      "id": "research",
+                      "name": "Researcher",
+                      "kind": "subagent",
+                      "detail": "2 calls",
+                      "start": 400,
+                      "end": 6800,
+                      "children": [
+                        {
+                          "id": "plan-llm",
+                          "name": "Plan queries",
+                          "kind": "llm",
+                          "model": "sonnet-4.5",
+                          "start": 500,
+                          "end": 2400,
+                          "cost": 0.018,
+                          "tokensIn": 1840,
+                          "tokensOut": 420
+                        }
+                      ]
+                    },
+                    {
+                      "id": "synth-llm",
+                      "name": "Draft release notes",
+                      "kind": "llm",
+                      "model": "opus-4.5",
+                      "start": 7000,
+                      "end": 12800,
+                      "cost": 0.094,
+                      "tokensIn": 4210,
+                      "tokensOut": 1360
+                    },
+                    {
+                      "id": "smoke-tool",
+                      "name": "Staging smoke",
+                      "kind": "tool",
+                      "detail": "POST /health",
+                      "start": 12900,
+                      "end": 14100,
+                      "error": "504 Gateway Timeout on preview host"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

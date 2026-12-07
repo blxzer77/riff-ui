@@ -1,0 +1,153 @@
+{
+  "slug": "memory-panel",
+  "name": "Memory Panel",
+  "category": "Agents",
+  "description": "Grouped, editable assistant memories with a master toggle, category filters, search, inline editing, pause/resume, forget with Undo, and New memory form.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Panel states",
+      "rows": [
+        {
+          "id": "primary",
+          "title": "Default & off",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "title": "Memory",
+                "width": 380,
+                "max_height": 330,
+                "action_label": "Export",
+                "categories": ["Preferences", "Work", "Projects"],
+                "memories": [
+                  {
+                    "id": "m1",
+                    "text": "Prefers concise bullet summaries without preamble",
+                    "category": "Preferences",
+                    "source": "From chat",
+                    "date": "Oct 14"
+                  },
+                  {
+                    "id": "m2",
+                    "text": "Report schedule timestamps in Asia/Shanghai (UTC+8)",
+                    "category": "Preferences",
+                    "source": "You added",
+                    "date": "Oct 12"
+                  },
+                  {
+                    "id": "m3",
+                    "text": "Leads billing and webhook infrastructure at Acme",
+                    "category": "Work",
+                    "source": "From chat",
+                    "date": "Oct 10"
+                  },
+                  {
+                    "id": "m4",
+                    "text": "Uses Linear for sprint tracking and GitHub for reviews",
+                    "category": "Work",
+                    "source": "From chat",
+                    "date": "Oct 8"
+                  },
+                  {
+                    "id": "m5",
+                    "text": "Migrating checkout webhooks to idempotent v2 schema",
+                    "category": "Projects",
+                    "source": "From chat",
+                    "date": "Oct 6"
+                  },
+                  {
+                    "id": "m6",
+                    "text": "Drafting Q4 EU VAT compliance checklist",
+                    "category": "Projects",
+                    "source": "From chat",
+                    "date": "Oct 3",
+                    "paused": true
+                  }
+                ]
+              }
+            },
+            {
+              "id": "memory-off",
+              "props": {
+                "title": "Memory",
+                "width": 380,
+                "enabled": false,
+                "categories": ["Preferences", "Work"],
+                "memories": [
+                  {
+                    "id": "m1",
+                    "text": "Prefers concise bullet summaries without preamble",
+                    "category": "Preferences",
+                    "source": "From chat",
+                    "date": "Oct 14"
+                  },
+                  {
+                    "id": "m2",
+                    "text": "Leads billing and webhook infrastructure at Acme",
+                    "category": "Work",
+                    "source": "From chat",
+                    "date": "Oct 10"
+                  },
+                  {
+                    "id": "m3",
+                    "text": "Keep legacy HMAC signature header for 7 days",
+                    "category": "Work",
+                    "source": "You added",
+                    "date": "Oct 9"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "edge",
+          "title": "Empty & narrow",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "title": "Memory",
+                "width": 380,
+                "memories": []
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Memory",
+                "width": 310,
+                "categories": ["Preferences", "Work", "Projects"],
+                "memories": [
+                  {
+                    "id": "m1",
+                    "text": "Prefers concise bullet summaries without preamble",
+                    "category": "Preferences",
+                    "source": "From chat",
+                    "date": "Oct 14"
+                  },
+                  {
+                    "id": "m2",
+                    "text": "Leads billing and webhook infrastructure at Acme",
+                    "category": "Work",
+                    "source": "From chat",
+                    "date": "Oct 10"
+                  },
+                  {
+                    "id": "m3",
+                    "text": "Migrating checkout webhooks to v2 schema",
+                    "category": "Projects",
+                    "source": "From chat",
+                    "date": "Oct 6"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

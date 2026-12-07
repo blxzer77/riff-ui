@@ -1,0 +1,187 @@
+{
+  "slug": "context-map",
+  "name": "Context Map",
+  "category": "Agents",
+  "description": "Living binary-partition treemap of an agent's context window with model/agent switcher, compacting indicator, Before/After compaction view, and detail tooltips",
+  "freeze_ms": 250,
+  "sections": [
+    {
+      "id": "usage",
+      "title": "Mid-session & high usage",
+      "rows": [
+        {
+          "id": "default-and-compacting",
+          "title": "mid-session (not compacted) / compacting (96% full)",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 640,
+                "limit": 200000,
+                "model": "Claude Sonnet 4.5",
+                "modelIcon": "file-code",
+                "compaction": null,
+                "blocks": [
+                  {
+                    "id": "sys",
+                    "label": "System",
+                    "kind": "system",
+                    "tokens": 8400,
+                    "detail": "Workspace instructions and safety guardrails"
+                  },
+                  {
+                    "id": "tools",
+                    "label": "Tools",
+                    "kind": "tools",
+                    "tokens": 16200,
+                    "icon": "settings",
+                    "items": [
+                      { "label": "read_file", "icon": "file-text" },
+                      { "label": "search_repo", "icon": "search" },
+                      { "label": "run_tests", "icon": "repeat" },
+                      { "label": "write_patch", "icon": "pencil" }
+                    ]
+                  },
+                  {
+                    "id": "mem",
+                    "label": "Memory",
+                    "kind": "memory",
+                    "tokens": 11800,
+                    "detail": "Pinned project conventions and glossary"
+                  },
+                  {
+                    "id": "files",
+                    "label": "billing.rs + 3",
+                    "kind": "file",
+                    "tokens": 34500,
+                    "icon": "file-code"
+                  },
+                  {
+                    "id": "chat",
+                    "label": "Conversation",
+                    "kind": "chat",
+                    "tokens": 27400
+                  },
+                  {
+                    "id": "res",
+                    "label": "cargo test output",
+                    "kind": "result",
+                    "tokens": 19100
+                  }
+                ]
+              }
+            },
+            {
+              "id": "compacting",
+              "props": {
+                "width": 640,
+                "limit": 200000,
+                "model": "Claude Opus 4.5",
+                "status": "Compacting",
+                "blocks": [
+                  { "id": "sys", "label": "System", "kind": "system", "tokens": 9000 },
+                  { "id": "tools", "label": "Tools", "kind": "tools", "tokens": 18500 },
+                  { "id": "files", "label": "Repo files (12)", "kind": "file", "tokens": 58000 },
+                  { "id": "chat", "label": "Conversation (38 turns)", "kind": "chat", "tokens": 52500 },
+                  { "id": "res", "label": "Build & trace logs", "kind": "result", "tokens": 54000 }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compaction",
+      "title": "Before & After compaction",
+      "rows": [
+        {
+          "id": "before-after",
+          "title": "after compaction / before compaction",
+          "props": {
+            "width": 640,
+            "limit": 200000,
+            "model": "Claude Sonnet 4.5",
+            "blocks": [
+              { "id": "sys", "label": "System", "kind": "system", "tokens": 8400 },
+              { "id": "tools", "label": "Tools", "kind": "tools", "tokens": 15600 },
+              { "id": "mem", "label": "Memory", "kind": "memory", "tokens": 11200 },
+              {
+                "id": "sum-1",
+                "label": "Session summary",
+                "kind": "summary",
+                "tokens": 12400,
+                "detail": "Distilled 22 prior turns and 4 tool logs"
+              },
+              { "id": "chat", "label": "Recent turns", "kind": "chat", "tokens": 19800 }
+            ],
+            "compaction": {
+              "summary": "sum-1",
+              "summarized": ["old-chat", "old-res"],
+              "dropped": ["stale-file", "old-trace"],
+              "before": [
+                { "id": "sys", "label": "System", "kind": "system", "tokens": 8400 },
+                { "id": "tools", "label": "Tools", "kind": "tools", "tokens": 15600 },
+                { "id": "mem", "label": "Memory", "kind": "memory", "tokens": 11200 },
+                { "id": "old-chat", "label": "Turns 1–22", "kind": "chat", "tokens": 58000 },
+                { "id": "old-res", "label": "Test logs", "kind": "result", "tokens": 36000 },
+                { "id": "stale-file", "label": "legacy_schema.sql", "kind": "file", "tokens": 24000 },
+                { "id": "old-trace", "label": "Debug trace", "kind": "result", "tokens": 15800 }
+              ]
+            }
+          },
+          "cells": [
+            { "id": "after", "props": { "view": "after" } },
+            { "id": "before", "props": { "view": "before" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switcher-and-narrow",
+      "title": "Agent switcher & narrow layout",
+      "rows": [
+        {
+          "id": "agents-and-narrow",
+          "title": "agent switcher / narrow (420px)",
+          "cells": [
+            {
+              "id": "agent-switcher",
+              "props": {
+                "width": 640,
+                "limit": 200000,
+                "agent": "planner",
+                "agents": [
+                  { "id": "planner", "name": "Release Planner", "model": "Claude Opus 4.5", "icon": "folder", "limit": 200000 },
+                  { "id": "coder", "name": "Patch Worker", "model": "Claude Sonnet 4.5", "icon": "file-code", "limit": 128000 },
+                  { "id": "qa", "name": "Smoke Verifier", "model": "GPT-5 mini", "icon": "search", "limit": 128000 }
+                ],
+                "blocks": [
+                  { "id": "sys", "label": "System", "kind": "system", "tokens": 10000 },
+                  { "id": "tools", "label": "Tools", "kind": "tools", "tokens": 22000 },
+                  { "id": "files", "label": "Diff context", "kind": "file", "tokens": 68000 },
+                  { "id": "chat", "label": "Planning chat", "kind": "chat", "tokens": 64000 }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 420,
+                "limit": 128000,
+                "model": "GPT-5 mini",
+                "blocks": [
+                  { "id": "sys", "label": "System", "kind": "system", "tokens": 6400 },
+                  { "id": "tools", "label": "Tools", "kind": "tools", "tokens": 14200 },
+                  { "id": "files", "label": "schema.sql", "kind": "file", "tokens": 31800 },
+                  { "id": "chat", "label": "Chat", "kind": "chat", "tokens": 26400 },
+                  { "id": "res", "label": "Query plan", "kind": "result", "tokens": 18200 }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

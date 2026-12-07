@@ -1,0 +1,408 @@
+{
+  "slug": "agent-graph",
+  "name": "Agent Graph",
+  "category": "Agents",
+  "description": "Live two-orbit topology of a lead agent, subagents, tools, and human checkpoints connected by call-weighted orthogonal links.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "network",
+      "title": "Live agent networks",
+      "rows": [
+        {
+          "id": "live",
+          "title": "Active & alerts",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "title": "Launch Orchestration",
+                "width": 720,
+                "height": 440,
+                "now": 1700000000000,
+                "nodes": [
+                  {
+                    "id": "orch",
+                    "name": "Orchestrator",
+                    "short": "Orch",
+                    "kind": "agent",
+                    "lead": true,
+                    "status": "working",
+                    "detail": "Claude Sonnet",
+                    "doing": "Coordinating parallel launch checks",
+                    "icon": "claude",
+                    "cost": 0.14
+                  },
+                  {
+                    "id": "researcher",
+                    "name": "Researcher",
+                    "short": "Research",
+                    "kind": "agent",
+                    "status": "working",
+                    "detail": "Gemini Pro",
+                    "doing": "Gathering beta metrics",
+                    "icon": "gemini",
+                    "cost": 0.08
+                  },
+                  {
+                    "id": "coder",
+                    "name": "Coder",
+                    "short": "Coder",
+                    "kind": "agent",
+                    "status": "done",
+                    "detail": "GPT-5",
+                    "doing": "Merged webhook patch",
+                    "icon": "openai",
+                    "cost": 0.11
+                  },
+                  {
+                    "id": "reviewer",
+                    "name": "Reviewer",
+                    "short": "Review",
+                    "kind": "agent",
+                    "status": "working",
+                    "detail": "Claude Sonnet",
+                    "doing": "Auditing rollout notes",
+                    "icon": "claude",
+                    "cost": 0.05
+                  },
+                  {
+                    "id": "github",
+                    "name": "GitHub",
+                    "short": "GH",
+                    "kind": "tool",
+                    "icon": "github"
+                  },
+                  {
+                    "id": "notion",
+                    "name": "Notion",
+                    "short": "Docs",
+                    "kind": "tool",
+                    "icon": "notion"
+                  },
+                  {
+                    "id": "slack",
+                    "name": "Slack",
+                    "short": "Slack",
+                    "kind": "tool",
+                    "icon": "slack"
+                  },
+                  {
+                    "id": "linear",
+                    "name": "Linear",
+                    "short": "Issues",
+                    "kind": "tool",
+                    "icon": "linear"
+                  },
+                  {
+                    "id": "search",
+                    "name": "Web Search",
+                    "short": "Search",
+                    "kind": "tool",
+                    "icon": "search"
+                  },
+                  {
+                    "id": "you",
+                    "name": "You",
+                    "short": "You",
+                    "kind": "user"
+                  }
+                ],
+                "edges": [
+                  { "from": "orch", "to": "researcher" },
+                  { "from": "orch", "to": "coder" },
+                  { "from": "orch", "to": "reviewer" },
+                  { "from": "orch", "to": "you" },
+                  { "from": "researcher", "to": "search" },
+                  { "from": "researcher", "to": "notion" },
+                  { "from": "coder", "to": "github" },
+                  { "from": "coder", "to": "linear" },
+                  { "from": "reviewer", "to": "slack" },
+                  { "from": "reviewer", "to": "notion" }
+                ],
+                "calls": [
+                  { "id": "c1", "from": "orch", "to": "researcher", "label": "gather_beta_metrics", "at": 1699999998500, "duration": 640, "status": "ok" },
+                  { "id": "c2", "from": "orch", "to": "researcher", "label": "compare_cohorts", "at": 1699999996200, "duration": 520, "status": "ok" },
+                  { "id": "c3", "from": "researcher", "to": "search", "label": "query_benchmarks", "at": 1699999997400, "duration": 410, "status": "ok" },
+                  { "id": "c4", "from": "researcher", "to": "search", "label": "fetch_docs", "at": 1699999995100, "duration": 390, "status": "ok" },
+                  { "id": "c5", "from": "researcher", "to": "search", "label": "verify_sources", "at": 1699999993000, "duration": 480, "status": "ok" },
+                  { "id": "c6", "from": "researcher", "to": "notion", "label": "read_launch_brief", "at": 1699999996800, "duration": 290, "status": "ok" },
+                  { "id": "c7", "from": "orch", "to": "coder", "label": "patch_webhook_hmac", "at": 1699999991000, "duration": 1420, "status": "ok" },
+                  { "id": "c8", "from": "coder", "to": "github", "label": "open_pull_request", "at": 1699999992000, "duration": 880, "status": "ok" },
+                  { "id": "c9", "from": "coder", "to": "linear", "label": "link_issue_412", "at": 1699999989000, "duration": 260, "status": "ok" },
+                  { "id": "c10", "from": "orch", "to": "reviewer", "label": "audit_changelog", "at": 1699999998200, "duration": 530, "status": "ok" },
+                  { "id": "c11", "from": "reviewer", "to": "slack", "label": "post_staging_summary", "at": 1699999997900, "duration": 310, "status": "ok" },
+                  { "id": "c12", "from": "reviewer", "to": "notion", "label": "append_signoff_table", "at": 1699999990000, "duration": 350, "status": "ok" }
+                ]
+              }
+            },
+            {
+              "id": "alerts",
+              "props": {
+                "title": "Billing Migration",
+                "width": 720,
+                "height": 440,
+                "now": 1700000000000,
+                "nodes": [
+                  {
+                    "id": "orch",
+                    "name": "Orchestrator",
+                    "short": "Orch",
+                    "kind": "agent",
+                    "lead": true,
+                    "status": "working",
+                    "detail": "Claude Sonnet",
+                    "doing": "Waiting on approvals and CI retry",
+                    "icon": "claude",
+                    "cost": 0.16
+                  },
+                  {
+                    "id": "writer",
+                    "name": "Writer",
+                    "short": "Writer",
+                    "kind": "agent",
+                    "status": "waiting",
+                    "detail": "Customer email",
+                    "doing": "Waiting for approval to send notice",
+                    "icon": "gemini",
+                    "cost": 0.05
+                  },
+                  {
+                    "id": "coder",
+                    "name": "Coder",
+                    "short": "Coder",
+                    "kind": "agent",
+                    "status": "error",
+                    "detail": "Contract tests",
+                    "doing": "Signature test failed on fixture #4",
+                    "icon": "openai",
+                    "cost": 0.12
+                  },
+                  {
+                    "id": "analyst",
+                    "name": "Analyst",
+                    "short": "Analyst",
+                    "kind": "agent",
+                    "status": "done",
+                    "detail": "Revenue diff",
+                    "icon": "claude",
+                    "cost": 0.04
+                  },
+                  {
+                    "id": "github",
+                    "name": "GitHub",
+                    "short": "GH",
+                    "kind": "tool",
+                    "icon": "github"
+                  },
+                  {
+                    "id": "db",
+                    "name": "Ledger DB",
+                    "short": "DB",
+                    "kind": "tool",
+                    "icon": "db"
+                  },
+                  {
+                    "id": "slack",
+                    "name": "Slack",
+                    "short": "Slack",
+                    "kind": "tool",
+                    "icon": "slack"
+                  },
+                  {
+                    "id": "notion",
+                    "name": "Notion",
+                    "short": "Docs",
+                    "kind": "tool",
+                    "icon": "notion"
+                  },
+                  {
+                    "id": "you",
+                    "name": "You",
+                    "short": "You",
+                    "kind": "user"
+                  }
+                ],
+                "edges": [
+                  { "from": "orch", "to": "writer" },
+                  { "from": "orch", "to": "coder" },
+                  { "from": "orch", "to": "analyst" },
+                  { "from": "writer", "to": "you" },
+                  { "from": "writer", "to": "notion" },
+                  { "from": "coder", "to": "github" },
+                  { "from": "analyst", "to": "db" },
+                  { "from": "analyst", "to": "slack" }
+                ],
+                "calls": [
+                  { "id": "a1", "from": "orch", "to": "writer", "label": "draft_migration_notice", "at": 1699999998100, "duration": 720, "status": "ok" },
+                  { "id": "a2", "from": "writer", "to": "you", "label": "approve_customer_send", "at": 1699999998900, "status": "running" },
+                  { "id": "a3", "from": "orch", "to": "coder", "label": "run_webhook_suite", "at": 1699999997200, "duration": 1850, "status": "error" },
+                  { "id": "a4", "from": "coder", "to": "github", "label": "fetch_ci_logs", "at": 1699999996400, "duration": 430, "status": "error" },
+                  { "id": "a5", "from": "analyst", "to": "db", "label": "verify_invoice_totals", "at": 1699999988000, "duration": 610, "status": "ok" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Quiet & narrow",
+      "rows": [
+        {
+          "id": "states",
+          "title": "Static & responsive",
+          "cells": [
+            {
+              "id": "quiet",
+              "props": {
+                "title": "Standby Playbook",
+                "width": 680,
+                "height": 380,
+                "now": 1700000000000,
+                "nodes": [
+                  {
+                    "id": "lead",
+                    "name": "Triage Lead",
+                    "kind": "agent",
+                    "lead": true,
+                    "status": "idle",
+                    "detail": "Standing by",
+                    "icon": "claude"
+                  },
+                  {
+                    "id": "enrich",
+                    "name": "Enricher",
+                    "kind": "agent",
+                    "status": "idle",
+                    "detail": "Account lookup",
+                    "icon": "gemini"
+                  },
+                  {
+                    "id": "responder",
+                    "name": "Responder",
+                    "kind": "agent",
+                    "status": "idle",
+                    "detail": "Draft reply",
+                    "icon": "openai"
+                  },
+                  {
+                    "id": "slack",
+                    "name": "Slack",
+                    "kind": "tool",
+                    "icon": "slack"
+                  },
+                  {
+                    "id": "linear",
+                    "name": "Linear",
+                    "kind": "tool",
+                    "icon": "linear"
+                  },
+                  {
+                    "id": "db",
+                    "name": "CRM DB",
+                    "kind": "tool",
+                    "icon": "db"
+                  },
+                  {
+                    "id": "you",
+                    "name": "You",
+                    "kind": "user"
+                  }
+                ],
+                "edges": [
+                  { "from": "lead", "to": "enrich" },
+                  { "from": "lead", "to": "responder" },
+                  { "from": "lead", "to": "you" },
+                  { "from": "enrich", "to": "db" },
+                  { "from": "responder", "to": "slack" },
+                  { "from": "responder", "to": "linear" }
+                ],
+                "calls": []
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Release Swarm",
+                "width": 400,
+                "now": 1700000000000,
+                "nodes": [
+                  {
+                    "id": "orch",
+                    "name": "Orchestrator",
+                    "short": "Orch",
+                    "kind": "agent",
+                    "lead": true,
+                    "status": "working",
+                    "icon": "claude",
+                    "cost": 0.09
+                  },
+                  {
+                    "id": "res",
+                    "name": "Researcher",
+                    "short": "Res",
+                    "kind": "agent",
+                    "status": "waiting",
+                    "icon": "gemini",
+                    "cost": 0.04
+                  },
+                  {
+                    "id": "code",
+                    "name": "Coder",
+                    "short": "Code",
+                    "kind": "agent",
+                    "status": "done",
+                    "icon": "openai",
+                    "cost": 0.06
+                  },
+                  {
+                    "id": "gh",
+                    "name": "GitHub",
+                    "short": "GH",
+                    "kind": "tool",
+                    "icon": "github"
+                  },
+                  {
+                    "id": "docs",
+                    "name": "Notion",
+                    "short": "Docs",
+                    "kind": "tool",
+                    "icon": "notion"
+                  },
+                  {
+                    "id": "chat",
+                    "name": "Slack",
+                    "short": "Chat",
+                    "kind": "tool",
+                    "icon": "slack"
+                  },
+                  {
+                    "id": "you",
+                    "name": "You",
+                    "short": "You",
+                    "kind": "user"
+                  }
+                ],
+                "edges": [
+                  { "from": "orch", "to": "res" },
+                  { "from": "orch", "to": "code" },
+                  { "from": "res", "to": "docs" },
+                  { "from": "res", "to": "you" },
+                  { "from": "code", "to": "gh" },
+                  { "from": "orch", "to": "chat" }
+                ],
+                "calls": [
+                  { "id": "n1", "from": "orch", "to": "res", "label": "check_notes", "at": 1699999998500, "duration": 420, "status": "ok" },
+                  { "id": "n2", "from": "res", "to": "you", "label": "approve_summary", "at": 1699999999000, "status": "running" },
+                  { "id": "n3", "from": "code", "to": "gh", "label": "tag_release", "at": 1699999995000, "duration": 610, "status": "ok" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

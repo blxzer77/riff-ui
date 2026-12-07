@@ -1,0 +1,245 @@
+{
+  "slug": "approval-gates",
+  "name": "Approval Gates",
+  "category": "Agents",
+  "description": "Approval queue for an agent run with summary metrics, stacked blocking cards, inline change requests, and decided log",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Queue states",
+      "rows": [
+        {
+          "id": "waiting-and-message",
+          "title": "Waiting stack & message",
+          "props": {
+            "width": 600
+          },
+          "cells": [
+            {
+              "id": "waiting",
+              "props": {
+                "task": "Q3 pricing rollout",
+                "live": true,
+                "gates": [
+                  {
+                    "id": "g1",
+                    "agent": "Claude",
+                    "kind": "file",
+                    "at": "2m ago",
+                    "blocking": true,
+                    "action": "Update Pro plan monthly seat price",
+                    "reason": "Applies the approved Q3 rate table before syncing Stripe.",
+                    "diff": [
+                      {
+                        "file": "src/billing/plans.ts",
+                        "lines": [
+                          { "kind": "ctx", "text": "export const PRO_PLAN = {" },
+                          { "kind": "del", "text": "  seatMonthlyUsd: 24," },
+                          { "kind": "add", "text": "  seatMonthlyUsd: 29," },
+                          { "kind": "ctx", "text": "  annualDiscount: 0.2," }
+                        ]
+                      }
+                    ],
+                    "context": [
+                      "Compared current Stripe prices against Q3 rate sheet",
+                      "Verified enterprise grandfathered accounts are excluded"
+                    ],
+                    "files": ["src/billing/plans.ts", "src/billing/stripe-sync.ts"],
+                    "holds": ["Sync Stripe catalog", "Publish release notes"]
+                  },
+                  {
+                    "id": "g2",
+                    "agent": "Gemini",
+                    "kind": "message",
+                    "at": "1m ago",
+                    "blocking": true,
+                    "action": "Post rollout notice to #billing",
+                    "reason": "Alerts support and finance before price changes take effect.",
+                    "input": "Heads-up: Pro monthly pricing moves from $24 to $29/seat starting Monday. Existing annual contracts remain unchanged.",
+                    "holds": ["Close launch checklist"]
+                  },
+                  {
+                    "id": "g3",
+                    "agent": "Deploy bot",
+                    "kind": "tool",
+                    "at": "just now",
+                    "blocking": true,
+                    "action": "Trigger staging billing migration",
+                    "reason": "Validates invoice preview math with the new rate table.",
+                    "input": "{\n  \"env\": \"staging\",\n  \"dryRun\": false\n}"
+                  },
+                  {
+                    "id": "g0",
+                    "agent": "Claude",
+                    "kind": "tool",
+                    "at": "6m ago",
+                    "status": "approved",
+                    "action": "Read current Stripe price catalog",
+                    "reason": "Pulled 14 active prices across USD and EUR."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "message",
+              "props": {
+                "task": "Customer renewal outreach",
+                "live": true,
+                "gates": [
+                  {
+                    "id": "m1",
+                    "agent": "Gemini",
+                    "kind": "tool",
+                    "at": "1m ago",
+                    "blocking": true,
+                    "action": "Send renewal quote to Northwind",
+                    "reason": "Dispatches PDF quote for 40 Enterprise seats.",
+                    "input": "{\n  \"to\": \"jonas@northwind.io\",\n  \"amountUsd\": 18400,\n  \"attachment\": \"northwind-q3.pdf\"\n}",
+                    "holds": ["Log CRM activity"]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "running-done-stopped",
+          "title": "Running, done & stopped",
+          "props": {
+            "width": 600
+          },
+          "cells": [
+            {
+              "id": "running",
+              "props": {
+                "task": "Nightly schema verification",
+                "live": true,
+                "gates": [
+                  {
+                    "id": "r1",
+                    "agent": "Claude",
+                    "kind": "tool",
+                    "at": "4m ago",
+                    "status": "approved",
+                    "action": "Snapshot staging database"
+                  },
+                  {
+                    "id": "r2",
+                    "agent": "Deploy bot",
+                    "kind": "file",
+                    "at": "1m ago",
+                    "status": "edited",
+                    "action": "Add index on invoices.due_at",
+                    "note": "Use CONCURRENTLY to avoid table locks."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "done",
+              "props": {
+                "task": "Q3 pricing rollout",
+                "live": false,
+                "gates": [
+                  {
+                    "id": "d1",
+                    "agent": "Claude",
+                    "kind": "file",
+                    "at": "12m ago",
+                    "status": "approved",
+                    "action": "Update Pro plan monthly seat price"
+                  },
+                  {
+                    "id": "d2",
+                    "agent": "Gemini",
+                    "kind": "message",
+                    "at": "8m ago",
+                    "status": "approved",
+                    "action": "Post rollout notice to #billing"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "stopped",
+              "props": {
+                "task": "Database cleanup",
+                "live": false,
+                "gates": [
+                  {
+                    "id": "s1",
+                    "agent": "Claude",
+                    "kind": "tool",
+                    "at": "9m ago",
+                    "status": "approved",
+                    "action": "Archive rows older than 365 days"
+                  },
+                  {
+                    "id": "s2",
+                    "agent": "Deploy bot",
+                    "kind": "tool",
+                    "at": "3m ago",
+                    "status": "rejected",
+                    "action": "Drop legacy_events partition",
+                    "reason": "Reclaims 48 GB on primary cluster.",
+                    "note": "Hold until finance finishes Q3 audit export."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive",
+      "title": "Narrow container",
+      "rows": [
+        {
+          "id": "compact",
+          "title": "400px narrow",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "width": 400,
+                "task": "Q3 pricing rollout",
+                "live": true,
+                "gates": [
+                  {
+                    "id": "n1",
+                    "agent": "Claude",
+                    "kind": "file",
+                    "at": "2m ago",
+                    "blocking": true,
+                    "action": "Update Pro plan monthly seat price",
+                    "reason": "Applies the approved Q3 rate table.",
+                    "diff": [
+                      {
+                        "file": "src/billing/plans.ts",
+                        "lines": [
+                          { "kind": "del", "text": "  seatMonthlyUsd: 24," },
+                          { "kind": "add", "text": "  seatMonthlyUsd: 29," }
+                        ]
+                      }
+                    ],
+                    "holds": ["Sync Stripe catalog"]
+                  },
+                  {
+                    "id": "n0",
+                    "agent": "Claude",
+                    "kind": "tool",
+                    "at": "5m ago",
+                    "status": "approved",
+                    "action": "Read Stripe catalog"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "tab-overload",
+  "name": "Tab Overload",
+  "category": "Card Illustrations",
+  "description": "Three overlapping browser windows with shimmering placeholders, interactive window focus glow, and fading right/bottom edges",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "sizes",
+      "title": "Responsive 3:2 card illustration",
+      "rows": [
+        {
+          "id": "default-wide",
+          "title": "360px & 480px",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 360
+              }
+            },
+            {
+              "id": "wide",
+              "props": {
+                "width": 480
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

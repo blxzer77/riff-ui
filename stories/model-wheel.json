@@ -1,0 +1,62 @@
+{
+  "slug": "model-wheel",
+  "name": "Model Wheel",
+  "category": "Card Illustrations",
+  "description": "3D cylindrical AI model wheel with perspective bend, vertical edge fade, dynamic center highlight pill, and detent drag/flick physics.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Model sets & pill widths",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default 8",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 340
+              }
+            }
+          ]
+        },
+        {
+          "id": "filtered",
+          "title": "5 models (< 7)",
+          "cells": [
+            {
+              "id": "five",
+              "props": {
+                "width": 340,
+                "models": ["Claude", "ChatGPT", "Gemini", "Perplexity", "DeepSeek"]
+              }
+            }
+          ]
+        },
+        {
+          "id": "wide-pill",
+          "title": "Perplexity active",
+          "cells": [
+            {
+              "id": "perplexity-first",
+              "props": {
+                "width": 340,
+                "models": [
+                  "Perplexity",
+                  "DeepSeek",
+                  "Claude",
+                  "ChatGPT",
+                  "Gemini",
+                  "Mistral",
+                  "Qwen",
+                  "Llama"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

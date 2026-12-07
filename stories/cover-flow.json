@@ -1,0 +1,83 @@
+{
+  "slug": "cover-flow",
+  "name": "Cover Flow",
+  "category": "Media & Showcase",
+  "description": "3D perspective cover carousel with reflections, caption, nav controls, and position ticks.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants & Layouts",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default (7 square covers)",
+          "cells": [
+            {
+              "id": "square",
+              "props": {
+                "width": 680
+              }
+            }
+          ]
+        },
+        {
+          "id": "portrait",
+          "title": "Portrait cards (180×240, index 1)",
+          "cells": [
+            {
+              "id": "portrait",
+              "props": {
+                "width": 680,
+                "itemWidth": 180,
+                "itemHeight": 240,
+                "defaultIndex": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "no-reflection",
+          "title": "No reflection · 60° angle",
+          "cells": [
+            {
+              "id": "steep",
+              "props": {
+                "width": 680,
+                "reflection": false,
+                "angle": 60
+              }
+            }
+          ]
+        },
+        {
+          "id": "minimal",
+          "title": "Minimal (no controls, ticks, or caption)",
+          "cells": [
+            {
+              "id": "minimal",
+              "props": {
+                "width": 680,
+                "controls": false,
+                "ticks": false,
+                "caption": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "Narrow responsive (380px)",
+          "cells": [
+            {
+              "id": "responsive",
+              "props": {
+                "width": 380
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

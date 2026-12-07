@@ -1,0 +1,48 @@
+{
+  "slug": "project-flow",
+  "name": "Project Flow",
+  "category": "Product Scenes",
+  "description": "Animated 2312x1644 scene of a client task branching into subtasks, client notes, and assigned roles.",
+  "freeze_ms": 6000,
+  "sections": [
+    {
+      "id": "scenes",
+      "title": "Workflow timeline & scaling",
+      "rows": [
+        {
+          "id": "states",
+          "title": "Settled (6000ms) & mid-drag (4000ms)",
+          "cells": [
+            {
+              "id": "settled",
+              "props": {
+                "width": 720,
+                "freezeMs": 6000
+              }
+            },
+            {
+              "id": "mid-drag",
+              "props": {
+                "width": 720,
+                "freezeMs": 4000
+              }
+            }
+          ]
+        },
+        {
+          "id": "compact",
+          "title": "Compact width (440px)",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 440,
+                "freezeMs": 6000
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

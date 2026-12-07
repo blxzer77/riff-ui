@@ -1,0 +1,287 @@
+{
+  "slug": "agent-monitor",
+  "name": "Agent Monitor",
+  "category": "Agents",
+  "description": "Live collapsible agent run monitor with status well, proportional time strip, step inspector, and compact folded bar.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "expanded",
+      "title": "Expanded panel",
+      "rows": [
+        {
+          "id": "active",
+          "title": "Running, waiting & paused",
+          "cells": [
+            {
+              "id": "running",
+              "props": {
+                "state": "running",
+                "agent": { "name": "Coder", "role": "Repo agent" },
+                "since": 1700000000000,
+                "until": 1700000084000,
+                "cost": 0.042,
+                "can_pause": true,
+                "can_cancel": true,
+                "can_open_log": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "label": "Read checkout client",
+                    "kind": "read",
+                    "tool": "Read",
+                    "state": "done",
+                    "since": 1700000000000,
+                    "took": 4200,
+                    "detail": "Checked timeout budget and retry backoff"
+                  },
+                  {
+                    "id": "s2",
+                    "label": "Search webhook callers",
+                    "kind": "search",
+                    "tool": "Search",
+                    "state": "done",
+                    "since": 1700000004200,
+                    "took": 18400
+                  },
+                  {
+                    "id": "s3",
+                    "label": "Patch retry middleware",
+                    "kind": "edit",
+                    "tool": "Editor",
+                    "state": "running",
+                    "since": 1700000022600
+                  },
+                  {
+                    "id": "s4",
+                    "label": "Run contract tests",
+                    "kind": "run",
+                    "tool": "Terminal",
+                    "state": "queued"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "waiting",
+              "props": {
+                "state": "waiting",
+                "agent": { "name": "Deployer", "role": "Release agent" },
+                "since": 1700000000000,
+                "until": 1700000051000,
+                "cost": 0.019,
+                "ask": {
+                  "title": "Run migration",
+                  "command": "pnpm db:migrate"
+                },
+                "can_allow": true,
+                "can_decline": true,
+                "can_open_log": true,
+                "steps": [
+                  {
+                    "id": "w1",
+                    "label": "Inspect schema diff",
+                    "kind": "read",
+                    "state": "done",
+                    "since": 1700000000000,
+                    "took": 9200
+                  },
+                  {
+                    "id": "w2",
+                    "label": "Verify rollback script",
+                    "kind": "think",
+                    "state": "done",
+                    "since": 1700000009200,
+                    "took": 14500
+                  },
+                  {
+                    "id": "w3",
+                    "label": "Apply production migration",
+                    "kind": "run",
+                    "state": "running",
+                    "since": 1700000023700
+                  }
+                ]
+              }
+            },
+            {
+              "id": "paused",
+              "props": {
+                "state": "paused",
+                "agent": { "name": "Auditor", "role": "Billing agent" },
+                "since": 1700000000000,
+                "until": 1700000072000,
+                "pausedFor": 12000,
+                "cost": 0.028,
+                "can_resume": true,
+                "can_cancel": true,
+                "steps": [
+                  {
+                    "id": "p1",
+                    "label": "Fetch active price books",
+                    "kind": "web",
+                    "state": "done",
+                    "since": 1700000000000,
+                    "took": 15000
+                  },
+                  {
+                    "id": "p2",
+                    "label": "Reconcile EU VAT tiers",
+                    "kind": "think",
+                    "state": "running",
+                    "since": 1700000015000
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "terminal",
+          "title": "Finished, failed, cancelled & idle",
+          "cells": [
+            {
+              "id": "finished",
+              "props": {
+                "state": "finished",
+                "agent": { "name": "Coder", "role": "Repo agent" },
+                "since": 1700000000000,
+                "until": 1700000125000,
+                "cost": 0.118,
+                "can_open_log": true,
+                "outcome": {
+                  "added": 48,
+                  "removed": 12,
+                  "files": 3
+                },
+                "steps": [
+                  { "id": "f1", "label": "Read Stripe webhook spec", "kind": "read", "state": "done", "since": 1700000000000, "took": 8400 },
+                  { "id": "f2", "label": "Search signature helpers", "kind": "search", "state": "done", "since": 1700000008400, "took": 14200 },
+                  { "id": "f3", "label": "Update HMAC verification", "kind": "edit", "state": "done", "since": 1700000022600, "took": 41000 },
+                  { "id": "f4", "label": "Run replay fixture suite", "kind": "run", "state": "done", "since": 1700000063600, "took": 61400 }
+                ]
+              }
+            },
+            {
+              "id": "failed",
+              "props": {
+                "state": "failed",
+                "agent": { "name": "Tester", "role": "CI agent" },
+                "since": 1700000000000,
+                "until": 1700000047000,
+                "cost": 0.031,
+                "error": "Contract test exited with status 1",
+                "can_retry": true,
+                "can_open_log": true,
+                "steps": [
+                  { "id": "e1", "label": "Build workspace", "kind": "run", "state": "done", "since": 1700000000000, "took": 26000 },
+                  { "id": "e2", "label": "Run contract tests", "kind": "run", "state": "failed", "since": 1700000026000, "took": 21000 }
+                ]
+              }
+            },
+            {
+              "id": "cancelled",
+              "props": {
+                "state": "cancelled",
+                "agent": { "name": "Researcher" },
+                "since": 1700000000000,
+                "until": 1700000038000,
+                "cost": 0.008,
+                "steps": [
+                  { "id": "c1", "label": "Fetch release notes", "kind": "web", "state": "done", "since": 1700000000000, "took": 12000 }
+                ]
+              }
+            },
+            {
+              "id": "idle",
+              "props": {
+                "state": "idle",
+                "agent": { "name": "Coder", "role": "Ready" },
+                "steps": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folded",
+      "title": "Folded bar",
+      "rows": [
+        {
+          "id": "states",
+          "title": "Compact pills",
+          "cells": [
+            {
+              "id": "running",
+              "props": {
+                "state": "running",
+                "defaultFolded": true,
+                "agent": { "name": "Coder" },
+                "since": 1700000000000,
+                "until": 1700000084000,
+                "steps": [
+                  { "id": "fr1", "label": "Read files", "kind": "read", "state": "done", "took": 4200 },
+                  { "id": "fr2", "label": "Search callers", "kind": "search", "state": "done", "took": 8100 },
+                  { "id": "fr3", "label": "Edit handler", "kind": "edit", "state": "running", "since": 1700000012300 }
+                ]
+              }
+            },
+            {
+              "id": "waiting",
+              "props": {
+                "state": "waiting",
+                "defaultFolded": true,
+                "agent": { "name": "Deployer" },
+                "since": 1700000000000,
+                "until": 1700000051000,
+                "ask": { "title": "Run migration", "command": "pnpm db:migrate" },
+                "steps": [
+                  { "id": "fw1", "label": "Inspect diff", "kind": "read", "state": "done", "took": 9000 },
+                  { "id": "fw2", "label": "Run migration", "kind": "run", "state": "running", "since": 1700000009000 }
+                ]
+              }
+            },
+            {
+              "id": "finished",
+              "props": {
+                "state": "finished",
+                "defaultFolded": true,
+                "agent": { "name": "Coder" },
+                "since": 1700000000000,
+                "until": 1700000125000,
+                "steps": [
+                  { "id": "ff1", "label": "Read spec", "kind": "read", "state": "done", "took": 5000 },
+                  { "id": "ff2", "label": "Edit code", "kind": "edit", "state": "done", "took": 35000 }
+                ]
+              }
+            },
+            {
+              "id": "failed",
+              "props": {
+                "state": "failed",
+                "defaultFolded": true,
+                "agent": { "name": "Tester" },
+                "since": 1700000000000,
+                "until": 1700000047000,
+                "error": "Exited 1",
+                "steps": [
+                  { "id": "fe1", "label": "Run suite", "kind": "run", "state": "failed", "took": 21000 }
+                ]
+              }
+            },
+            {
+              "id": "idle",
+              "props": {
+                "state": "idle",
+                "defaultFolded": true,
+                "agent": { "name": "Coder" },
+                "steps": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

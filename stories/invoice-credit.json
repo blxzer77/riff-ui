@@ -1,0 +1,80 @@
+{
+  "slug": "invoice-credit",
+  "name": "Invoice & Credit Note",
+  "category": "Finance",
+  "description": "Dual-sheet invoice and interactive credit note adjustment workflow",
+  "sections": [
+    {
+      "id": "sheets",
+      "title": "Invoice sheets",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default USD invoice",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 760
+              }
+            }
+          ]
+        },
+        {
+          "id": "eur-discount",
+          "title": "EUR with discount",
+          "cells": [
+            {
+              "id": "eur-discount",
+              "props": {
+                "width": 760,
+                "currency": "EUR",
+                "invoiceNo": "INV-3088",
+                "creditNo": "CN-0204",
+                "invoiceDate": "15 Nov 2026",
+                "dueDate": "15 Dec 2026",
+                "period": "1 Oct – 31 Oct 2026",
+                "lines": [
+                  {
+                    "id": "core",
+                    "name": "Enterprise workspace",
+                    "qty": 1,
+                    "rate": 2400,
+                    "tax": 0.19
+                  },
+                  {
+                    "id": "disc",
+                    "name": "Annual loyalty discount",
+                    "qty": 1,
+                    "rate": -200,
+                    "tax": 0.19
+                  },
+                  {
+                    "id": "storage",
+                    "name": "Archive storage (TB)",
+                    "qty": 3.5,
+                    "rate": 85,
+                    "tax": 0.19,
+                    "group": "Metered usage"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "Narrow (480px)",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "width": 480
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

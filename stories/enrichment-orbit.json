@@ -1,0 +1,39 @@
+{
+  "slug": "enrichment-orbit",
+  "name": "Enrichment Orbit",
+  "category": "Illustrations",
+  "description": "Central Grok tile with concentric rings, counter-rotating pastel comets, and upright orbiting data nodes.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default, compact & wide",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 360
+              }
+            },
+            {
+              "id": "compact",
+              "props": {
+                "width": 240
+              }
+            },
+            {
+              "id": "wide",
+              "props": {
+                "width": 480
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

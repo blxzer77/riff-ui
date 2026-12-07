@@ -1,0 +1,53 @@
+{
+  "slug": "conflict-radar",
+  "name": "Conflict Radar",
+  "category": "Agents",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States & layouts",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Open & settled",
+          "cells": [
+            {
+              "id": "open",
+              "props": {
+                "variant": "open",
+                "width": 560
+              }
+            },
+            {
+              "id": "settled",
+              "props": {
+                "variant": "settled",
+                "width": 560
+              }
+            }
+          ]
+        },
+        {
+          "id": "variants",
+          "title": "Clean & narrow",
+          "cells": [
+            {
+              "id": "clean",
+              "props": {
+                "variant": "clean",
+                "width": 560
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "variant": "narrow",
+                "width": 360
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

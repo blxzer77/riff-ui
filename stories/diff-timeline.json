@@ -1,0 +1,159 @@
+{
+  "slug": "diff-timeline",
+  "name": "Diff Timeline",
+  "category": "Agents",
+  "description": "Cumulative added, removed, and net line chart paired with a per-file proportional edit breakdown.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Timeline states",
+      "rows": [
+        {
+          "id": "overview",
+          "title": "Completed & live",
+          "cells": [
+            {
+              "id": "done",
+              "props": {
+                "width": 560,
+                "agent": { "id": "repo-agent-214", "name": "Repo agent" },
+                "context": "PR #214",
+                "edits": [
+                  {
+                    "at": 12,
+                    "file": "src/auth/verify.ts",
+                    "added": 48,
+                    "removed": 14,
+                    "diff": [
+                      { "kind": "ctx", "text": "export function verifyWebhook(req: Request) {" },
+                      { "kind": "del", "text": "  return checkLegacyHmac(req.headers);" },
+                      { "kind": "add", "text": "  return verifySignatureV2(req.headers, req.body);" }
+                    ]
+                  },
+                  {
+                    "at": 34,
+                    "file": "src/auth/verify.ts",
+                    "added": 22,
+                    "removed": 6
+                  },
+                  {
+                    "at": 58,
+                    "file": "data/webhook-fixtures.csv",
+                    "added": 64,
+                    "removed": 8
+                  },
+                  {
+                    "at": 82,
+                    "file": "assets/flow-diagram.svg",
+                    "added": 0,
+                    "removed": 0
+                  },
+                  {
+                    "at": 106,
+                    "file": "docs/webhook-migration.md",
+                    "added": 39,
+                    "removed": 11
+                  }
+                ]
+              }
+            },
+            {
+              "id": "live",
+              "props": {
+                "width": 560,
+                "agent": { "id": "billing-agent-9", "name": "Billing agent" },
+                "context": "branch feat/vat-v2",
+                "live": true,
+                "elapsed": 74,
+                "edits": [
+                  {
+                    "at": 14,
+                    "file": "src/tax/eu-rates.ts",
+                    "added": 52,
+                    "removed": 18
+                  },
+                  {
+                    "at": 38,
+                    "file": "src/tax/calculator.ts",
+                    "added": 74,
+                    "removed": 29
+                  },
+                  {
+                    "at": 62,
+                    "file": "src/tax/eu-rates.ts",
+                    "added": 26,
+                    "removed": 4
+                  },
+                  {
+                    "at": 98,
+                    "file": "tests/tax/eu-rates.test.ts",
+                    "added": 88,
+                    "removed": 12
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "variants",
+          "title": "Scrollable, narrow & empty",
+          "cells": [
+            {
+              "id": "scrollable",
+              "props": {
+                "width": 560,
+                "agent": { "id": "refactor-bot", "name": "Refactor agent" },
+                "context": "PR #319",
+                "max_rows": 5,
+                "edits": [
+                  { "at": 10, "file": "src/core/scheduler.ts", "added": 410, "removed": 185 },
+                  { "at": 28, "file": "src/core/queue.ts", "added": 280, "removed": 94 },
+                  { "at": 46, "file": "src/core/retry.ts", "added": 195, "removed": 112 },
+                  { "at": 65, "file": "src/core/metrics.ts", "added": 340, "removed": 42 },
+                  { "at": 84, "file": "data/benchmarks.csv", "added": 120, "removed": 0 },
+                  { "at": 102, "file": "assets/topology.png", "added": 0, "removed": 0 },
+                  { "at": 120, "file": "docs/architecture.md", "added": 96, "removed": 24 },
+                  { "at": 140, "file": "Makefile", "added": 14, "removed": 6 }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 380,
+                "agent": { "id": "mobile-narrow-1", "name": "Release agent" },
+                "context": "v2.8",
+                "edits": [
+                  { "at": 15, "file": "src/release/changelog.ts", "added": 1240, "removed": 310 },
+                  { "at": 44, "file": "src/release/publish.sh", "added": 85, "removed": 12 },
+                  { "at": 72, "file": "README.md", "added": 42, "removed": 0 }
+                ]
+              }
+            },
+            {
+              "id": "empty_live",
+              "props": {
+                "width": 560,
+                "agent": { "id": "fresh-run", "name": "Search agent" },
+                "context": "PR #402",
+                "live": true,
+                "edits": []
+              }
+            },
+            {
+              "id": "empty_done",
+              "props": {
+                "width": 560,
+                "agent": { "id": "idle-check", "name": "Audit agent" },
+                "live": false,
+                "edits": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

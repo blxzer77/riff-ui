@@ -1,0 +1,113 @@
+{
+  "slug": "text-reveal",
+  "name": "Text Reveal",
+  "category": "Text",
+  "description": "Staggered word or character reveal with vertical rise, fade, and blur",
+  "freeze_ms": 320,
+  "sections": [
+    {
+      "id": "motion",
+      "title": "Mid-reveal frames (320ms)",
+      "rows": [
+        {
+          "id": "stagger",
+          "title": "Word, char & delay",
+          "cells": [
+            {
+              "id": "by-word",
+              "props": {
+                "text": "Interfaces that arrive gently.",
+                "by": "word",
+                "stagger": 50,
+                "duration": 700,
+                "as": "h2",
+                "fontSize": 26,
+                "fontWeight": 500,
+                "lineHeight": 32
+              }
+            },
+            {
+              "id": "by-char",
+              "props": {
+                "text": "Crisp motion",
+                "by": "char",
+                "stagger": 22,
+                "duration": 500,
+                "as": "h2",
+                "fontSize": 26,
+                "fontWeight": 500,
+                "lineHeight": 32
+              }
+            },
+            {
+              "id": "delayed",
+              "props": {
+                "text": "Delayed entry",
+                "by": "word",
+                "delay": 120,
+                "stagger": 60,
+                "duration": 600,
+                "as": "h3",
+                "fontSize": 20,
+                "fontWeight": 500,
+                "lineHeight": 26
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elements",
+      "title": "Settled elements & wrapping",
+      "rows": [
+        {
+          "id": "settled",
+          "title": "h1, p & span",
+          "cells": [
+            {
+              "id": "heading-h1",
+              "props": {
+                "text": "Ship with care.",
+                "by": "word",
+                "stagger": 20,
+                "duration": 200,
+                "as": "h1",
+                "fontSize": 32,
+                "fontWeight": 500,
+                "lineHeight": 38
+              }
+            },
+            {
+              "id": "body-p",
+              "props": {
+                "text": "Words fade in with a gentle vertical lift and subtle blur that resolves into crisp ink.",
+                "by": "word",
+                "stagger": 8,
+                "duration": 160,
+                "as": "p",
+                "width": 320,
+                "fontSize": 15,
+                "fontWeight": 400,
+                "lineHeight": 22
+              }
+            },
+            {
+              "id": "inline-span",
+              "props": {
+                "text": "Inline reveal",
+                "by": "char",
+                "stagger": 10,
+                "duration": 150,
+                "as": "span",
+                "fontSize": 16,
+                "fontWeight": 500,
+                "lineHeight": 22
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "slug": "review-center",
+  "name": "Review Center",
+  "category": "Agents",
+  "description": "Focused human-in-the-loop review workspace with risk-sorted queue, filter pills, diff and plan viewers, flagged notes, and keyboard actions.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "workspace",
+      "title": "Workspace & proposal types",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Wide",
+          "props": {
+            "title": "Review queue",
+            "order": "risk",
+            "sla_ms": 900000,
+            "low_confidence": 0.7,
+            "now": 1760000000000,
+            "reviewed": 2,
+            "width": 920,
+            "items": [
+              {
+                "id": "rc-refund",
+                "title": "Issue $480.00 duplicate-charge refund",
+                "type": "Refund",
+                "agent": "Billing agent",
+                "model": "Claude Sonnet",
+                "risk": "high",
+                "confidence": 0.58,
+                "createdAt": 1759999040000,
+                "reasoning": "Amount exceeds the $250 self-serve refund limit and customer opened two support tickets.",
+                "fields": [
+                  { "label": "Customer", "value": "Northwind Labs" },
+                  { "label": "Amount", "value": "$480.00" },
+                  { "label": "Destination", "value": "Visa •••• 4242" }
+                ],
+                "bodyLabel": "Customer reply",
+                "body": "Hi Jonas — we spotted the duplicate invoice on October 4 and queued a full $480.00 refund back to your card. It should clear within 3–5 business days.",
+                "flags": [
+                  {
+                    "text": "$480.00",
+                    "note": "Above the $250 automated refund policy; verify duplicate charge ch_9a82 before sending.",
+                    "source": "Refund policy §3.2"
+                  }
+                ],
+                "sources": [
+                  { "label": "Stripe charge ch_9a82" },
+                  { "label": "Ticket #4182" }
+                ]
+              },
+              {
+                "id": "rc-code",
+                "title": "Raise EU webhook timeout and add retry jitter",
+                "type": "Code change",
+                "agent": "Infra agent",
+                "model": "GPT-5",
+                "risk": "high",
+                "confidence": 0.84,
+                "createdAt": 1759999280000,
+                "reasoning": "Three EU billing webhooks timed out at 5s during peak settlement traffic.",
+                "files": [
+                  {
+                    "path": "src/webhooks/dispatch.ts",
+                    "added": 3,
+                    "removed": 1,
+                    "start": 41,
+                    "diff": " export async function deliverWebhook(target: Endpoint, body: string) {\n-  const timeoutMs = 5000;\n+  const timeoutMs = 15000; // allow slow EU gateway\n+  const jitterMs = Math.floor(Math.random() * 400);\n   return postSigned(target.url, body, { timeoutMs });\n }"
+                  }
+                ],
+                "flags": [
+                  {
+                    "text": "timeoutMs = 15000",
+                    "note": "Matches worker slot budget of 20s; raising higher risks queue stalls.",
+                    "source": "Runbook: webhooks"
+                  }
+                ],
+                "sources": [
+                  { "label": "PR #847" },
+                  { "label": "Incident INC-209" }
+                ]
+              },
+              {
+                "id": "rc-plan",
+                "title": "Rotate staging webhook signing secret",
+                "type": "Plan",
+                "agent": "Security agent",
+                "model": "Claude Opus",
+                "risk": "medium",
+                "confidence": 0.64,
+                "createdAt": 1759999640000,
+                "reasoning": "Quarterly key rotation is due in 2 days and staging still accepts the Q2 signing secret.",
+                "steps": [
+                  {
+                    "title": "Generate new HMAC-SHA256 secret",
+                    "tool": "vault.create",
+                    "icon": "key",
+                    "detail": "Stores rotated secret under staging/webhooks/signing_key."
+                  },
+                  {
+                    "title": "Enable dual-signature verification for 24h",
+                    "tool": "stripe.webhooks",
+                    "icon": "shield",
+                    "detail": "Accepts both Q2 and Q3 keys while edge caches flush."
+                  },
+                  {
+                    "title": "Revoke legacy Q2 key",
+                    "tool": "vault.revoke",
+                    "icon": "trash-2",
+                    "detail": "Removes expired key once zero legacy deliveries appear for 6h."
+                  }
+                ],
+                "flags": [
+                  {
+                    "text": "dual-signature verification for 24h",
+                    "note": "Check whether staging worker v2.14 supports multiple active secrets.",
+                    "source": "Deploy checklist"
+                  }
+                ],
+                "sources": [
+                  { "label": "Security policy SEC-12" }
+                ]
+              },
+              {
+                "id": "rc-note",
+                "title": "Post weekly usage digest to #revops",
+                "type": "Message",
+                "agent": "Analytics agent",
+                "model": "Claude Haiku",
+                "risk": "low",
+                "confidence": 0.94,
+                "createdAt": 1759999820000,
+                "body": "Weekly active workspaces grew 8.4% WoW to 1,420; enterprise seat utilization reached 91%."
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "default",
+              "props": {}
+            },
+            {
+              "id": "code-change",
+              "props": {
+                "selected": "rc-code"
+              }
+            },
+            {
+              "id": "plan",
+              "props": {
+                "selected": "rc-plan"
+              }
+            }
+          ]
+        },
+        {
+          "id": "layouts",
+          "title": "Narrow & empty",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Review queue",
+                "order": "risk",
+                "sla_ms": 900000,
+                "low_confidence": 0.7,
+                "now": 1760000000000,
+                "reviewed": 2,
+                "width": 560,
+                "items": [
+                  {
+                    "id": "rc-refund",
+                    "title": "Issue $480.00 duplicate-charge refund",
+                    "type": "Refund",
+                    "agent": "Billing agent",
+                    "model": "Claude Sonnet",
+                    "risk": "high",
+                    "confidence": 0.58,
+                    "createdAt": 1759999040000,
+                    "reasoning": "Exceeds the $250 automatic refund limit.",
+                    "fields": [
+                      { "label": "Customer", "value": "Northwind Labs" },
+                      { "label": "Amount", "value": "$480.00" }
+                    ],
+                    "body": "Queued a full $480.00 refund back to Visa •••• 4242.",
+                    "flags": [
+                      {
+                        "text": "$480.00",
+                        "note": "Above $250 self-serve refund limit."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "rc-plan",
+                    "title": "Rotate staging webhook signing secret",
+                    "type": "Plan",
+                    "agent": "Security agent",
+                    "model": "Claude Opus",
+                    "risk": "medium",
+                    "confidence": 0.64,
+                    "createdAt": 1759999640000,
+                    "steps": [
+                      { "title": "Generate new HMAC-SHA256 secret", "tool": "vault.create" }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "title": "Review queue",
+                "now": 1760000000000,
+                "reviewed": 4,
+                "width": 920,
+                "items": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

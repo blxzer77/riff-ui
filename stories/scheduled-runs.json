@@ -1,0 +1,239 @@
+{
+  "slug": "scheduled-runs",
+  "name": "Scheduled Runs",
+  "category": "Agents",
+  "description": "Agent tasks sorted into a week of sessions with splitting, past dimming, now line, and Auto/Manual mode toggle.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Week schedule",
+      "rows": [
+        {
+          "id": "modes",
+          "title": "Default & manual",
+          "props": {
+            "width": 760,
+            "title": "This week",
+            "days": [
+              { "name": "Mon", "date": "12" },
+              { "name": "Tue", "date": "13" },
+              { "name": "Wed", "date": "14" }
+            ],
+            "sessions": ["07:00", "12:00", "17:00"],
+            "now": { "day": 1, "session": 1 },
+            "limit": 100,
+            "min_piece": 15,
+            "agents": [
+              { "name": "Claude", "logo": "claude" },
+              { "name": "Codex", "logo": "openai" },
+              { "name": "Gemini", "logo": "gemini" }
+            ],
+            "tasks": [
+              {
+                "id": "t1",
+                "title": "Audit auth tokens",
+                "usage": 45,
+                "agent": "Claude",
+                "detail": "OAuth refresh",
+                "logo": "claude",
+                "stats": [
+                  { "icon": "files", "value": "8" },
+                  { "icon": "tests", "value": "24" }
+                ],
+                "at": { "day": 0, "session": 1 }
+              },
+              {
+                "id": "t2",
+                "title": "Sync billing webhooks",
+                "usage": 65,
+                "agent": "Codex",
+                "detail": "Stripe v2",
+                "logo": "openai",
+                "stats": [
+                  { "icon": "pr", "value": "2" },
+                  { "icon": "issues", "value": "5" }
+                ],
+                "at": { "day": 1, "session": 1 }
+              },
+              {
+                "id": "t3",
+                "title": "Migrate search index",
+                "usage": 140,
+                "agent": "Gemini",
+                "detail": "Vector shard",
+                "logo": "gemini",
+                "stats": [
+                  { "icon": "files", "value": "19" },
+                  { "icon": "links", "value": "3" }
+                ],
+                "at": { "day": 1, "session": 2 }
+              },
+              {
+                "id": "t4",
+                "title": "Triage support inbox",
+                "usage": 35,
+                "agent": "Claude",
+                "detail": "Tier-1 queue",
+                "logo": "claude",
+                "stats": [
+                  { "icon": "messages", "value": "14" },
+                  { "icon": "issues", "value": "4" }
+                ]
+              },
+              {
+                "id": "t5",
+                "title": "Refactor retry backoff",
+                "usage": 55,
+                "agent": "Codex",
+                "detail": "API client",
+                "logo": "openai",
+                "stats": [
+                  { "icon": "files", "value": "6" },
+                  { "icon": "tests", "value": "18" }
+                ]
+              },
+              {
+                "id": "t6",
+                "title": "Draft v2.4 changelog",
+                "usage": 30,
+                "agent": "Gemini",
+                "detail": "Release notes",
+                "logo": "gemini",
+                "stats": [
+                  { "icon": "pr", "value": "11" }
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "note": "3 agents · 100% cap",
+                "default_mode": "auto"
+              }
+            },
+            {
+              "id": "manual",
+              "props": {
+                "note": "Manual placement",
+                "default_mode": "manual"
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "Booked & narrow",
+          "props": {
+            "title": "This week",
+            "days": [
+              { "name": "Mon", "date": "12" },
+              { "name": "Tue", "date": "13" },
+              { "name": "Wed", "date": "14" }
+            ],
+            "sessions": ["07:00", "12:00", "17:00"],
+            "now": { "day": 1, "session": 1 },
+            "limit": 100,
+            "min_piece": 15,
+            "agents": [
+              { "name": "Claude", "logo": "claude" },
+              { "name": "Codex", "logo": "openai" },
+              { "name": "Gemini", "logo": "gemini" }
+            ]
+          },
+          "cells": [
+            {
+              "id": "all-booked",
+              "props": {
+                "width": 760,
+                "note": "Fully booked",
+                "default_mode": "auto",
+                "tasks": [
+                  {
+                    "id": "b1",
+                    "title": "Audit auth tokens",
+                    "usage": 45,
+                    "agent": "Claude",
+                    "detail": "OAuth refresh",
+                    "logo": "claude",
+                    "stats": [{ "icon": "files", "value": "8" }],
+                    "at": { "day": 0, "session": 1 }
+                  },
+                  {
+                    "id": "b2",
+                    "title": "Sync billing webhooks",
+                    "usage": 60,
+                    "agent": "Codex",
+                    "detail": "Stripe v2",
+                    "logo": "openai",
+                    "stats": [{ "icon": "pr", "value": "2" }],
+                    "at": { "day": 1, "session": 1 }
+                  },
+                  {
+                    "id": "b3",
+                    "title": "Triage support inbox",
+                    "usage": 35,
+                    "agent": "Claude",
+                    "detail": "Tier-1 queue",
+                    "logo": "claude",
+                    "stats": [{ "icon": "messages", "value": "14" }],
+                    "at": { "day": 1, "session": 1 }
+                  },
+                  {
+                    "id": "b4",
+                    "title": "Migrate search index",
+                    "usage": 130,
+                    "agent": "Gemini",
+                    "detail": "Vector shard",
+                    "logo": "gemini",
+                    "stats": [{ "icon": "links", "value": "3" }],
+                    "at": { "day": 1, "session": 2 }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 520,
+                "default_mode": "auto",
+                "tasks": [
+                  {
+                    "id": "n1",
+                    "title": "Sync billing webhooks",
+                    "usage": 65,
+                    "agent": "Codex",
+                    "detail": "Stripe v2",
+                    "logo": "openai",
+                    "stats": [{ "icon": "pr", "value": "2" }],
+                    "at": { "day": 1, "session": 1 }
+                  },
+                  {
+                    "id": "n2",
+                    "title": "Triage support inbox",
+                    "usage": 35,
+                    "agent": "Claude",
+                    "detail": "Tier-1 queue",
+                    "logo": "claude",
+                    "stats": [{ "icon": "messages", "value": "14" }]
+                  },
+                  {
+                    "id": "n3",
+                    "title": "Draft v2.4 changelog",
+                    "usage": 30,
+                    "agent": "Gemini",
+                    "detail": "Release notes",
+                    "logo": "gemini",
+                    "stats": [{ "icon": "tests", "value": "12" }]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "agent-team",
+  "name": "Agent Team",
+  "category": "Card Illustrations",
+  "description": "Prompt bar with gradient halo fanning out via dashed curves into three agent avatars with role pills and brand tool badges",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "teams",
+      "title": "Agent team compositions",
+      "rows": [
+        {
+          "id": "inbound-and-custom",
+          "title": "Default inbound pipeline & custom roles",
+          "props": {
+            "width": 480
+          },
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "prompt": "Build a team to work my inbound pipeline",
+                "members": [
+                  { "role": "Lead Researcher", "tools": ["linkedin", "hubspot"] },
+                  { "role": "Outbound SDR", "tools": ["gmail", "salesforce"] },
+                  { "role": "Deal Closer", "tools": ["slack", "hubspot"] }
+                ]
+              }
+            },
+            {
+              "id": "custom",
+              "props": {
+                "prompt": "Run weekly customer health reviews",
+                "members": [
+                  { "role": "Health Analyst", "tools": ["slack", "gmail"] },
+                  { "role": "Account Manager", "tools": ["salesforce"] },
+                  { "role": "Executive Brief", "tools": [] }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

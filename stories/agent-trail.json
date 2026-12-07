@@ -1,0 +1,136 @@
+{
+  "slug": "agent-trail",
+  "name": "Agent Trail",
+  "category": "Agents",
+  "description": "Step-by-step agent execution trail with vertical spine, branched substeps, live spinner, substep folding, and approval gates",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "workflows",
+      "title": "Execution states",
+      "rows": [
+        {
+          "id": "active-and-gates",
+          "title": "Running branch & approval states",
+          "cells": [
+            {
+              "id": "running-branch",
+              "props": {
+                "width": 392,
+                "title": "Fix checkout timeout",
+                "agent": { "name": "Coder", "logo": "settings" },
+                "steps": [
+                  {
+                    "id": "repro",
+                    "title": "Reproduce timeout locally",
+                    "state": "done",
+                    "duration": 4200,
+                    "tool": { "logo": "search", "name": "Search" }
+                  },
+                  {
+                    "id": "patch",
+                    "title": "Patch retry backoff",
+                    "state": "running",
+                    "status": "Editing",
+                    "started_ago_ms": 14000,
+                    "tool": { "logo": "file-text", "name": "Editor" },
+                    "substeps": [
+                      { "id": "s1", "title": "Read checkout client", "state": "done", "detail": "src/api/checkout.ts" },
+                      { "id": "s2", "title": "Update retry wrapper", "state": "running", "detail": "src/checkout/components/RetryWrapper.tsx:1284" },
+                      { "id": "s3", "title": "Run unit tests", "state": "pending" }
+                    ]
+                  },
+                  {
+                    "id": "deploy",
+                    "title": "Deploy hotfix to prod",
+                    "state": "pending",
+                    "gate": true,
+                    "tool": { "logo": "globe", "name": "Deploy" }
+                  },
+                  {
+                    "id": "verify",
+                    "title": "Verify error rate drop",
+                    "state": "pending"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gates-and-outcomes",
+              "props": {
+                "width": 392,
+                "title": "Nightly release",
+                "interactive_approval": true,
+                "steps": [
+                  {
+                    "id": "build",
+                    "title": "Build release artifacts",
+                    "state": "done",
+                    "duration": 74000
+                  },
+                  {
+                    "id": "migrate",
+                    "title": "Run database migration",
+                    "state": "waiting",
+                    "gate": true,
+                    "ask": "Apply migration 042 to the production cluster?"
+                  },
+                  {
+                    "id": "smoke",
+                    "title": "Post-deploy smoke check",
+                    "state": "failed"
+                  },
+                  {
+                    "id": "notify",
+                    "title": "Notify release channel",
+                    "state": "declined"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "folding-and-empty",
+          "title": "Folded substeps & empty",
+          "cells": [
+            {
+              "id": "folded",
+              "props": {
+                "width": 392,
+                "title": "Audit dependencies",
+                "steps": [
+                  {
+                    "id": "scan",
+                    "title": "Scan workspace crates",
+                    "state": "running",
+                    "status": "Scanning",
+                    "started_ago_ms": 23000,
+                    "substeps": [
+                      { "id": "a1", "title": "Resolve lockfile", "state": "done" },
+                      { "id": "a2", "title": "Check advisories", "state": "done" },
+                      { "id": "a3", "title": "Inspect transitive graph", "state": "done" },
+                      { "id": "a4", "title": "Verify license headers", "state": "done" },
+                      { "id": "a5", "title": "Check pinned versions", "state": "running", "detail": "crates/riff-ui/Cargo.toml" },
+                      { "id": "a6", "title": "Flag outdated crates", "state": "pending" },
+                      { "id": "a7", "title": "Compare binary sizes", "state": "pending" },
+                      { "id": "a8", "title": "Write audit report", "state": "pending" }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "width": 392,
+                "title": "New run",
+                "steps": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

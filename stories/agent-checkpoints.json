@@ -1,0 +1,41 @@
+{
+  "slug": "agent-checkpoints",
+  "name": "Agent Checkpoints",
+  "category": "Agents",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Checkpoint timelines",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Branched, empty & narrow",
+          "cells": [
+            {
+              "id": "branched",
+              "props": {
+                "variant": "branched",
+                "width": 580
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "variant": "empty",
+                "width": 580
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "variant": "branched",
+                "width": 380
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

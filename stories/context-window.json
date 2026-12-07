@@ -1,0 +1,196 @@
+{
+  "slug": "context-window",
+  "name": "Context Window",
+  "category": "Agents",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "levels",
+      "title": "Usage levels",
+      "rows": [
+        {
+          "id": "ok-and-warn",
+          "title": "Healthy & warning",
+          "cells": [
+            {
+              "id": "healthy",
+              "props": {
+                "width": 360,
+                "limit": 200000,
+                "model": "claude-opus-4-6",
+                "model_icon": "claude",
+                "action_label": "New chat",
+                "parts": [
+                  { "id": "system", "label": "System", "tokens": 4200, "locked": true },
+                  { "id": "memory", "label": "Memory", "tokens": 11800 },
+                  { "id": "tools", "label": "Tools", "tokens": 26400 },
+                  {
+                    "id": "files",
+                    "label": "Files",
+                    "items": [
+                      { "id": "f1", "label": "src/auth/session.ts", "tokens": 9400 },
+                      { "id": "f2", "label": "src/api/routes.ts", "tokens": 7800 },
+                      { "id": "f3", "label": "docs/schema.sql", "tokens": 7200 }
+                    ]
+                  },
+                  { "id": "conv", "label": "Conversation", "tokens": 48200, "compact": true }
+                ]
+              }
+            },
+            {
+              "id": "warning",
+              "props": {
+                "width": 360,
+                "limit": 200000,
+                "model": "gpt-5.4",
+                "model_icon": "openai",
+                "action_label": "New chat",
+                "parts": [
+                  { "id": "system", "label": "System", "tokens": 4800, "locked": true },
+                  { "id": "memory", "label": "Memory", "tokens": 14200 },
+                  { "id": "tools", "label": "Tools", "tokens": 31600 },
+                  {
+                    "id": "files",
+                    "label": "Files",
+                    "items": [
+                      { "id": "f1", "label": "src/billing/ledger.ts", "tokens": 18400 },
+                      { "id": "f2", "label": "src/billing/webhooks.ts", "tokens": 12200 }
+                    ]
+                  },
+                  { "id": "conv", "label": "Conversation", "tokens": 94400, "compact": true }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "full-and-over",
+          "title": "Full & over limit",
+          "cells": [
+            {
+              "id": "full",
+              "props": {
+                "width": 360,
+                "limit": 200000,
+                "model": "gemini-2.5-pro",
+                "model_icon": "gemini",
+                "action_label": "Start fresh",
+                "parts": [
+                  { "id": "system", "label": "System", "tokens": 6000, "locked": true },
+                  { "id": "tools", "label": "Tools", "tokens": 38000 },
+                  {
+                    "id": "files",
+                    "label": "Files",
+                    "items": [
+                      { "id": "f1", "label": "logs/production.jsonl", "tokens": 42000 }
+                    ]
+                  },
+                  { "id": "conv", "label": "Conversation", "tokens": 110000, "compact": true }
+                ]
+              }
+            },
+            {
+              "id": "over",
+              "props": {
+                "width": 360,
+                "limit": 200000,
+                "model": "claude-sonnet-4-6",
+                "model_icon": "claude",
+                "action_label": "Start fresh",
+                "parts": [
+                  { "id": "system", "label": "System", "tokens": 6400, "locked": true },
+                  { "id": "tools", "label": "Tools", "tokens": 41000 },
+                  { "id": "files", "label": "Files", "tokens": 49000 },
+                  { "id": "conv", "label": "Conversation", "tokens": 116000, "compact": 0.25 }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layouts",
+      "title": "Expanded, narrow & custom",
+      "rows": [
+        {
+          "id": "expanded-and-narrow",
+          "title": "Expanded files & narrow",
+          "cells": [
+            {
+              "id": "expanded",
+              "props": {
+                "width": 360,
+                "limit": 200000,
+                "model": "claude-opus-4-6",
+                "model_icon": "claude",
+                "open_part": "files",
+                "action_label": "New chat",
+                "parts": [
+                  { "id": "system", "label": "System", "tokens": 4200, "locked": true },
+                  { "id": "memory", "label": "Memory", "tokens": 11800 },
+                  { "id": "tools", "label": "Tools", "tokens": 26400 },
+                  {
+                    "id": "files",
+                    "label": "Files",
+                    "items": [
+                      { "id": "f1", "label": "src/auth/session.ts", "tokens": 9400 },
+                      { "id": "f2", "label": "src/api/routes.ts", "tokens": 7800 },
+                      { "id": "f3", "label": "docs/schema.sql", "tokens": 7200 }
+                    ]
+                  },
+                  { "id": "conv", "label": "Conversation", "tokens": 48200, "compact": true }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 280,
+                "limit": 200000,
+                "model": "claude-opus-4-6",
+                "model_icon": "claude",
+                "action_label": "New chat",
+                "parts": [
+                  { "id": "system", "label": "System", "tokens": 4200, "locked": true },
+                  { "id": "tools", "label": "Tools", "tokens": 26400 },
+                  {
+                    "id": "files",
+                    "label": "Files",
+                    "items": [
+                      { "id": "f1", "label": "src/auth/session.ts", "tokens": 9400 },
+                      { "id": "f2", "label": "src/api/routes.ts", "tokens": 7800 }
+                    ]
+                  },
+                  { "id": "conv", "label": "Conversation", "tokens": 62000, "compact": true }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "title": "Minimal & custom grid",
+          "cells": [
+            {
+              "id": "minimal",
+              "props": {
+                "width": 360,
+                "title": "Session memory",
+                "limit": 128000,
+                "cells": 144,
+                "columns": 24,
+                "warn_at": 0.75,
+                "parts": [
+                  { "id": "prompt", "label": "Instructions", "tokens": 8400, "color": "#4fb0fe" },
+                  { "id": "rag", "label": "Retrieved docs", "tokens": 28600, "color": "#a9d9ff" },
+                  { "id": "turns", "label": "Messages", "tokens": 34200, "color": "#5f5f66" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

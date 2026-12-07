@@ -1,0 +1,32 @@
+{
+  "slug": "lead-sourcing",
+  "name": "Lead Sourcing",
+  "category": "Card Illustrations",
+  "freeze_ms": 540,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Animation states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Resting (0ms) & Shine mid-sweep (540ms)",
+          "cells": [
+            {
+              "id": "resting",
+              "props": {
+                "freezeMs": 0
+              }
+            },
+            {
+              "id": "shine",
+              "props": {
+                "freezeMs": 540
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "side-folder",
+  "name": "Side Folder",
+  "category": "Card Illustrations",
+  "description": "Blue folder on its side with three paper sheets peeking out behind a frosted translucent front pocket that hinges open in 3D on hover",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "hover",
+          "title": "resting / hover",
+          "props": { "width": 360 },
+          "cells": [
+            { "id": "resting", "props": {} },
+            { "id": "hover", "state": "hover", "props": {} }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sizes",
+      "title": "Sizes & label",
+      "rows": [
+        {
+          "id": "widths",
+          "title": "compact / default / wide",
+          "cells": [
+            { "id": "compact", "props": { "width": 240 } },
+            { "id": "default", "props": { "width": 360 } },
+            { "id": "wide", "props": { "width": 480 } }
+          ]
+        },
+        {
+          "id": "labeled",
+          "title": "custom label",
+          "cells": [
+            {
+              "id": "custom-label",
+              "props": { "width": 300, "label": "Project archives folder" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "inspect-composer",
+  "name": "Inspect Composer",
+  "category": "Card Illustrations",
+  "description": "3D tilted chat composer inspected like a design-tool selection with hatched padding, spacing guides, and width pill.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Perspectives & Configurations",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default mirrored (Message selected)",
+          "cells": [
+            {
+              "id": "mirrored",
+              "props": {
+                "playing": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "unmirrored",
+          "title": "Unmirrored (mirror: false)",
+          "cells": [
+            {
+              "id": "unmirrored",
+              "props": {
+                "playing": false,
+                "mirror": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "flat",
+          "title": "Flat (no 3D tilt)",
+          "cells": [
+            {
+              "id": "flat",
+              "props": {
+                "playing": false,
+                "flat": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "no-above",
+          "title": "Without above card (above: null)",
+          "cells": [
+            {
+              "id": "no-above",
+              "props": {
+                "playing": false,
+                "above": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "title": "Custom message & mode",
+          "cells": [
+            {
+              "id": "custom",
+              "props": {
+                "playing": false,
+                "message": "Ship the pricing experiment to 25% of traffic",
+                "mode": "Ask"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "slug": "agent-plan",
+  "name": "Agent Plan",
+  "category": "Agents",
+  "description": "Step-by-step agent plan to review, reorder, rename, add or remove before running, with live execution timers and failed-step recovery",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "phases",
+      "title": "Plan lifecycle",
+      "rows": [
+        {
+          "id": "draft-and-running",
+          "title": "Draft & running",
+          "props": {
+            "width": 460
+          },
+          "cells": [
+            {
+              "id": "draft",
+              "props": {
+                "status": "draft",
+                "title": "Prepare Q3 renewal outreach",
+                "estimate": "~2 min",
+                "cancelable": true,
+                "runnable": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Pull expiring enterprise contracts",
+                    "detail": "Renewals within 45 days",
+                    "tool": "crm.query"
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Check open support tickets",
+                    "detail": "Flag accounts with unresolved P1 issues",
+                    "tool": "zendesk.list"
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Draft personalized renewal notes",
+                    "tool": "mail.draft"
+                  },
+                  {
+                    "id": "s4",
+                    "title": "Post summary to #renewals",
+                    "tool": "slack.post"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "running",
+              "props": {
+                "status": "running",
+                "title": "Prepare Q3 renewal outreach",
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Pull expiring enterprise contracts",
+                    "detail": "Renewals within 45 days",
+                    "tool": "crm.query",
+                    "status": "done",
+                    "duration": 1800
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Check open support tickets",
+                    "detail": "Flag accounts with unresolved P1 issues",
+                    "tool": "zendesk.list",
+                    "status": "active"
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Draft personalized renewal notes",
+                    "tool": "mail.draft",
+                    "status": "pending"
+                  },
+                  {
+                    "id": "s4",
+                    "title": "Post summary to #renewals",
+                    "tool": "slack.post",
+                    "status": "pending"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "failed-and-done",
+          "title": "Failed & done",
+          "props": {
+            "width": 460
+          },
+          "cells": [
+            {
+              "id": "failed",
+              "props": {
+                "status": "running",
+                "title": "Prepare Q3 renewal outreach",
+                "retryable": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Pull expiring enterprise contracts",
+                    "tool": "crm.query",
+                    "status": "done",
+                    "duration": 1400
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Check open support tickets",
+                    "tool": "zendesk.list",
+                    "status": "failed",
+                    "error": "Rate limit exceeded (429) on /v1/tickets"
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Draft personalized renewal notes",
+                    "tool": "mail.draft",
+                    "status": "skipped"
+                  },
+                  {
+                    "id": "s4",
+                    "title": "Post summary to #renewals",
+                    "tool": "slack.post",
+                    "status": "pending"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "done",
+              "props": {
+                "status": "done",
+                "title": "Prepare Q3 renewal outreach",
+                "runnable": true,
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Pull expiring enterprise contracts",
+                    "tool": "crm.query",
+                    "status": "done",
+                    "duration": 1400
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Check open support tickets",
+                    "tool": "zendesk.list",
+                    "status": "done",
+                    "duration": 4200
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Draft personalized renewal notes",
+                    "tool": "mail.draft",
+                    "status": "done",
+                    "duration": 2900
+                  },
+                  {
+                    "id": "s4",
+                    "title": "Post summary to #renewals",
+                    "tool": "slack.post",
+                    "status": "done",
+                    "duration": 3500
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "title": "Empty & narrow",
+      "rows": [
+        {
+          "id": "variants",
+          "title": "Empty & narrow",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 460,
+                "status": "draft",
+                "title": "Empty plan",
+                "cancelable": true,
+                "runnable": true,
+                "steps": []
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 340,
+                "status": "draft",
+                "title": "Deploy staging build",
+                "estimate": "~45s",
+                "cancelable": true,
+                "runnable": true,
+                "steps": [
+                  {
+                    "id": "n1",
+                    "title": "Run integration suite",
+                    "tool": "ci.test"
+                  },
+                  {
+                    "id": "n2",
+                    "title": "Build container image",
+                    "detail": "linux/amd64",
+                    "tool": "docker.build"
+                  },
+                  {
+                    "id": "n3",
+                    "title": "Roll out to staging",
+                    "tool": "k8s.apply"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

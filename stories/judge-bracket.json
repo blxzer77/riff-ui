@@ -1,0 +1,54 @@
+{
+  "slug": "judge-bracket",
+  "name": "Judge Bracket",
+  "category": "Agents",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Bracket states & sizes",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Champion & judging",
+          "cells": [
+            {
+              "id": "settled",
+              "props": {
+                "variant": "settled",
+                "width": 580
+              }
+            },
+            {
+              "id": "judging",
+              "props": {
+                "variant": "judging",
+                "width": 580
+              }
+            }
+          ]
+        },
+        {
+          "id": "compact",
+          "title": "Narrow & 2-way final",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "variant": "narrow",
+                "width": 360
+              }
+            },
+            {
+              "id": "final-only",
+              "props": {
+                "variant": "final-only",
+                "width": 420
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

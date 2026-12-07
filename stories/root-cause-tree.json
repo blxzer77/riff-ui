@@ -1,0 +1,155 @@
+{
+  "slug": "root-cause-tree",
+  "name": "Root Cause Tree",
+  "category": "Agents",
+  "description": "Fault tree with OR/AND gate rails, confirmed path highlight, and inline evidence inspector.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Investigation states",
+      "rows": [
+        {
+          "id": "resolved",
+          "title": "Confirmed root cause",
+          "cells": [
+            {
+              "id": "found",
+              "props": {
+                "title": "Root cause",
+                "width": 640,
+                "can_action": true,
+                "failure": {
+                  "id": "fail",
+                  "title": "Checkout 502 spike",
+                  "detail": "18% error rate",
+                  "icon": "alert-triangle",
+                  "gate": "or",
+                  "files": ["api/checkout/route.ts"],
+                  "children": [
+                    {
+                      "id": "tls",
+                      "title": "Expired TLS cert",
+                      "status": "ruled-out",
+                      "icon": "shield",
+                      "files": ["infra/tls/edge.pem"],
+                      "verdict": "Edge certificate is valid for 64 more days."
+                    },
+                    {
+                      "id": "pool",
+                      "title": "DB pool exhausted",
+                      "status": "confirmed",
+                      "gate": "and",
+                      "icon": "database",
+                      "files": ["api/db/pool.ts"],
+                      "verdict": "All 40 Postgres connections saturated within 12s.",
+                      "children": [
+                        {
+                          "id": "idle",
+                          "title": "Idle timeout dropped",
+                          "status": "ruled-out",
+                          "files": ["api/db/config.ts"],
+                          "verdict": "Idle timeout remains 30s across all replicas."
+                        },
+                        {
+                          "id": "retry",
+                          "title": "Unbounded retry loop",
+                          "status": "confirmed",
+                          "icon": "git-commit-horizontal",
+                          "files": ["api/payments/charge.ts", "api/db/pool.ts"],
+                          "verdict": "Recent refactor removed the retry cap on transient 503 responses.",
+                          "evidence": {
+                            "kind": "diff",
+                            "source": "api/payments/charge.ts:48",
+                            "body": "-  if (attempt > 3) throw err;\n+  return charge(ctx, attempt + 1);"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "redis",
+                      "title": "Redis eviction storm",
+                      "status": "open",
+                      "icon": "server",
+                      "files": ["infra/redis.conf"]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "active",
+          "title": "Investigating & narrow",
+          "cells": [
+            {
+              "id": "investigating",
+              "props": {
+                "title": "Root cause",
+                "width": 560,
+                "failure": {
+                  "id": "wh-fail",
+                  "title": "Webhook delivery lag",
+                  "detail": "p95 > 45s",
+                  "gate": "or",
+                  "files": ["workers/webhooks.ts"],
+                  "children": [
+                    {
+                      "id": "dns",
+                      "title": "DNS resolver timeout",
+                      "status": "ruled-out",
+                      "files": ["infra/dns.toml"],
+                      "verdict": "Resolver latency steady at 4ms."
+                    },
+                    {
+                      "id": "queue",
+                      "title": "Worker queue saturation",
+                      "status": "checking",
+                      "files": ["workers/webhooks.ts", "workers/pool.ts"],
+                      "evidence": {
+                        "kind": "log",
+                        "source": "workers/webhooks.ts",
+                        "body": "WARN queue_depth=14820 active_workers=8/8"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Root cause",
+                "width": 340,
+                "failure": {
+                  "id": "n-fail",
+                  "title": "Invoice PDF timeout",
+                  "detail": "12 failures",
+                  "gate": "or",
+                  "files": ["api/pdf/render.ts"],
+                  "children": [
+                    {
+                      "id": "font",
+                      "title": "Missing font cache",
+                      "status": "ruled-out",
+                      "files": ["api/pdf/fonts.ts"],
+                      "verdict": "Bundled Inter font loads in 3ms."
+                    },
+                    {
+                      "id": "img",
+                      "title": "Unbounded logo fetch",
+                      "status": "confirmed",
+                      "files": ["api/pdf/render.ts"],
+                      "verdict": "Remote SVG fetch has no timeout."
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

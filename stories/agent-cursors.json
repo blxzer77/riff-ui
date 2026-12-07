@@ -1,0 +1,638 @@
+{
+  "slug": "agent-cursors",
+  "name": "Agent Cursors",
+  "category": "Agents",
+  "description": "Multiplayer document where agents edit inline with live carets, named flags, suggestions, resizable images, tables, and comment pins.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "document",
+      "title": "Multiplayer document",
+      "rows": [
+        {
+          "id": "collab",
+          "title": "Multi-agent & follow",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "title": "Q4 Launch Brief",
+                "width": 680,
+                "can_accept_all": true,
+                "can_comment_actions": true,
+                "agents": [
+                  {
+                    "id": "writer",
+                    "name": "Copywriter",
+                    "color": "#4fb0fe",
+                    "icon": "pen",
+                    "cost": 0.04
+                  },
+                  {
+                    "id": "analyst",
+                    "name": "Analyst",
+                    "color": "#a651f0",
+                    "icon": "spark",
+                    "cost": 0.02
+                  },
+                  {
+                    "id": "reviewer",
+                    "name": "Reviewer",
+                    "color": "#13b3a0",
+                    "icon": "comment",
+                    "cost": 0.01
+                  }
+                ],
+                "blocks": [
+                  {
+                    "id": "b-title",
+                    "kind": "title",
+                    "text": "Q4 Self-Serve Onboarding Launch"
+                  },
+                  {
+                    "id": "b-intro",
+                    "kind": "paragraph",
+                    "text": "New workspaces now finish setup fast without leaving the editor, cutting first-value time across every plan tier."
+                  },
+                  {
+                    "id": "b-h1",
+                    "kind": "heading",
+                    "text": "Key highlights"
+                  },
+                  {
+                    "id": "b-i1",
+                    "kind": "item",
+                    "text": "Guided checklist tracks workspace readiness in real time."
+                  },
+                  {
+                    "id": "b-i2",
+                    "kind": "item",
+                    "text": "Starter templates prefill sample data for new teams."
+                  },
+                  {
+                    "id": "b-i3",
+                    "kind": "item",
+                    "text": "Activation rate rose 18% during the two-week beta."
+                  }
+                ],
+                "suggestions": [
+                  {
+                    "id": "s1",
+                    "agent": "writer",
+                    "block": "b-intro",
+                    "at": 32,
+                    "remove": 4,
+                    "insert": "in under two minutes",
+                    "note": "Lead with the measured beta benchmark."
+                  },
+                  {
+                    "id": "s2",
+                    "agent": "analyst",
+                    "block": "b-i3",
+                    "at": 24,
+                    "remove": 0,
+                    "insert": " (n = 420 teams)",
+                    "note": "Include cohort size for leadership review."
+                  }
+                ],
+                "comments": [
+                  {
+                    "id": "c1",
+                    "agent": "reviewer",
+                    "block": "b-intro",
+                    "x": 0.96,
+                    "y": 0.25,
+                    "text": "Double-check whether enterprise workspaces skip step two.",
+                    "open": false
+                  },
+                  {
+                    "id": "c2",
+                    "agent": "analyst",
+                    "block": "b-i2",
+                    "x": 0.95,
+                    "y": 0.4,
+                    "text": "Can we link the onboarding funnel chart right below this list?",
+                    "open": true
+                  }
+                ],
+                "cursors": {
+                  "writer": {
+                    "block": "b-intro",
+                    "at": 32,
+                    "doing": "Tightening intro…",
+                    "typing": true
+                  },
+                  "analyst": {
+                    "block": "b-i3",
+                    "at": 24,
+                    "doing": "Citing beta cohort…",
+                    "typing": false
+                  }
+                }
+              }
+            },
+            {
+              "id": "following",
+              "props": {
+                "title": "Q4 Launch Brief",
+                "width": 680,
+                "following": "writer",
+                "can_accept_all": true,
+                "can_comment_actions": true,
+                "agents": [
+                  {
+                    "id": "writer",
+                    "name": "Copywriter",
+                    "color": "#4fb0fe",
+                    "icon": "pen",
+                    "cost": 0.04
+                  },
+                  {
+                    "id": "analyst",
+                    "name": "Analyst",
+                    "color": "#a651f0",
+                    "icon": "spark",
+                    "cost": 0.02
+                  },
+                  {
+                    "id": "reviewer",
+                    "name": "Reviewer",
+                    "color": "#13b3a0",
+                    "icon": "comment",
+                    "cost": 0.01
+                  }
+                ],
+                "blocks": [
+                  {
+                    "id": "b-title",
+                    "kind": "title",
+                    "text": "Q4 Self-Serve Onboarding Launch"
+                  },
+                  {
+                    "id": "b-intro",
+                    "kind": "paragraph",
+                    "text": "New workspaces now finish setup fast without leaving the editor, cutting first-value time across every plan tier."
+                  },
+                  {
+                    "id": "b-h1",
+                    "kind": "heading",
+                    "text": "Key highlights"
+                  },
+                  {
+                    "id": "b-i1",
+                    "kind": "item",
+                    "text": "Guided checklist tracks workspace readiness in real time."
+                  },
+                  {
+                    "id": "b-i2",
+                    "kind": "item",
+                    "text": "Activation rate rose 18% during the two-week beta."
+                  }
+                ],
+                "suggestions": [
+                  {
+                    "id": "s1",
+                    "agent": "writer",
+                    "block": "b-intro",
+                    "at": 32,
+                    "remove": 4,
+                    "insert": "in under two minutes"
+                  },
+                  {
+                    "id": "s2",
+                    "agent": "analyst",
+                    "block": "b-i2",
+                    "at": 24,
+                    "remove": 0,
+                    "insert": " (n = 420 teams)"
+                  }
+                ],
+                "comments": [
+                  {
+                    "id": "c1",
+                    "agent": "reviewer",
+                    "block": "b-i1",
+                    "x": 0.96,
+                    "y": 0.4,
+                    "text": "Looks crisp once step two is verified.",
+                    "open": false
+                  }
+                ],
+                "cursors": {
+                  "writer": {
+                    "block": "b-intro",
+                    "at": 32,
+                    "doing": "Tightening intro…",
+                    "typing": true
+                  },
+                  "analyst": {
+                    "block": "b-i2",
+                    "at": 24,
+                    "doing": "Citing beta cohort…",
+                    "typing": false
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Images & resize handles",
+      "rows": [
+        {
+          "id": "images",
+          "title": "Loading & held",
+          "cells": [
+            {
+              "id": "loading",
+              "props": {
+                "title": "Hero Visual Draft",
+                "width": 640,
+                "agents": [
+                  {
+                    "id": "designer",
+                    "name": "Designer",
+                    "color": "#ee3e9e",
+                    "icon": "image",
+                    "cost": 0.06
+                  },
+                  {
+                    "id": "writer",
+                    "name": "Copywriter",
+                    "color": "#4fb0fe",
+                    "icon": "pen",
+                    "cost": 0.01
+                  }
+                ],
+                "blocks": [
+                  {
+                    "id": "m-h1",
+                    "kind": "heading",
+                    "text": "Campaign header preview"
+                  },
+                  {
+                    "id": "m-p1",
+                    "kind": "paragraph",
+                    "text": "The illustration adapts to light and dark surfaces while keeping focal contrast high."
+                  },
+                  {
+                    "id": "m-img",
+                    "kind": "image",
+                    "loading": true,
+                    "width": 0.72,
+                    "ratio": 1.777,
+                    "alt": "Generating hero illustration…"
+                  }
+                ],
+                "cursors": {
+                  "designer": {
+                    "block": "m-img",
+                    "point": "middle",
+                    "doing": "Rendering draft…"
+                  }
+                }
+              }
+            },
+            {
+              "id": "held",
+              "props": {
+                "title": "Architecture Spec",
+                "width": 640,
+                "agents": [
+                  {
+                    "id": "designer",
+                    "name": "Designer",
+                    "color": "#4fb0fe",
+                    "icon": "image",
+                    "cost": 0.03
+                  },
+                  {
+                    "id": "architect",
+                    "name": "Architect",
+                    "color": "#a651f0",
+                    "icon": "spark",
+                    "cost": 0.02
+                  }
+                ],
+                "blocks": [
+                  {
+                    "id": "h-h1",
+                    "kind": "heading",
+                    "text": "Event pipeline topology"
+                  },
+                  {
+                    "id": "h-img",
+                    "kind": "image",
+                    "src": "preset:diagram",
+                    "width": 0.52,
+                    "ratio": 1.6,
+                    "float": "right",
+                    "alt": "Pipeline topology — v2"
+                  },
+                  {
+                    "id": "h-p1",
+                    "kind": "paragraph",
+                    "text": "Incoming webhook payloads are verified at the edge, normalized into typed events, and fanned out across regional workers with automatic retries and dead-letter replay."
+                  }
+                ],
+                "cursors": {
+                  "designer": {
+                    "block": "h-img",
+                    "point": "corner",
+                    "doing": "Resizing frame…"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structured",
+      "title": "Code, tables & tabs",
+      "rows": [
+        {
+          "id": "tabs",
+          "title": "Code & table",
+          "cells": [
+            {
+              "id": "code-and-table",
+              "props": {
+                "title": "Webhook Migration",
+                "width": 680,
+                "can_accept_all": true,
+                "tabs": [
+                  { "id": "spec", "label": "Spec" },
+                  { "id": "api", "label": "API" },
+                  { "id": "rollout", "label": "Rollout" }
+                ],
+                "tab": "api",
+                "agents": [
+                  {
+                    "id": "coder",
+                    "name": "Code agent",
+                    "color": "#4fb0fe",
+                    "icon": "code",
+                    "cost": 0.05
+                  },
+                  {
+                    "id": "ops",
+                    "name": "Release ops",
+                    "color": "#13b3a0",
+                    "icon": "table",
+                    "cost": 0.02
+                  }
+                ],
+                "blocks": [
+                  {
+                    "id": "c-h1",
+                    "kind": "heading",
+                    "text": "Signature verification"
+                  },
+                  {
+                    "id": "c-code",
+                    "kind": "code",
+                    "text": "export function verifySignature(body: string, sig: string) {\n  const expected = hmacSha256(secret, body);\n  return expected === sig;\n}"
+                  },
+                  {
+                    "id": "c-h2",
+                    "kind": "heading",
+                    "text": "Rollout checklist"
+                  },
+                  {
+                    "id": "c-table",
+                    "kind": "table",
+                    "addRow": true,
+                    "rows": [
+                      {
+                        "cells": [
+                          { "id": "th1", "text": "Service" },
+                          { "id": "th2", "text": "Owner" },
+                          { "id": "th3", "text": "Status" }
+                        ]
+                      },
+                      {
+                        "cells": [
+                          { "id": "r1c1", "text": "Billing webhooks" },
+                          { "id": "r1c2", "text": "Payments" },
+                          { "id": "r1c3", "text": "Verified", "tone": "green" }
+                        ]
+                      },
+                      {
+                        "cells": [
+                          { "id": "r2c1", "text": "Invoice replay" },
+                          { "id": "r2c2", "text": "Platform" },
+                          { "id": "r2c3", "text": "In progress", "tone": "blue" }
+                        ]
+                      },
+                      {
+                        "cells": [
+                          { "id": "r3c1", "text": "Legacy HMAC shim" },
+                          { "id": "r3c2", "text": "Security" },
+                          { "id": "r3c3", "text": "Needs review", "tone": "amber" }
+                        ]
+                      },
+                      {
+                        "cells": [
+                          { "id": "r4c1", "text": "Audit archive" },
+                          { "id": "r4c2", "text": "Data" },
+                          { "id": "r4c3", "text": "Queued", "tone": "gray" }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "suggestions": [
+                  {
+                    "id": "cs1",
+                    "agent": "coder",
+                    "block": "c-code",
+                    "at": 115,
+                    "remove": 16,
+                    "insert": "timingSafeEqual(expected, sig)",
+                    "note": "Avoid timing side channels when comparing MAC digests."
+                  }
+                ],
+                "cursors": {
+                  "coder": {
+                    "block": "c-code",
+                    "at": 115,
+                    "doing": "Hardening check…",
+                    "typing": true
+                  },
+                  "ops": {
+                    "block": "r2c1",
+                    "at": 14,
+                    "doing": "Updating status…"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Fade & responsive",
+      "rows": [
+        {
+          "id": "constraints",
+          "title": "Height fade & narrow",
+          "cells": [
+            {
+              "id": "fade",
+              "props": {
+                "title": "Incident Postmortem",
+                "width": 640,
+                "height": 280,
+                "agents": [
+                  {
+                    "id": "sre",
+                    "name": "SRE agent",
+                    "color": "#f28a2e",
+                    "icon": "spark",
+                    "cost": 0.03
+                  }
+                ],
+                "blocks": [
+                  {
+                    "id": "f-t",
+                    "kind": "title",
+                    "text": "EU-Central Queue Saturation"
+                  },
+                  {
+                    "id": "f-p1",
+                    "kind": "paragraph",
+                    "text": "At 14:12 UTC webhook delivery latency exceeded the 2s SLO after a burst of batch invoice renewals filled the primary partition."
+                  },
+                  {
+                    "id": "f-h1",
+                    "kind": "heading",
+                    "text": "Mitigation timeline"
+                  },
+                  {
+                    "id": "f-p2",
+                    "kind": "paragraph",
+                    "text": "Autoscaling added twelve worker replicas within four minutes and drained the backlog with zero dropped events."
+                  },
+                  {
+                    "id": "f-p3",
+                    "kind": "paragraph",
+                    "text": "Follow-up actions include per-tenant burst quotas and separate high-priority queues for interactive billing callbacks."
+                  }
+                ],
+                "cursors": {
+                  "sre": {
+                    "block": "f-p1",
+                    "at": 62,
+                    "doing": "Drafting timeline…",
+                    "typing": true
+                  }
+                }
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Mobile Release Notes",
+                "width": 380,
+                "can_accept_all": true,
+                "can_comment_actions": true,
+                "agents": [
+                  {
+                    "id": "a1",
+                    "name": "Writer",
+                    "color": "#4fb0fe",
+                    "icon": "pen",
+                    "cost": 0.02
+                  },
+                  {
+                    "id": "a2",
+                    "name": "QA",
+                    "color": "#a651f0",
+                    "icon": "spark",
+                    "cost": 0.01
+                  },
+                  {
+                    "id": "a3",
+                    "name": "Design",
+                    "color": "#ee3e9e",
+                    "icon": "image"
+                  },
+                  {
+                    "id": "a4",
+                    "name": "Code",
+                    "color": "#13b3a0",
+                    "icon": "code"
+                  },
+                  {
+                    "id": "a5",
+                    "name": "Legal",
+                    "color": "#f28a2e",
+                    "icon": "comment"
+                  }
+                ],
+                "blocks": [
+                  {
+                    "id": "n-t",
+                    "kind": "title",
+                    "text": "Version 2.4 Highlights"
+                  },
+                  {
+                    "id": "n-p1",
+                    "kind": "paragraph",
+                    "text": "Offline draft sync now merges edits cleanly when reconnecting on flaky networks."
+                  },
+                  {
+                    "id": "n-i1",
+                    "kind": "item",
+                    "text": "Instant search across cached threads."
+                  },
+                  {
+                    "id": "n-i2",
+                    "kind": "item",
+                    "text": "Lower background battery usage."
+                  }
+                ],
+                "suggestions": [
+                  {
+                    "id": "ns1",
+                    "agent": "a1",
+                    "block": "n-p1",
+                    "at": 23,
+                    "remove": 6,
+                    "insert": "reconciles"
+                  }
+                ],
+                "comments": [
+                  {
+                    "id": "nc1",
+                    "agent": "a2",
+                    "block": "n-i1",
+                    "x": 0.9,
+                    "y": 0.5,
+                    "text": "Verified on iOS 18 and Android 15.",
+                    "open": true
+                  }
+                ],
+                "cursors": {
+                  "a1": {
+                    "block": "n-p1",
+                    "at": 23,
+                    "doing": "Polishing copy…",
+                    "typing": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

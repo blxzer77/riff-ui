@@ -1,0 +1,22 @@
+{
+  "slug": "prompt-library",
+  "name": "Prompt Library",
+  "category": "Chat",
+  "sections": [
+    {
+      "id": "library",
+      "title": "Prompt templates",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default, filled & narrow",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } },
+            { "id": "filled", "props": { "variant": "filled" } },
+            { "id": "narrow", "props": { "variant": "narrow" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

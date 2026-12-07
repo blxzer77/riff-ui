@@ -1,0 +1,124 @@
+{
+  "slug": "parallel-attempts",
+  "name": "Parallel Attempts",
+  "category": "Agents",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Race states",
+      "rows": [
+        {
+          "id": "finished",
+          "title": "Finished",
+          "props": {
+            "task": "Rewrite CSV parser for RFC 4180",
+            "attempts": [
+              {
+                "id": "opus",
+                "name": "Claude",
+                "model": "Opus 4.6",
+                "approach": "Stream parser",
+                "icon": "claude",
+                "status": "done",
+                "score": 78,
+                "note": "Passes 14/16 edge cases",
+                "took": 14200,
+                "cost": 0.18
+              },
+              {
+                "id": "gpt",
+                "name": "GPT-6",
+                "model": "Sol",
+                "approach": "AST rewrite",
+                "icon": "openai",
+                "status": "done",
+                "score": 94,
+                "note": "All 16 tests pass, zero allocations",
+                "took": 11800,
+                "cost": 0.14
+              },
+              {
+                "id": "gemini",
+                "name": "Gemini",
+                "model": "2.5 Pro",
+                "approach": "Regex pipeline",
+                "icon": "gemini",
+                "status": "failed",
+                "progress": 0.62,
+                "note": "Timed out on nested escapes",
+                "took": 18400,
+                "cost": 0.04
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "wide",
+              "props": {
+                "width": 680
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 420
+              }
+            }
+          ]
+        },
+        {
+          "id": "racing",
+          "title": "Racing",
+          "cells": [
+            {
+              "id": "wide",
+              "props": {
+                "width": 680,
+                "task": "Rewrite CSV parser for RFC 4180",
+                "attempts": [
+                  {
+                    "id": "opus",
+                    "name": "Claude",
+                    "model": "Opus 4.6",
+                    "approach": "Stream parser",
+                    "icon": "claude",
+                    "status": "running",
+                    "progress": 0.72,
+                    "step": "Running fuzz suite (11/16)",
+                    "took": 9400,
+                    "cost": 0.11
+                  },
+                  {
+                    "id": "gpt",
+                    "name": "GPT-6",
+                    "model": "Sol",
+                    "approach": "AST rewrite",
+                    "icon": "openai",
+                    "status": "done",
+                    "score": 91,
+                    "note": "All 16 tests pass",
+                    "took": 8900,
+                    "cost": 0.12
+                  },
+                  {
+                    "id": "gemini",
+                    "name": "Gemini",
+                    "model": "2.5 Pro",
+                    "approach": "Regex pipeline",
+                    "icon": "gemini",
+                    "status": "running",
+                    "progress": 0.45,
+                    "step": "Compiling state table…",
+                    "took": 6200,
+                    "cost": 0.03
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

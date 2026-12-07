@@ -1,0 +1,218 @@
+{
+  "slug": "agent-recap",
+  "name": "Agent Recap",
+  "category": "Agents",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "overnight",
+      "title": "Overnight recap",
+      "rows": [
+        {
+          "id": "board",
+          "title": "Full 3-column board",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 900,
+                "since": "2026-10-29T18:40",
+                "until": "2026-10-30T08:10",
+                "replay": 0,
+                "events": [
+                  {
+                    "id": "e1",
+                    "at": "2026-10-29T20:12",
+                    "kind": "done",
+                    "title": "Triaged support inbox",
+                    "detail": "Routed 2 urgent tickets to on-call",
+                    "logo": "slack",
+                    "count": 14
+                  },
+                  {
+                    "id": "e2",
+                    "at": "2026-10-29T22:05",
+                    "kind": "done",
+                    "title": "Synced Q4 roadmap specs",
+                    "detail": "Updated 6 design links in Drive",
+                    "logo": "drive",
+                    "count": 6
+                  },
+                  {
+                    "id": "e3",
+                    "at": "2026-10-30T00:42",
+                    "kind": "failed",
+                    "title": "Stripe webhook replay",
+                    "detail": "HTTP 429 after 3 retries on EU host",
+                    "logo": "github"
+                  },
+                  {
+                    "id": "e4",
+                    "at": "2026-10-30T02:14",
+                    "kind": "needs",
+                    "title": "Approve vendor payout",
+                    "detail": "$4,200 to Linear GmbH · due today",
+                    "logo": "linear",
+                    "action": "Approve",
+                    "done_label": "Approved"
+                  },
+                  {
+                    "id": "e5",
+                    "at": "2026-10-30T04:38",
+                    "kind": "needs",
+                    "title": "Ship SDK 2.14 release",
+                    "detail": "All 42 checks passed on main",
+                    "logo": "github",
+                    "action": "Publish",
+                    "done_label": "Published"
+                  },
+                  {
+                    "id": "e6",
+                    "at": "2026-10-30T06:50",
+                    "kind": "done",
+                    "title": "Compiled weekly KPI digest",
+                    "detail": "Posted summary to #leadership",
+                    "count": 8
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "chart-only",
+          "title": "Chart only",
+          "cells": [
+            {
+              "id": "compact",
+              "props": {
+                "width": 720,
+                "board": false,
+                "since": "2026-10-29T18:40",
+                "until": "2026-10-30T08:10",
+                "replay": 0,
+                "events": [
+                  {
+                    "id": "c1",
+                    "at": "2026-10-29T20:12",
+                    "kind": "done",
+                    "title": "Triaged support inbox",
+                    "logo": "slack",
+                    "count": 14
+                  },
+                  {
+                    "id": "c2",
+                    "at": "2026-10-30T00:42",
+                    "kind": "failed",
+                    "title": "Stripe webhook replay",
+                    "logo": "github"
+                  },
+                  {
+                    "id": "c3",
+                    "at": "2026-10-30T02:14",
+                    "kind": "needs",
+                    "title": "Approve vendor payout",
+                    "logo": "linear"
+                  },
+                  {
+                    "id": "c4",
+                    "at": "2026-10-30T06:50",
+                    "kind": "done",
+                    "title": "Compiled weekly KPI digest",
+                    "count": 8
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "states",
+      "title": "Empty lanes & stacked layout",
+      "rows": [
+        {
+          "id": "all-clear",
+          "title": "Empty Needs & Failed lanes",
+          "cells": [
+            {
+              "id": "clear",
+              "props": {
+                "width": 900,
+                "title": "Morning digest",
+                "since": "2026-10-29T22:00",
+                "until": "2026-10-30T08:00",
+                "limit": 2,
+                "replay": 0,
+                "events": [
+                  {
+                    "id": "m1",
+                    "at": "2026-10-30T01:20",
+                    "kind": "done",
+                    "title": "Pruned expired preview deploys",
+                    "detail": "Cleaned 9 stale branches",
+                    "logo": "github",
+                    "count": 9
+                  },
+                  {
+                    "id": "m2",
+                    "at": "2026-10-30T05:45",
+                    "kind": "done",
+                    "title": "Updated billing cohort sheet",
+                    "detail": "Refreshed October MRR retention",
+                    "logo": "drive",
+                    "count": 4
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "Stacked (<= 640px)",
+          "cells": [
+            {
+              "id": "stacked",
+              "props": {
+                "width": 480,
+                "since": "2026-10-29T18:40",
+                "until": "2026-10-30T08:10",
+                "limit": 2,
+                "replay": 0,
+                "events": [
+                  {
+                    "id": "s1",
+                    "at": "2026-10-29T21:10",
+                    "kind": "done",
+                    "title": "Triaged support inbox",
+                    "detail": "Routed 2 urgent tickets",
+                    "logo": "slack",
+                    "count": 12
+                  },
+                  {
+                    "id": "s2",
+                    "at": "2026-10-30T01:30",
+                    "kind": "failed",
+                    "title": "Stripe webhook replay",
+                    "detail": "HTTP 429 after 3 retries",
+                    "logo": "github"
+                  },
+                  {
+                    "id": "s3",
+                    "at": "2026-10-30T04:15",
+                    "kind": "needs",
+                    "title": "Approve vendor payout",
+                    "detail": "$4,200 to Linear GmbH",
+                    "logo": "linear"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

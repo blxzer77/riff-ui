@@ -1,0 +1,66 @@
+{
+  "slug": "running-now",
+  "name": "Running Now",
+  "category": "Agents",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Trigger pills & popover",
+      "rows": [
+        {
+          "id": "pills",
+          "title": "Closed pills",
+          "cells": [
+            {
+              "id": "active",
+              "props": {
+                "variant": "active",
+                "open": false
+              }
+            },
+            {
+              "id": "paused",
+              "props": {
+                "variant": "paused",
+                "open": false
+              }
+            },
+            {
+              "id": "idle",
+              "props": {
+                "variant": "empty",
+                "open": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "popovers",
+          "title": "Open panels",
+          "cells": [
+            {
+              "id": "open-tasks",
+              "props": {
+                "variant": "active",
+                "open": true,
+                "align": "end",
+                "stageWidth": 360,
+                "stageHeight": 344
+              }
+            },
+            {
+              "id": "open-empty",
+              "props": {
+                "variant": "empty",
+                "open": true,
+                "align": "start",
+                "stageWidth": 360,
+                "stageHeight": 150
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

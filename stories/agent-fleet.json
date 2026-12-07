@@ -1,0 +1,304 @@
+{
+  "slug": "agent-fleet",
+  "name": "Agent Fleet",
+  "category": "Agents",
+  "description": "Parallel agents side by side with expandable sub-agent trees, curved connectors with joint dots, live cost and elapsed summaries, and task/approval popovers",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Wide, folded & popover",
+      "rows": [
+        {
+          "id": "wide-and-folded",
+          "title": "wide default / all folded",
+          "props": {
+            "width": 680,
+            "now": 1700000300000,
+            "hasResolve": true,
+            "agents": [
+              {
+                "id": "release",
+                "name": "Release Lead",
+                "model": "Claude Sonnet 4.5",
+                "avatar": "file-code",
+                "tools": ["search", "file-code", "settings", "lock", "copy"],
+                "task": "Ship v4.2 billing patch to staging and verify checks",
+                "status": "running",
+                "cost": 0.14,
+                "started": 1700000060000,
+                "children": [
+                  {
+                    "id": "schema",
+                    "name": "Schema Guard",
+                    "model": "Claude Opus 4.5",
+                    "avatar": "lock",
+                    "tools": ["search", "file-text"],
+                    "task": "Validate zero-downtime billing migration",
+                    "status": "waiting",
+                    "cost": 0.34,
+                    "started": 1700000180000,
+                    "ask": "Drop unused column legacy_tier on prod_billing?",
+                    "steps": [
+                      { "title": "Parse migration SQL", "tool": "file-code", "status": "done", "took": 4000 },
+                      { "title": "Scan live query logs", "tool": "search", "status": "done", "took": 12000 },
+                      { "title": "Confirm column drop", "tool": "lock", "status": "waiting" }
+                    ],
+                    "children": [
+                      {
+                        "id": "schema-diff",
+                        "name": "Index Auditor",
+                        "model": "GPT-5 mini",
+                        "tools": ["file-text"],
+                        "task": "Check composite index selectivity",
+                        "status": "done",
+                        "cost": 0.06,
+                        "started": 1700000190000,
+                        "ended": 1700000222000,
+                        "steps": [
+                          { "title": "Inspect pg_stat_user_indexes", "status": "done", "took": 9000 }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "smoke",
+                    "name": "Smoke Runner",
+                    "model": "GPT-5",
+                    "avatar": "repeat",
+                    "tools": ["repeat", "eye"],
+                    "task": "Run checkout and webhook integration suite",
+                    "status": "running",
+                    "cost": 0.21,
+                    "started": 1700000210000,
+                    "steps": [
+                      { "title": "Seed test workspace", "tool": "folder", "status": "done", "took": 7000 },
+                      { "title": "Replay stripe webhooks", "tool": "repeat", "status": "running" }
+                    ]
+                  },
+                  {
+                    "id": "canary",
+                    "name": "Canary Check",
+                    "model": "Gemini 3 Flash",
+                    "task": "Verify p99 latency under 120ms",
+                    "status": "failed",
+                    "cost": 0.08,
+                    "started": 1700000200000,
+                    "ended": 1700000255000,
+                    "error": "eu-west-1 canary exceeded 180ms p99 for 2 minutes."
+                  },
+                  {
+                    "id": "announce",
+                    "name": "Release Notes",
+                    "task": "Publish changelog once checks pass",
+                    "status": "queued",
+                    "cost": 0.0
+                  }
+                ]
+              },
+              {
+                "id": "triage",
+                "name": "Support Triage",
+                "model": "GPT-5 mini",
+                "avatar": "inbox",
+                "tools": ["inbox", "search"],
+                "task": "Classify 18 overnight priority tickets",
+                "status": "done",
+                "cost": 0.09,
+                "started": 1700000020000,
+                "ended": 1700000145000,
+                "children": [
+                  {
+                    "id": "billing-q",
+                    "name": "Billing Router",
+                    "task": "Route invoice requests to finance",
+                    "status": "done",
+                    "cost": 0.05,
+                    "started": 1700000030000,
+                    "ended": 1700000080000
+                  }
+                ]
+              },
+              {
+                "id": "cleanup",
+                "name": "Stale Cleanup",
+                "task": "Archive closed preview environments",
+                "status": "stopped",
+                "cost": 0.02,
+                "started": 1700000010000,
+                "ended": 1700000035000
+              }
+            ]
+          },
+          "cells": [
+            { "id": "default", "props": {} },
+            { "id": "folded", "props": { "open": null } }
+          ]
+        },
+        {
+          "id": "popover-and-highlight",
+          "title": "sub-agent popover / highlighted path",
+          "props": {
+            "width": 680,
+            "now": 1700000300000,
+            "hasResolve": true,
+            "agents": [
+              {
+                "id": "release",
+                "name": "Release Lead",
+                "model": "Claude Sonnet 4.5",
+                "avatar": "file-code",
+                "tools": ["search", "file-code"],
+                "task": "Ship v4.2 billing patch to staging",
+                "status": "running",
+                "cost": 0.14,
+                "started": 1700000060000,
+                "children": [
+                  {
+                    "id": "schema",
+                    "name": "Schema Guard",
+                    "model": "Claude Opus 4.5",
+                    "avatar": "lock",
+                    "tools": ["search", "file-text"],
+                    "task": "Validate zero-downtime billing migration",
+                    "status": "waiting",
+                    "cost": 0.34,
+                    "started": 1700000180000,
+                    "ask": "Drop unused column legacy_tier on prod_billing?",
+                    "steps": [
+                      { "title": "Parse migration SQL", "tool": "file-code", "status": "done", "took": 4000 },
+                      { "title": "Scan live query logs", "tool": "search", "status": "done", "took": 12000 },
+                      { "title": "Confirm column drop", "tool": "lock", "status": "waiting" }
+                    ],
+                    "children": [
+                      {
+                        "id": "schema-diff",
+                        "name": "Index Auditor",
+                        "model": "GPT-5 mini",
+                        "task": "Check composite index selectivity",
+                        "status": "done",
+                        "cost": 0.06,
+                        "started": 1700000190000,
+                        "ended": 1700000222000
+                      }
+                    ]
+                  },
+                  {
+                    "id": "smoke",
+                    "name": "Smoke Runner",
+                    "model": "GPT-5",
+                    "tools": ["repeat"],
+                    "task": "Run checkout integration suite",
+                    "status": "running",
+                    "cost": 0.21,
+                    "started": 1700000210000,
+                    "steps": [
+                      { "title": "Seed test workspace", "status": "done", "took": 7000 },
+                      { "title": "Replay webhooks", "status": "running" }
+                    ]
+                  },
+                  {
+                    "id": "announce",
+                    "name": "Release Notes",
+                    "task": "Publish changelog once checks pass",
+                    "status": "queued",
+                    "cost": 0.0
+                  }
+                ]
+              },
+              {
+                "id": "triage",
+                "name": "Support Triage",
+                "model": "GPT-5 mini",
+                "avatar": "inbox",
+                "task": "Classify overnight priority tickets",
+                "status": "done",
+                "cost": 0.09,
+                "started": 1700000020000,
+                "ended": 1700000145000
+              }
+            ]
+          },
+          "cells": [
+            { "id": "popover", "props": { "pinPopover": "Schema Guard" } },
+            { "id": "highlight", "props": { "highlight": "schema-diff" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive",
+      "title": "Narrow stacked & empty",
+      "rows": [
+        {
+          "id": "narrow-and-empty",
+          "title": "narrow (420px) / empty fleet",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "width": 420,
+                "now": 1700000300000,
+                "hasResolve": true,
+                "agents": [
+                  {
+                    "id": "release",
+                    "name": "Release Lead",
+                    "model": "Claude Sonnet 4.5",
+                    "avatar": "file-code",
+                    "tools": ["search", "file-code"],
+                    "task": "Ship v4.2 billing patch to staging",
+                    "status": "running",
+                    "cost": 0.14,
+                    "started": 1700000060000,
+                    "children": [
+                      {
+                        "id": "schema",
+                        "name": "Schema Guard",
+                        "model": "Claude Opus 4.5",
+                        "task": "Validate billing migration",
+                        "status": "waiting",
+                        "cost": 0.34,
+                        "started": 1700000180000,
+                        "ask": "Drop unused column legacy_tier?",
+                        "steps": [
+                          { "title": "Parse migration SQL", "status": "done", "took": 4000 }
+                        ]
+                      },
+                      {
+                        "id": "smoke",
+                        "name": "Smoke Runner",
+                        "task": "Run checkout integration suite",
+                        "status": "done",
+                        "cost": 0.18,
+                        "started": 1700000200000,
+                        "ended": 1700000265000
+                      }
+                    ]
+                  },
+                  {
+                    "id": "triage",
+                    "name": "Support Triage",
+                    "task": "Classify overnight tickets",
+                    "status": "done",
+                    "cost": 0.09,
+                    "started": 1700000020000,
+                    "ended": 1700000145000
+                  }
+                ]
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "width": 420,
+                "title": "Agents",
+                "agents": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

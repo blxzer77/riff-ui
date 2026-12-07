@@ -1,0 +1,149 @@
+{
+  "slug": "approval-card",
+  "name": "Approval Card",
+  "category": "Agents",
+  "sections": [
+    {
+      "id": "pending",
+      "title": "Pending states",
+      "rows": [
+        {
+          "id": "risks",
+          "title": "Risk levels",
+          "cells": [
+            {
+              "id": "high",
+              "props": {
+                "width": 480,
+                "label": "Step 4 · gmail.send",
+                "icon": "mail",
+                "risk": "high",
+                "title": "Send renewal quote to Acme Corp",
+                "description": "Emails 3 external recipients from your inbox",
+                "details": [
+                  { "label": "To", "value": "dana@acme.com, billing@acme.com" },
+                  { "label": "Subject", "value": "Q4 enterprise order form" },
+                  { "label": "Attachment", "value": "acme-q4-quote.pdf (148 KB)" }
+                ],
+                "expiresIn": 42,
+                "canEdit": true
+              }
+            },
+            {
+              "id": "medium",
+              "props": {
+                "width": 480,
+                "icon": "rocket",
+                "risk": "medium",
+                "title": "Deploy checkout-api v2.14 to production",
+                "description": "Rolls out across 6 regions with zero-downtime swap",
+                "preview": "Includes webhook retry fix (#842) and EU VAT calculation patch (#847).",
+                "details": [
+                  { "label": "Service", "value": "checkout-api" },
+                  { "label": "Environment", "value": "production" }
+                ],
+                "expiresIn": 9
+              }
+            },
+            {
+              "id": "low",
+              "props": {
+                "width": 480,
+                "risk": "low",
+                "title": "Update Linear issue status",
+                "description": "Moves 4 completed issues to Done",
+                "allowAlways": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "title": "Layout",
+          "cells": [
+            {
+              "id": "card-actions",
+              "props": {
+                "width": 480,
+                "icon": "database",
+                "risk": "medium",
+                "actions": "card",
+                "shortcuts": false,
+                "title": "Run read-only analytics query",
+                "description": "Scans last 30 days of checkout events",
+                "details": [
+                  { "label": "Cluster", "value": "analytics-ro-eu" },
+                  { "label": "Est. rows", "value": "1.2M" }
+                ]
+              }
+            },
+            {
+              "id": "compact-360",
+              "props": {
+                "width": 360,
+                "icon": "terminal",
+                "risk": "high",
+                "title": "Drop staging sessions table",
+                "description": "Clears 48,200 expired session rows",
+                "details": [
+                  { "label": "Database", "value": "staging-primary" }
+                ],
+                "expiresIn": 25
+              }
+            },
+            {
+              "id": "narrow-320",
+              "props": {
+                "width": 320,
+                "icon": "trash",
+                "risk": "high",
+                "title": "Delete 12 archived buckets",
+                "description": "Permanently removes cold snapshots",
+                "details": [
+                  { "label": "Region", "value": "eu-central-1" },
+                  { "label": "Size", "value": "42.8 GB" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resolved",
+      "title": "Resolved states",
+      "rows": [
+        {
+          "id": "outcomes",
+          "title": "Outcomes",
+          "cells": [
+            {
+              "id": "approved",
+              "props": {
+                "width": 480,
+                "title": "Send renewal quote to Acme Corp",
+                "defaultStatus": "approved"
+              }
+            },
+            {
+              "id": "denied",
+              "props": {
+                "width": 480,
+                "title": "Drop staging sessions table",
+                "defaultStatus": "denied"
+              }
+            },
+            {
+              "id": "resolved-narrow",
+              "props": {
+                "width": 320,
+                "title": "Delete 12 archived buckets",
+                "defaultStatus": "approved"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

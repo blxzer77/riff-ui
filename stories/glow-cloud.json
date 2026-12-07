@@ -1,0 +1,56 @@
+{
+  "slug": "glow-cloud",
+  "name": "Glow Cloud",
+  "category": "Card Illustrations",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Colors & background",
+      "rows": [
+        {
+          "id": "sky",
+          "title": "Sky background",
+          "props": {
+            "background": true
+          },
+          "cells": [
+            {
+              "id": "orange",
+              "props": {
+                "color": "orange"
+              }
+            },
+            {
+              "id": "blue",
+              "props": {
+                "color": "blue"
+              }
+            }
+          ]
+        },
+        {
+          "id": "transparent",
+          "title": "No background",
+          "props": {
+            "background": false
+          },
+          "cells": [
+            {
+              "id": "orange",
+              "props": {
+                "color": "orange"
+              }
+            },
+            {
+              "id": "blue",
+              "props": {
+                "color": "blue"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

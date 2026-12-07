@@ -1,0 +1,122 @@
+{
+  "slug": "run-controls",
+  "name": "Run Controls",
+  "category": "Agents",
+  "description": "Every control a running agent needs, in one composer — stop, resume, retry, dismiss, steer mid-answer, queue follow-ups, Chat/Act mode, permissions, and context usage.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Run states",
+      "rows": [
+        {
+          "id": "active",
+          "title": "Running & stopped",
+          "cells": [
+            {
+              "id": "running",
+              "props": {
+                "width": 520,
+                "agent": { "id": "repo-agent", "name": "Repo agent" },
+                "prompt": "Refactor the webhook verifier to support rotated signing secrets without dropping in-flight deliveries.",
+                "answer": "I scanned the webhook middleware and found two places reading a single signing secret. Updating the verifier to accept a rolling list of active keys and checking signatures in constant time",
+                "steers": [
+                  { "at": 87, "text": "Keep legacy header for 7 days" }
+                ],
+                "queue": [
+                  { "id": "q1", "text": "Add a replay fixture test for rotated keys" }
+                ],
+                "status": "running",
+                "mode": "act",
+                "permission": "ask",
+                "context": 0.42
+              }
+            },
+            {
+              "id": "stopped",
+              "props": {
+                "width": 520,
+                "agent": { "id": "billing-agent", "name": "Billing agent" },
+                "prompt": "Summarize Q3 net revenue retention across enterprise cohorts and flag accounts with shrinking seat counts.",
+                "answer": "Enterprise net revenue retention finished Q3 at 114.2% across 84 active accounts. Expansion from multi-year renewals added $412k in net new ARR, while three mid-market accounts reduced seats during their",
+                "status": "stopped",
+                "mode": "act",
+                "permission": "edits",
+                "context": 0.64
+              }
+            }
+          ]
+        },
+        {
+          "id": "terminal",
+          "title": "Error & done",
+          "cells": [
+            {
+              "id": "error-and-high-ctx",
+              "props": {
+                "width": 520,
+                "agent": { "id": "ops-agent", "name": "Ops agent" },
+                "prompt": "Apply the staging database migration and verify connection pool metrics.",
+                "answer": "Applied migration 20261119_add_webhook_keys in 1.8s and started polling connection pool saturation across read replicas",
+                "status": "error",
+                "mode": "act",
+                "permission": "full",
+                "context": 0.88
+              }
+            },
+            {
+              "id": "done-and-chat",
+              "props": {
+                "width": 520,
+                "agent": { "id": "docs-agent", "name": "Docs agent" },
+                "prompt": "Explain how prompt caching invalidates prefixes when tool definitions change.",
+                "answer": "Prompt caches hash the exact prefix from the start of the request. Any edit to system instructions or tool schemas invalidates everything after that point, so keep stable instructions first and volatile context last.",
+                "status": "done",
+                "took": 14,
+                "mode": "chat",
+                "permission": "ask",
+                "context": 0.51
+              }
+            }
+          ]
+        },
+        {
+          "id": "edge",
+          "title": "Idle empty & narrow (<=420px)",
+          "cells": [
+            {
+              "id": "empty-idle",
+              "props": {
+                "width": 520,
+                "agent": { "id": "repo-agent", "name": "Repo agent" },
+                "status": "idle",
+                "mode": "act",
+                "permission": "ask",
+                "context": 0.12
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 380,
+                "agent": { "id": "repo-agent", "name": "Repo agent" },
+                "prompt": "Audit rate limits on the public API.",
+                "answer": "Checking burst limits across the public gateway routes and comparing against last week's p99 traffic",
+                "steers": [
+                  { "at": 55, "text": "Ignore internal health probes" }
+                ],
+                "queue": [
+                  { "id": "q1", "text": "Draft rollout notes" }
+                ],
+                "status": "running",
+                "mode": "act",
+                "permission": "ask",
+                "context": 0.85
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

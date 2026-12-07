@@ -1,0 +1,24 @@
+{
+  "slug": "integration-picker",
+  "name": "Integration Picker",
+  "category": "Integrations",
+  "freeze_ms": 2700,
+  "sections": [
+    {
+      "id": "picker",
+      "title": "Integration picker states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Connected, available, back & narrow",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } },
+            { "id": "available", "props": { "variant": "available" } },
+            { "id": "with-back", "props": { "variant": "with-back" } },
+            { "id": "narrow", "props": { "variant": "narrow" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

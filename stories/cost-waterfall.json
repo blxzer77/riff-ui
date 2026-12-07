@@ -1,0 +1,172 @@
+{
+  "slug": "cost-waterfall",
+  "name": "Cost Waterfall",
+  "category": "Agents",
+  "description": "Hierarchical agent run cost and token breakdown with stepped waterfall bars, collapsible sub-agents, and expandable step details.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "views",
+      "title": "Run views & states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Cost, tokens, open + folded, live, narrow & empty",
+          "props": {
+            "title": "Run cost",
+            "task": "Refactor checkout tax fallback",
+            "steps": [
+              {
+                "id": "plan",
+                "label": "Plan migration",
+                "kind": "llm",
+                "model": "claude-sonnet-4",
+                "cost": 0.018,
+                "tokensIn": 3400,
+                "tokensOut": 920,
+                "durationMs": 1420,
+                "status": "done",
+                "input": "Inspect billing schema diff and plan zero-downtime migration steps.",
+                "output": "Identified 3 tables to backfill, 1 index to add concurrently, and 2 API adapters."
+              },
+              {
+                "id": "research",
+                "label": "Codebase researcher",
+                "kind": "agent",
+                "cost": 0,
+                "tokensIn": 0,
+                "tokensOut": 0,
+                "durationMs": 6840,
+                "status": "done",
+                "input": "Find every checkout caller reading legacy tax_rate columns.",
+                "output": "Found 14 references across 5 files; verified read-only fallback path.",
+                "children": [
+                  {
+                    "id": "grep",
+                    "label": "search_code",
+                    "kind": "tool",
+                    "cost": 0.002,
+                    "tokensIn": 620,
+                    "tokensOut": 180,
+                    "durationMs": 410,
+                    "status": "done",
+                    "input": "pattern: \"tax_rate\", path: \"services/checkout\"",
+                    "output": "14 matches across 5 files"
+                  },
+                  {
+                    "id": "read-diff",
+                    "label": "Analyze callers",
+                    "kind": "llm",
+                    "model": "claude-opus-4",
+                    "cost": 0.084,
+                    "tokensIn": 14200,
+                    "tokensOut": 2850,
+                    "durationMs": 4120,
+                    "status": "done",
+                    "input": "Summarize nullable tax_rate call sites and flag unsafe assumptions.",
+                    "output": "checkout_total.rs:88 unwraps tax_rate directly; guard with fallback."
+                  },
+                  {
+                    "id": "schema-check",
+                    "label": "validate_schema",
+                    "kind": "tool",
+                    "cost": 0.004,
+                    "tokensIn": 480,
+                    "tokensOut": 140,
+                    "durationMs": 890,
+                    "status": "failed",
+                    "input": "env: \"staging-eu\", migration: \"20261207_tax_rate\"",
+                    "error": "Timeout waiting for staging lock on billing_invoices after 800ms"
+                  },
+                  {
+                    "id": "cache-credit",
+                    "label": "Prompt cache credit",
+                    "kind": "llm",
+                    "model": "claude-sonnet-4",
+                    "cost": -0.009,
+                    "tokensIn": 4100,
+                    "tokensOut": 0,
+                    "durationMs": 180,
+                    "status": "done",
+                    "input": "Cached repository context prefix (4.1k tokens)",
+                    "output": "Applied prompt cache read discount"
+                  }
+                ]
+              },
+              {
+                "id": "write-patch",
+                "label": "Draft migration patch",
+                "kind": "llm",
+                "model": "claude-sonnet-4",
+                "cost": 0.042,
+                "tokensIn": 9800,
+                "tokensOut": 1960,
+                "durationMs": 2650,
+                "status": "done",
+                "input": "Generate safe fallback in checkout_total.rs and lock_timeout migration.",
+                "output": "Updated 2 files with 3s lock_timeout and unit coverage."
+              },
+              {
+                "id": "run-tests",
+                "label": "run_test_suite",
+                "kind": "tool",
+                "cost": 0.003,
+                "tokensIn": 510,
+                "tokensOut": 220,
+                "durationMs": 3180,
+                "status": "done",
+                "input": "cargo nextest run -p checkout-billing",
+                "output": "42 passed, 0 failed in 3.1s"
+              }
+            ]
+          },
+          "cells": [
+            { "id": "cost", "props": { "width": 820 } },
+            { "id": "tokens", "props": { "width": 820, "defaultMode": "tokens" } },
+            {
+              "id": "detail-folded",
+              "props": {
+                "width": 820,
+                "defaultOpenId": "write-patch",
+                "defaultCollapsed": ["research"]
+              }
+            },
+            {
+              "id": "live",
+              "props": {
+                "width": 820,
+                "status": "running",
+                "steps": [
+                  {
+                    "id": "plan",
+                    "label": "Plan migration",
+                    "kind": "llm",
+                    "model": "claude-sonnet-4",
+                    "cost": 0.018,
+                    "tokensIn": 3400,
+                    "tokensOut": 920,
+                    "durationMs": 1420,
+                    "status": "done"
+                  },
+                  {
+                    "id": "write-patch",
+                    "label": "Draft migration patch",
+                    "kind": "llm",
+                    "model": "claude-opus-4",
+                    "cost": 0.056,
+                    "tokensIn": 11200,
+                    "tokensOut": 1840,
+                    "durationMs": 3240,
+                    "status": "running"
+                  }
+                ]
+              }
+            },
+            { "id": "narrow", "props": { "width": 440 } },
+            { "id": "empty", "props": { "width": 820, "steps": [] } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "frost-cloud",
+  "name": "Frost Cloud",
+  "category": "Illustrations",
+  "description": "Frosted white cloud mascot with cut-out eyes, floating motion, gaze tracking, and blink.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Variants",
+      "rows": [
+        {
+          "id": "sky",
+          "title": "With sky background",
+          "cells": [
+            {
+              "id": "blue",
+              "props": {
+                "color": "blue",
+                "background": true,
+                "size": 240
+              }
+            },
+            {
+              "id": "orange",
+              "props": {
+                "color": "orange",
+                "background": true,
+                "size": 240
+              }
+            }
+          ]
+        },
+        {
+          "id": "transparent",
+          "title": "Transparent (no sky)",
+          "cells": [
+            {
+              "id": "blue-bare",
+              "props": {
+                "color": "blue",
+                "background": false,
+                "size": 240
+              }
+            },
+            {
+              "id": "orange-bare",
+              "props": {
+                "color": "orange",
+                "background": false,
+                "size": 240
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

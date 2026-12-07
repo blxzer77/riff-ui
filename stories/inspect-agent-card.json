@@ -1,0 +1,76 @@
+{
+  "slug": "inspect-agent-card",
+  "name": "Inspect Agent Card",
+  "category": "Card Illustrations",
+  "description": "3D tilted agent card inspected like a design-tool selection with hatched padding, spacing guides, and size badge.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Perspectives & Configurations",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default tilted (Header selected)",
+          "cells": [
+            {
+              "id": "tilted",
+              "props": {
+                "playing": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "mirror",
+          "title": "Mirrored tilt (left fade)",
+          "cells": [
+            {
+              "id": "mirrored",
+              "props": {
+                "playing": false,
+                "mirror": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "flat",
+          "title": "Flat (no 3D tilt)",
+          "cells": [
+            {
+              "id": "flat",
+              "props": {
+                "playing": false,
+                "flat": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "title": "Custom agent without above card",
+          "cells": [
+            {
+              "id": "no-above",
+              "props": {
+                "playing": false,
+                "above": null,
+                "agent": {
+                  "name": "Writer",
+                  "model": "Sonnet 5.5",
+                  "avatar": "claude",
+                  "tools": ["notion", "slack"],
+                  "task": "Draft launch notes and review customer FAQ",
+                  "status": "done",
+                  "cost": "$0.24",
+                  "time": "1m 12s"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

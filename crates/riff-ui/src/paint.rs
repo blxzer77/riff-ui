@@ -928,6 +928,398 @@ pub(crate) fn paint_icon(
     }
 }
 
+/// Converts an SVG 1.1 path data string into [`swash::zeno::Command`]s,
+/// correctly handling compact SVG syntax that `zeno`'s built-in `&str` parser
+/// rejects or misparses (compressed arc flags like `0 00-4.88` or `0 0 1-2.52`,
+/// adjacent dot-decimals like `.577.577`, and smooth `S`/`s`/`T`/`t` curves).
+pub(crate) fn parse_svg_path(d: &str) -> Vec<swash::zeno::Command> {
+    use swash::zeno::{Command, Vector};
+
+    struct Cursor<'a> {
+        bytes: &'a [u8],
+        pos: usize,
+    }
+
+    impl<'a> Cursor<'a> {
+        fn skip_ws(&mut self) {
+            while let Some(&b) = self.bytes.get(self.pos) {
+                if b.is_ascii_whitespace() || b == b',' {
+                    self.pos += 1;
+                } else {
+                    break;
+                }
+            }
+        }
+
+        fn peek(&mut self) -> Option<u8> {
+            self.skip_ws();
+            self.bytes.get(self.pos).copied()
+        }
+
+        fn next_flag(&mut self) -> Option<bool> {
+            self.skip_ws();
+            let b = *self.bytes.get(self.pos)?;
+            if b == b'0' || b == b'1' {
+                self.pos += 1;
+                Some(b == b'1')
+            } else {
+                None
+            }
+        }
+
+        fn next_number(&mut self) -> Option<f32> {
+            self.skip_ws();
+            let start = self.pos;
+            let len = self.bytes.len();
+            if self.pos >= len {
+                return None;
+            }
+            if matches!(self.bytes[self.pos], b'+' | b'-') {
+                self.pos += 1;
+            }
+            let mut has_digit = false;
+            while self.pos < len && self.bytes[self.pos].is_ascii_digit() {
+                has_digit = true;
+                self.pos += 1;
+            }
+            if self.pos < len && self.bytes[self.pos] == b'.' {
+                self.pos += 1;
+                while self.pos < len && self.bytes[self.pos].is_ascii_digit() {
+                    has_digit = true;
+                    self.pos += 1;
+                }
+            }
+            if !has_digit {
+                self.pos = start;
+                return None;
+            }
+            if self.pos < len && matches!(self.bytes[self.pos], b'e' | b'E') {
+                let exp_start = self.pos;
+                self.pos += 1;
+                if self.pos < len && matches!(self.bytes[self.pos], b'+' | b'-') {
+                    self.pos += 1;
+                }
+                let mut exp_digits = false;
+                while self.pos < len && self.bytes[self.pos].is_ascii_digit() {
+                    exp_digits = true;
+                    self.pos += 1;
+                }
+                if !exp_digits {
+                    self.pos = exp_start;
+                }
+            }
+            std::str::from_utf8(&self.bytes[start..self.pos])
+                .ok()
+                .and_then(|s| s.parse::<f32>().ok())
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn push_arc(
+        out: &mut Vec<Command>,
+        x1: f32,
+        y1: f32,
+        mut rx: f32,
+        mut ry: f32,
+        x_rot_deg: f32,
+        large_arc: bool,
+        sweep: bool,
+        x2: f32,
+        y2: f32,
+    ) {
+        if (x1 - x2).abs() < 1e-6 && (y1 - y2).abs() < 1e-6 {
+            return;
+        }
+        rx = rx.abs();
+        ry = ry.abs();
+        if rx < 1e-6 || ry < 1e-6 {
+            out.push(Command::LineTo(Vector::new(x2, y2)));
+            return;
+        }
+        let phi = x_rot_deg.to_radians();
+        let (sin_p, cos_p) = phi.sin_cos();
+        let dx2 = (x1 - x2) * 0.5;
+        let dy2 = (y1 - y2) * 0.5;
+        let x1p = cos_p * dx2 + sin_p * dy2;
+        let y1p = -sin_p * dx2 + cos_p * dy2;
+
+        let mut rx_sq = rx * rx;
+        let mut ry_sq = ry * ry;
+        let x1p_sq = x1p * x1p;
+        let y1p_sq = y1p * y1p;
+        let lambda = x1p_sq / rx_sq + y1p_sq / ry_sq;
+        if lambda > 1.0 {
+            let scale = lambda.sqrt();
+            rx *= scale;
+            ry *= scale;
+            rx_sq = rx * rx;
+            ry_sq = ry * ry;
+        }
+
+        let num = (rx_sq * ry_sq - rx_sq * y1p_sq - ry_sq * x1p_sq).max(0.0);
+        let den = (rx_sq * y1p_sq + ry_sq * x1p_sq).max(1e-12);
+        let sign = if large_arc == sweep { -1.0 } else { 1.0 };
+        let coef = sign * (num / den).sqrt();
+        let cxp = coef * (rx * y1p / ry);
+        let cyp = coef * -(ry * x1p / rx);
+
+        let cx = cos_p * cxp - sin_p * cyp + (x1 + x2) * 0.5;
+        let cy = sin_p * cxp + cos_p * cyp + (y1 + y2) * 0.5;
+
+        let vec_angle = |ux: f32, uy: f32, vx: f32, vy: f32| -> f32 {
+            let dot = ux * vx + uy * vy;
+            let len = ((ux * ux + uy * uy) * (vx * vx + vy * vy))
+                .sqrt()
+                .max(1e-12);
+            let mut a = (dot / len).clamp(-1.0, 1.0).acos();
+            if ux * vy - uy * vx < 0.0 {
+                a = -a;
+            }
+            a
+        };
+
+        let ux = (x1p - cxp) / rx;
+        let uy = (y1p - cyp) / ry;
+        let vx = (-x1p - cxp) / rx;
+        let vy = (-y1p - cyp) / ry;
+        let theta1 = vec_angle(1.0, 0.0, ux, uy);
+        let mut dtheta = vec_angle(ux, uy, vx, vy);
+        if !sweep && dtheta > 0.0 {
+            dtheta -= std::f32::consts::TAU;
+        } else if sweep && dtheta < 0.0 {
+            dtheta += std::f32::consts::TAU;
+        }
+
+        let segs = (dtheta.abs() / (PI * 0.5)).ceil().max(1.0) as usize;
+        let delta = dtheta / segs as f32;
+        let alpha = (4.0 / 3.0) * (delta * 0.25).tan();
+
+        let map = |px_u: f32, py_u: f32| -> Vector {
+            let ex = rx * px_u;
+            let ey = ry * py_u;
+            Vector::new(cx + cos_p * ex - sin_p * ey, cy + sin_p * ex + cos_p * ey)
+        };
+
+        let mut t = theta1;
+        for _ in 0..segs {
+            let t2 = t + delta;
+            let (s1, c1) = t.sin_cos();
+            let (s2, c2) = t2.sin_cos();
+            let p1 = map(c1 - alpha * s1, s1 + alpha * c1);
+            let p2 = map(c2 + alpha * s2, s2 - alpha * c2);
+            let end = map(c2, s2);
+            out.push(Command::CurveTo(p1, p2, end));
+            t = t2;
+        }
+    }
+
+    let mut cur = Cursor {
+        bytes: d.as_bytes(),
+        pos: 0,
+    };
+    let mut out = Vec::new();
+    let mut cmd = 0u8;
+    let mut cx = 0.0f32;
+    let mut cy = 0.0f32;
+    let mut sx = 0.0f32;
+    let mut sy = 0.0f32;
+    let mut last_ctrl: Option<(f32, f32)> = None;
+    let mut last_cmd = 0u8;
+
+    while let Some(b) = cur.peek() {
+        if b.is_ascii_alphabetic() {
+            cmd = b;
+            cur.pos += 1;
+        } else if cmd == 0 {
+            break;
+        }
+
+        match cmd {
+            b'M' | b'm' => {
+                let (Some(x), Some(y)) = (cur.next_number(), cur.next_number()) else {
+                    break;
+                };
+                if cmd == b'm' {
+                    cx += x;
+                    cy += y;
+                } else {
+                    cx = x;
+                    cy = y;
+                }
+                sx = cx;
+                sy = cy;
+                out.push(Command::MoveTo(Vector::new(cx, cy)));
+                last_ctrl = None;
+                last_cmd = cmd;
+                cmd = if cmd == b'm' { b'l' } else { b'L' };
+            }
+            b'L' | b'l' => {
+                let (Some(x), Some(y)) = (cur.next_number(), cur.next_number()) else {
+                    break;
+                };
+                if cmd == b'l' {
+                    cx += x;
+                    cy += y;
+                } else {
+                    cx = x;
+                    cy = y;
+                }
+                out.push(Command::LineTo(Vector::new(cx, cy)));
+                last_ctrl = None;
+                last_cmd = cmd;
+            }
+            b'H' | b'h' => {
+                let Some(x) = cur.next_number() else {
+                    break;
+                };
+                cx = if cmd == b'h' { cx + x } else { x };
+                out.push(Command::LineTo(Vector::new(cx, cy)));
+                last_ctrl = None;
+                last_cmd = cmd;
+            }
+            b'V' | b'v' => {
+                let Some(y) = cur.next_number() else {
+                    break;
+                };
+                cy = if cmd == b'v' { cy + y } else { y };
+                out.push(Command::LineTo(Vector::new(cx, cy)));
+                last_ctrl = None;
+                last_cmd = cmd;
+            }
+            b'C' | b'c' => {
+                let (Some(x1), Some(y1), Some(x2), Some(y2), Some(x), Some(y)) = (
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                ) else {
+                    break;
+                };
+                let (ax1, ay1, ax2, ay2, ax, ay) = if cmd == b'c' {
+                    (cx + x1, cy + y1, cx + x2, cy + y2, cx + x, cy + y)
+                } else {
+                    (x1, y1, x2, y2, x, y)
+                };
+                out.push(Command::CurveTo(
+                    Vector::new(ax1, ay1),
+                    Vector::new(ax2, ay2),
+                    Vector::new(ax, ay),
+                ));
+                last_ctrl = Some((ax2, ay2));
+                cx = ax;
+                cy = ay;
+                last_cmd = cmd;
+            }
+            b'S' | b's' => {
+                let (Some(x2), Some(y2), Some(x), Some(y)) = (
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                ) else {
+                    break;
+                };
+                let (ax1, ay1) = if matches!(last_cmd, b'C' | b'c' | b'S' | b's') {
+                    let (px, py) = last_ctrl.unwrap_or((cx, cy));
+                    (2.0 * cx - px, 2.0 * cy - py)
+                } else {
+                    (cx, cy)
+                };
+                let (ax2, ay2, ax, ay) = if cmd == b's' {
+                    (cx + x2, cy + y2, cx + x, cy + y)
+                } else {
+                    (x2, y2, x, y)
+                };
+                out.push(Command::CurveTo(
+                    Vector::new(ax1, ay1),
+                    Vector::new(ax2, ay2),
+                    Vector::new(ax, ay),
+                ));
+                last_ctrl = Some((ax2, ay2));
+                cx = ax;
+                cy = ay;
+                last_cmd = cmd;
+            }
+            b'Q' | b'q' => {
+                let (Some(x1), Some(y1), Some(x), Some(y)) = (
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                ) else {
+                    break;
+                };
+                let (ax1, ay1, ax, ay) = if cmd == b'q' {
+                    (cx + x1, cy + y1, cx + x, cy + y)
+                } else {
+                    (x1, y1, x, y)
+                };
+                out.push(Command::QuadTo(Vector::new(ax1, ay1), Vector::new(ax, ay)));
+                last_ctrl = Some((ax1, ay1));
+                cx = ax;
+                cy = ay;
+                last_cmd = cmd;
+            }
+            b'T' | b't' => {
+                let (Some(x), Some(y)) = (cur.next_number(), cur.next_number()) else {
+                    break;
+                };
+                let (ax1, ay1) = if matches!(last_cmd, b'Q' | b'q' | b'T' | b't') {
+                    let (px, py) = last_ctrl.unwrap_or((cx, cy));
+                    (2.0 * cx - px, 2.0 * cy - py)
+                } else {
+                    (cx, cy)
+                };
+                let (ax, ay) = if cmd == b't' {
+                    (cx + x, cy + y)
+                } else {
+                    (x, y)
+                };
+                out.push(Command::QuadTo(Vector::new(ax1, ay1), Vector::new(ax, ay)));
+                last_ctrl = Some((ax1, ay1));
+                cx = ax;
+                cy = ay;
+                last_cmd = cmd;
+            }
+            b'A' | b'a' => {
+                let (Some(rx), Some(ry), Some(rot), Some(la), Some(sw), Some(x), Some(y)) = (
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_number(),
+                    cur.next_flag(),
+                    cur.next_flag(),
+                    cur.next_number(),
+                    cur.next_number(),
+                ) else {
+                    break;
+                };
+                let (ax, ay) = if cmd == b'a' {
+                    (cx + x, cy + y)
+                } else {
+                    (x, y)
+                };
+                push_arc(&mut out, cx, cy, rx, ry, rot, la, sw, ax, ay);
+                cx = ax;
+                cy = ay;
+                last_ctrl = None;
+                last_cmd = cmd;
+            }
+            b'Z' | b'z' => {
+                out.push(Command::Close);
+                cx = sx;
+                cy = sy;
+                last_ctrl = None;
+                last_cmd = cmd;
+                cmd = 0;
+            }
+            _ => break,
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -1,0 +1,374 @@
+{
+  "slug": "agent-crew",
+  "name": "Agent Crew",
+  "category": "Agents",
+  "description": "Multi-agent crew hierarchy with pixel-grid avatars, branch-colored connectors, context meters, tool tiles, handoffs, project switcher, and steering details popover",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Multi-level crew & project switcher",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Wide & projects",
+          "props": {
+            "width": 760,
+            "now": 1700000180000
+          },
+          "cells": [
+            {
+              "id": "full",
+              "props": {
+                "title": "Q4 Launch",
+                "lead": {
+                  "id": "lead",
+                  "name": "Orchestrator",
+                  "model": "opus-4.5",
+                  "status": "active",
+                  "activity": "Coordinating checkout launch across 3 branches",
+                  "task": "Ship Q4 pricing launch with schema migration, benchmark report, and smoke verification",
+                  "context": 0.68,
+                  "contextLimit": 200000,
+                  "cost": 0.52,
+                  "tokens": 148000,
+                  "started": 1700000000000,
+                  "ended": 1700000125000,
+                  "tools": [
+                    { "name": "GitHub", "logo": "github" },
+                    { "name": "Linear", "logo": "linear" },
+                    { "name": "Vercel", "logo": "vercel" },
+                    { "name": "Notion", "logo": "notion" },
+                    { "name": "Slack", "logo": "slack" }
+                  ],
+                  "handoff": {
+                    "from": "Engineer",
+                    "text": "Migration 042 ready for staging review"
+                  },
+                  "children": [
+                    {
+                      "id": "research",
+                      "name": "Researcher",
+                      "model": "sonnet-4.5",
+                      "status": "done",
+                      "activity": "Published 14-vendor pricing matrix",
+                      "task": "Benchmark competitor seat tiers and API overage rules",
+                      "context": 0.38,
+                      "cost": 0.14,
+                      "tokens": 42000,
+                      "started": 1700000005000,
+                      "ended": 1700000090000,
+                      "tools": [
+                        { "name": "Notion", "logo": "notion" },
+                        { "name": "Linear", "logo": "linear" }
+                      ],
+                      "handoff": {
+                        "from": "Orchestrator",
+                        "text": "Focus on enterprise overage caps"
+                      },
+                      "children": [
+                        {
+                          "id": "docs",
+                          "name": "Docs Crawler",
+                          "model": "haiku-4.5",
+                          "status": "done",
+                          "activity": "Parsed 14 pricing pages",
+                          "context": 0.42
+                        },
+                        {
+                          "id": "bench",
+                          "name": "Benchmark",
+                          "model": "haiku-4.5",
+                          "status": "idle",
+                          "activity": "Standing by for tier updates",
+                          "context": 0.12
+                        }
+                      ]
+                    },
+                    {
+                      "id": "coder",
+                      "name": "Engineer",
+                      "model": "opus-4.5",
+                      "status": "waiting",
+                      "activity": "Approve staging migration 042?",
+                      "task": "Apply billing migration and update checkout API",
+                      "context": 0.84,
+                      "contextLimit": 200000,
+                      "cost": 0.31,
+                      "tokens": 168000,
+                      "started": 1700000040000,
+                      "ended": 1700000180000,
+                      "tools": [
+                        { "name": "GitHub", "logo": "github" },
+                        { "name": "Vercel", "logo": "vercel" }
+                      ],
+                      "handoff": {
+                        "from": "Researcher",
+                        "text": "Tier limits verified against spec"
+                      },
+                      "children": [
+                        {
+                          "id": "tests",
+                          "name": "Test Runner",
+                          "model": "haiku-4.5",
+                          "status": "paused",
+                          "activity": "Paused before staging deploy",
+                          "context": 0.61
+                        }
+                      ]
+                    },
+                    {
+                      "id": "reviewer",
+                      "name": "QA Auditor",
+                      "model": "haiku-4.5",
+                      "status": "failed",
+                      "activity": "Preview smoke suite timed out",
+                      "task": "Run staging checkout smoke suite against preview build",
+                      "context": 0.96,
+                      "contextLimit": 128000,
+                      "cost": 0.08,
+                      "tokens": 123000,
+                      "started": 1700000095000,
+                      "ended": 1700000125000,
+                      "tools": [
+                        { "name": "GitHub", "logo": "github" }
+                      ],
+                      "handoff": {
+                        "from": "Engineer",
+                        "text": "Preview deployed to branch pr-418"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "projects",
+              "props": {
+                "project": "checkout",
+                "projects": [
+                  {
+                    "id": "checkout",
+                    "name": "Checkout v2",
+                    "lead": {
+                      "id": "ck-lead",
+                      "name": "Checkout Lead",
+                      "model": "opus-4.5",
+                      "status": "active",
+                      "activity": "Reviewing webhook idempotency",
+                      "context": 0.52,
+                      "contextLimit": 200000,
+                      "tools": [
+                        { "name": "GitHub", "logo": "github" },
+                        { "name": "Linear", "logo": "linear" }
+                      ],
+                      "children": [
+                        {
+                          "id": "ck-api",
+                          "name": "API Agent",
+                          "model": "sonnet-4.5",
+                          "status": "active",
+                          "activity": "Patching retry header handling",
+                          "context": 0.44,
+                          "tools": [
+                            { "name": "GitHub", "logo": "github" }
+                          ]
+                        },
+                        {
+                          "id": "ck-qa",
+                          "name": "Billing QA",
+                          "model": "haiku-4.5",
+                          "status": "waiting",
+                          "activity": "Confirm test card refund?",
+                          "context": 0.82,
+                          "tools": [
+                            { "name": "Vercel", "logo": "vercel" }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "search",
+                    "name": "Search index",
+                    "lead": {
+                      "id": "sr-lead",
+                      "name": "Index Lead",
+                      "model": "sonnet-4.5",
+                      "status": "active",
+                      "activity": "Rebalancing vector shards",
+                      "context": 0.29
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Narrow, minimal & 4+ branches",
+      "rows": [
+        {
+          "id": "narrow",
+          "title": "Narrow",
+          "props": {
+            "width": 420,
+            "now": 1700000180000
+          },
+          "cells": [
+            {
+              "id": "indented",
+              "props": {
+                "title": "Mobile release",
+                "lead": {
+                  "id": "m-lead",
+                  "name": "Release Lead",
+                  "model": "opus-4.5",
+                  "status": "active",
+                  "activity": "Cutting v2.4 build candidate",
+                  "context": 0.58,
+                  "contextLimit": 200000,
+                  "tools": [
+                    { "name": "GitHub", "logo": "github" },
+                    { "name": "Vercel", "logo": "vercel" }
+                  ],
+                  "children": [
+                    {
+                      "id": "m-notes",
+                      "name": "Changelog",
+                      "model": "sonnet-4.5",
+                      "status": "done",
+                      "activity": "Drafted 12 release highlights",
+                      "context": 0.34,
+                      "tools": [
+                        { "name": "Notion", "logo": "notion" }
+                      ],
+                      "children": [
+                        {
+                          "id": "m-l10n",
+                          "name": "Translator",
+                          "model": "haiku-4.5",
+                          "status": "done",
+                          "activity": "Localized into 4 languages",
+                          "context": 0.26
+                        }
+                      ]
+                    },
+                    {
+                      "id": "m-sign",
+                      "name": "Signer",
+                      "model": "haiku-4.5",
+                      "status": "waiting",
+                      "activity": "Approve production signing key?",
+                      "context": 0.86,
+                      "tools": [
+                        { "name": "Linear", "logo": "linear" }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "edges",
+          "title": "Minimal & 4+ branches",
+          "props": {
+            "now": 1700000180000
+          },
+          "cells": [
+            {
+              "id": "single",
+              "props": {
+                "width": 360,
+                "title": "Solo run",
+                "lead": {
+                  "id": "solo",
+                  "name": "Triage Agent",
+                  "model": "sonnet-4.5",
+                  "status": "active",
+                  "activity": "Classifying 18 incoming issues",
+                  "context": 0.24,
+                  "tools": [
+                    { "name": "GitHub", "logo": "github" },
+                    { "name": "Linear", "logo": "linear" }
+                  ],
+                  "handoff": {
+                    "from": "Inbox",
+                    "text": "18 new issues synced"
+                  }
+                }
+              }
+            },
+            {
+              "id": "four-branches",
+              "props": {
+                "width": 760,
+                "title": "Parallel fan-out",
+                "lead": {
+                  "id": "fan-lead",
+                  "name": "Coordinator",
+                  "model": "opus-4.5",
+                  "status": "active",
+                  "activity": "Dispatching 4 regional audits",
+                  "context": 0.62,
+                  "contextLimit": 200000,
+                  "children": [
+                    {
+                      "id": "fan-us",
+                      "name": "US Auditor",
+                      "model": "sonnet-4.5",
+                      "status": "active",
+                      "activity": "Checking us-east latency",
+                      "context": 0.41,
+                      "tools": [
+                        { "name": "Vercel", "logo": "vercel" }
+                      ]
+                    },
+                    {
+                      "id": "fan-eu",
+                      "name": "EU Auditor",
+                      "model": "sonnet-4.5",
+                      "status": "done",
+                      "activity": "GDPR logs verified",
+                      "context": 0.35,
+                      "tools": [
+                        { "name": "Notion", "logo": "notion" }
+                      ]
+                    },
+                    {
+                      "id": "fan-ap",
+                      "name": "APAC Auditor",
+                      "model": "haiku-4.5",
+                      "status": "paused",
+                      "activity": "Paused on rate limit",
+                      "context": 0.81,
+                      "tools": [
+                        { "name": "Linear", "logo": "linear" }
+                      ]
+                    },
+                    {
+                      "id": "fan-sec",
+                      "name": "Sec Scanner",
+                      "model": "haiku-4.5",
+                      "status": "idle",
+                      "activity": "Queued for final sweep",
+                      "context": 0.18,
+                      "tools": [
+                        { "name": "GitHub", "logo": "github" }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

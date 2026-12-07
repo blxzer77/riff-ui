@@ -1,0 +1,52 @@
+{
+  "slug": "empty-calendar",
+  "name": "Empty Calendar",
+  "category": "Illustrations",
+  "description": "Stacked calendar cards marked empty, with shimmering bars, pastel under-glow, and hover fan-out.",
+  "freeze_ms": 800,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States & sizes",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Resting & hover fan-out",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 360
+              }
+            },
+            {
+              "id": "hover",
+              "state": "hover",
+              "props": {
+                "width": 360
+              }
+            }
+          ]
+        },
+        {
+          "id": "sizes",
+          "title": "Compact & wide",
+          "cells": [
+            {
+              "id": "compact",
+              "props": {
+                "width": 240
+              }
+            },
+            {
+              "id": "wide",
+              "props": {
+                "width": 480
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

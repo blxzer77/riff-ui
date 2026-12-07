@@ -1,0 +1,320 @@
+{
+  "slug": "collaboration-stream",
+  "name": "Collaboration Stream",
+  "category": "Agents",
+  "description": "Multi-agent collaboration stream with agent filter tabs, 3x3 pixel marks, reply quotes, attachments, detail cards, and live composer.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "streams",
+      "title": "Collaboration streams",
+      "rows": [
+        {
+          "id": "core",
+          "title": "Default, selected & focused",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 640,
+                "logos": ["Notion", "Figma", "Stripe", "GitHub"],
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "designer", "name": "Designer", "model": "gpt-4.1" },
+                  { "id": "engineer", "name": "Engineer", "model": "claude-sonnet-4" }
+                ],
+                "messages": [
+                  {
+                    "id": "m0",
+                    "from": "researcher",
+                    "to": ["designer"],
+                    "kind": "spawn",
+                    "text": ""
+                  },
+                  {
+                    "id": "m1",
+                    "from": "researcher",
+                    "to": ["designer"],
+                    "kind": "handoff",
+                    "text": "Pulled the checkout latency notes from Notion and updated Figma specs.",
+                    "at": "10:02",
+                    "attachments": [
+                      {
+                        "label": "benchmarks.csv",
+                        "preview": "endpoint,p50_ms,p99_ms\ncheckout,14,42\nwebhook,9,19",
+                        "meta": "2 rows"
+                      },
+                      {
+                        "label": "specs/checkout/",
+                        "preview": "README.md\nretry-flow.md\ntokens/\n  colors.json",
+                        "meta": "4 files"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "m2",
+                    "from": "designer",
+                    "to": ["engineer"],
+                    "kind": "share",
+                    "text": "Trimmed the retry card header and verified Stripe badge alignment.",
+                    "at": "10:05",
+                    "attachments": [
+                      {
+                        "label": "retry-banner.md",
+                        "preview": "# Retry banner\n\nKeep compact spacing under 380px.\n\n- Use tabular numbers for elapsed clock\n- Match dark tray elevation",
+                        "meta": "1.2 KB"
+                      }
+                    ],
+                    "details": {
+                      "facts": [
+                        { "label": "Tokens", "value": "2.4k" },
+                        { "label": "Took", "value": "8.2s" },
+                        { "label": "Cost", "value": "$0.018" }
+                      ],
+                      "items": [
+                        { "label": "Read Figma tokens", "detail": "14 vars", "icon": "figma" },
+                        { "label": "Checked Stripe webhook UI", "detail": "2 frames", "icon": "stripe" }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "m3",
+                    "from": "designer",
+                    "to": ["engineer"],
+                    "kind": "share",
+                    "text": "Left dark mode contrast notes inline in the markdown file.",
+                    "at": "10:05"
+                  },
+                  {
+                    "id": "m4",
+                    "from": "engineer",
+                    "to": ["all"],
+                    "kind": "reply",
+                    "replyTo": "m1",
+                    "text": "Benchmarks confirmed locally and pushed PR to GitHub.",
+                    "at": "10:09"
+                  },
+                  {
+                    "id": "m5",
+                    "from": "you",
+                    "to": ["engineer"],
+                    "kind": "ask",
+                    "text": "Looks great — run the replay fixture before merging.",
+                    "at": "10:11"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "selected",
+              "props": {
+                "width": 640,
+                "selected": "m2",
+                "logos": ["Notion", "Figma", "Stripe"],
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "designer", "name": "Designer", "model": "gpt-4.1" },
+                  { "id": "engineer", "name": "Engineer", "model": "claude-sonnet-4" }
+                ],
+                "messages": [
+                  {
+                    "id": "m1",
+                    "from": "researcher",
+                    "to": ["designer"],
+                    "kind": "handoff",
+                    "text": "Shared checkout latency brief from Notion.",
+                    "at": "10:02"
+                  },
+                  {
+                    "id": "m2",
+                    "from": "designer",
+                    "to": ["engineer"],
+                    "kind": "share",
+                    "text": "Updated Figma frames and verified Stripe contrast.",
+                    "at": "10:05",
+                    "details": {
+                      "facts": [
+                        { "label": "Tokens", "value": "2.4k" },
+                        { "label": "Took", "value": "8.2s" },
+                        { "label": "Cost", "value": "$0.018" }
+                      ],
+                      "items": [
+                        { "label": "Read Figma tokens", "detail": "14 vars", "icon": "figma" },
+                        { "label": "Search contrast audit", "detail": "Pass AA", "icon": "search" }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "m3",
+                    "from": "engineer",
+                    "to": ["all"],
+                    "kind": "share",
+                    "text": "Implementing the updated layout tokens now.",
+                    "at": "10:08"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "focused-agent",
+              "props": {
+                "width": 640,
+                "focusAgent": "designer",
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "designer", "name": "Designer", "model": "gpt-4.1" },
+                  { "id": "engineer", "name": "Engineer", "model": "claude-sonnet-4" }
+                ],
+                "messages": [
+                  {
+                    "id": "m1",
+                    "from": "researcher",
+                    "to": ["engineer"],
+                    "kind": "share",
+                    "text": "Database index migration passed staging verification.",
+                    "at": "10:01"
+                  },
+                  {
+                    "id": "m2",
+                    "from": "designer",
+                    "to": ["engineer"],
+                    "kind": "handoff",
+                    "text": "Handed over revised spacing tokens and dark tray palette.",
+                    "at": "10:04"
+                  },
+                  {
+                    "id": "m3",
+                    "from": "engineer",
+                    "to": ["researcher"],
+                    "kind": "reply",
+                    "text": "Logged query plan metrics in the release ticket.",
+                    "at": "10:07"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "interactive",
+          "title": "Live composer & questions",
+          "cells": [
+            {
+              "id": "live-composer",
+              "props": {
+                "width": 640,
+                "live": true,
+                "composer": true,
+                "maxHeight": 320,
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "engineer", "name": "Engineer", "model": "claude-sonnet-4" }
+                ],
+                "messages": [
+                  {
+                    "id": "l1",
+                    "from": "researcher",
+                    "to": ["engineer"],
+                    "kind": "share",
+                    "text": "Found three call sites using the legacy timeout budget.",
+                    "at": "10:12"
+                  },
+                  {
+                    "id": "l2",
+                    "from": "engineer",
+                    "to": ["all"],
+                    "kind": "share",
+                    "text": "",
+                    "typing": true,
+                    "at": "10:13"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "needs-you",
+              "props": {
+                "width": 640,
+                "composer": true,
+                "maxHeight": 320,
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "designer", "name": "Designer", "model": "gpt-4.1" }
+                ],
+                "messages": [
+                  {
+                    "id": "q1",
+                    "from": "researcher",
+                    "to": ["designer"],
+                    "kind": "share",
+                    "text": "Two enterprise plans mention custom retention windows.",
+                    "at": "10:14"
+                  },
+                  {
+                    "id": "q2",
+                    "from": "designer",
+                    "to": ["you"],
+                    "kind": "question",
+                    "text": "Should we expose the 90-day retention toggle on the self-serve plan?",
+                    "at": "10:15"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "edge",
+          "title": "Empty & narrow",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 560,
+                "live": false,
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" }
+                ],
+                "messages": []
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 380,
+                "composer": true,
+                "maxHeight": 300,
+                "logos": ["GitHub"],
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "engineer", "name": "Engineer", "model": "claude-sonnet-4" }
+                ],
+                "messages": [
+                  {
+                    "id": "n1",
+                    "from": "researcher",
+                    "to": ["engineer"],
+                    "kind": "handoff",
+                    "text": "Attached the failing GitHub trace and replay fixtures.",
+                    "at": "10:20",
+                    "attachments": [
+                      { "label": "trace.json", "preview": "{\"status\": 504, \"retries\": 3}" }
+                    ]
+                  },
+                  {
+                    "id": "n2",
+                    "from": "engineer",
+                    "to": ["you"],
+                    "kind": "question",
+                    "text": "Okay to ship the retry cap fix to staging?",
+                    "at": "10:22"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

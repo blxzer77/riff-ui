@@ -1,0 +1,460 @@
+{
+  "slug": "live-session",
+  "name": "Live Session",
+  "category": "Agents",
+  "description": "Two-column live multi-agent workspace pairing a collaboration stream with a team plan and optional shared context.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "sessions",
+      "title": "Live sessions",
+      "rows": [
+        {
+          "id": "active",
+          "title": "Active session",
+          "cells": [
+            {
+              "id": "full",
+              "props": {
+                "width": 1016,
+                "task": "Ship Q3 pricing page refresh",
+                "status": "running",
+                "elapsedMs": 134000,
+                "live": true,
+                "composer": true,
+                "canPause": true,
+                "logos": ["Notion", "Figma", "Stripe", "GitHub"],
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "designer", "name": "Designer", "model": "gpt-4.1" },
+                  { "id": "engineer", "name": "Engineer", "model": "claude-sonnet-4" }
+                ],
+                "messages": [
+                  {
+                    "id": "m1",
+                    "from": "researcher",
+                    "to": ["designer"],
+                    "kind": "handoff",
+                    "text": "Pulled Q3 tier benchmarks from Notion and attached the conversion table.",
+                    "at": "10:02",
+                    "attachments": [
+                      {
+                        "label": "conversion.csv",
+                        "preview": "tier,trial_to_paid\npro,14.2%\nscale,21.8%",
+                        "meta": "2 rows"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "m2",
+                    "from": "designer",
+                    "to": ["engineer"],
+                    "kind": "share",
+                    "text": "Updated Figma hero frames and aligned the Stripe checkout badges.",
+                    "at": "10:05",
+                    "attachments": [
+                      {
+                        "label": "pricing-spec.md",
+                        "preview": "# Pricing refresh\n\n- Highlight annual savings\n- Keep card heights aligned",
+                        "meta": "1.1 KB"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "m3",
+                    "from": "engineer",
+                    "to": ["all"],
+                    "kind": "reply",
+                    "replyTo": "m1",
+                    "text": "Verified plan lookup latency locally and opened PR on GitHub.",
+                    "at": "10:08"
+                  },
+                  {
+                    "id": "m4",
+                    "from": "you",
+                    "to": ["engineer"],
+                    "kind": "ask",
+                    "text": "Keep legacy annual coupon codes working through Friday.",
+                    "at": "10:10"
+                  },
+                  {
+                    "id": "m5",
+                    "from": "designer",
+                    "to": ["you"],
+                    "kind": "question",
+                    "text": "Should we show per-seat breakdown on the Starter card?",
+                    "at": "10:11"
+                  }
+                ],
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Audit existing Q3 pricing tiers",
+                    "status": "done",
+                    "agent": "researcher",
+                    "durationMs": 28400
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Refresh tier cards and checkout badges",
+                    "status": "done",
+                    "agent": "designer",
+                    "durationMs": 41200
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Implement tier table and coupon guardrails",
+                    "status": "active",
+                    "agent": "engineer",
+                    "elapsedMs": 19600,
+                    "notes": [
+                      {
+                        "id": "n1",
+                        "text": "Keep legacy annual coupons valid through Friday",
+                        "picked": "now"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "s4",
+                    "title": "Approve Starter card copy",
+                    "status": "pending",
+                    "agent": "you"
+                  },
+                  {
+                    "id": "s5",
+                    "title": "Deploy preview and run smoke checks",
+                    "status": "pending",
+                    "agent": "engineer"
+                  }
+                ],
+                "context": {
+                  "limit": 200000,
+                  "model": "claude-opus-4-6",
+                  "modelIcon": "claude",
+                  "parts": [
+                    { "id": "system", "label": "System", "tokens": 4800, "locked": true },
+                    { "id": "tools", "label": "Tools", "tokens": 22400 },
+                    {
+                      "id": "files",
+                      "label": "Files",
+                      "items": [
+                        { "id": "f1", "label": "src/pricing/tiers.ts", "tokens": 12600 },
+                        { "id": "f2", "label": "docs/q3-brief.md", "tokens": 8400 }
+                      ]
+                    },
+                    { "id": "conv", "label": "Conversation", "tokens": 46200, "compact": true }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "focused",
+          "title": "Focused agent",
+          "cells": [
+            {
+              "id": "researcher",
+              "props": {
+                "width": 1016,
+                "task": "Prepare enterprise security brief",
+                "status": "running",
+                "elapsedMs": 92000,
+                "live": true,
+                "composer": true,
+                "canPause": true,
+                "focusAgent": "researcher",
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "writer", "name": "Writer", "model": "gpt-4.1" }
+                ],
+                "messages": [
+                  {
+                    "id": "f1",
+                    "from": "researcher",
+                    "to": ["writer"],
+                    "kind": "handoff",
+                    "text": "Collected SOC 2 Type II controls and retention guarantees.",
+                    "at": "11:01"
+                  },
+                  {
+                    "id": "f2",
+                    "from": "writer",
+                    "to": ["all"],
+                    "kind": "share",
+                    "text": "Drafted executive summary and procurement FAQ section.",
+                    "at": "11:04"
+                  },
+                  {
+                    "id": "f3",
+                    "from": "researcher",
+                    "to": ["writer"],
+                    "kind": "reply",
+                    "replyTo": "f2",
+                    "text": "Confirmed EU data residency region covers Frankfurt and Dublin.",
+                    "at": "11:06"
+                  }
+                ],
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Gather SOC 2 and GDPR evidence",
+                    "status": "done",
+                    "agent": "researcher",
+                    "durationMs": 24100
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Draft executive security overview",
+                    "status": "done",
+                    "agent": "writer",
+                    "durationMs": 31500
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Verify EU data residency clauses",
+                    "status": "active",
+                    "agent": "researcher",
+                    "elapsedMs": 14200
+                  },
+                  {
+                    "id": "s4",
+                    "title": "Polish procurement FAQ",
+                    "status": "pending",
+                    "agent": "writer"
+                  }
+                ],
+                "context": {
+                  "limit": 200000,
+                  "model": "gpt-5.4",
+                  "modelIcon": "openai",
+                  "parts": [
+                    { "id": "system", "label": "System", "tokens": 4200, "locked": true },
+                    { "id": "files", "label": "Files", "tokens": 18600 },
+                    { "id": "conv", "label": "Conversation", "tokens": 39400, "compact": true }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "plan-only",
+          "title": "Plan only (paused & done)",
+          "cells": [
+            {
+              "id": "paused",
+              "props": {
+                "width": 1016,
+                "task": "Migrate webhook retries",
+                "status": "paused",
+                "elapsedMs": 74000,
+                "composer": true,
+                "canResume": true,
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "engineer", "name": "Engineer", "model": "claude-sonnet-4" }
+                ],
+                "messages": [
+                  {
+                    "id": "p1",
+                    "from": "researcher",
+                    "to": ["engineer"],
+                    "kind": "share",
+                    "text": "Flagged three endpoints still relying on synchronous retry loops.",
+                    "at": "14:10"
+                  },
+                  {
+                    "id": "p2",
+                    "from": "engineer",
+                    "to": ["you"],
+                    "kind": "question",
+                    "text": "Hold migration until billing batch finishes at 15:00?",
+                    "at": "14:12"
+                  }
+                ],
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Inventory legacy webhook consumers",
+                    "status": "done",
+                    "agent": "researcher",
+                    "durationMs": 16800
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Switch retry queue to exponential backoff",
+                    "status": "active",
+                    "agent": "engineer",
+                    "elapsedMs": 22100
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Verify dead-letter replay alerts",
+                    "status": "pending",
+                    "agent": "engineer"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "done",
+              "props": {
+                "width": 1016,
+                "task": "Backfill invoice tax IDs",
+                "status": "done",
+                "elapsedMs": 185000,
+                "agents": [
+                  { "id": "researcher", "name": "Researcher", "model": "claude-sonnet-4" },
+                  { "id": "engineer", "name": "Engineer", "model": "claude-sonnet-4" }
+                ],
+                "messages": [
+                  {
+                    "id": "d1",
+                    "from": "researcher",
+                    "to": ["engineer"],
+                    "kind": "handoff",
+                    "text": "Exported 48 EU accounts missing VAT registration identifiers.",
+                    "at": "09:00"
+                  },
+                  {
+                    "id": "d2",
+                    "from": "engineer",
+                    "to": ["researcher"],
+                    "kind": "reply",
+                    "replyTo": "d1",
+                    "text": "Patched draft invoice metadata across all 48 accounts.",
+                    "at": "09:02"
+                  },
+                  {
+                    "id": "d3",
+                    "from": "researcher",
+                    "to": ["all"],
+                    "kind": "share",
+                    "text": "Re-ran ledger reconciliation with zero tax variance.",
+                    "at": "09:03"
+                  },
+                  {
+                    "id": "d4",
+                    "from": "you",
+                    "to": ["all"],
+                    "kind": "ask",
+                    "text": "Archive the backfill CSV in the finance folder.",
+                    "at": "09:04"
+                  },
+                  {
+                    "id": "d5",
+                    "from": "engineer",
+                    "to": ["you"],
+                    "kind": "reply",
+                    "replyTo": "d4",
+                    "text": "Archived and closed the reconciliation ticket.",
+                    "at": "09:05"
+                  }
+                ],
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Fetch missing EU VAT registrations",
+                    "status": "done",
+                    "agent": "researcher",
+                    "durationMs": 42100
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Patch draft invoice metadata",
+                    "status": "done",
+                    "agent": "engineer",
+                    "durationMs": 89400
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Verify ledger totals match",
+                    "status": "done",
+                    "agent": "researcher",
+                    "durationMs": 53500
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "responsive",
+          "title": "Narrow stacked",
+          "cells": [
+            {
+              "id": "narrow",
+              "props": {
+                "width": 680,
+                "maxHeight": 360,
+                "task": "Triage mobile checkout bug",
+                "status": "running",
+                "elapsedMs": 56000,
+                "live": true,
+                "composer": true,
+                "canPause": true,
+                "logos": ["GitHub", "Stripe"],
+                "agents": [
+                  { "id": "triage", "name": "Triage", "model": "claude-sonnet-4" },
+                  { "id": "fixer", "name": "Fixer", "model": "gpt-4.1" }
+                ],
+                "messages": [
+                  {
+                    "id": "n1",
+                    "from": "triage",
+                    "to": ["fixer"],
+                    "kind": "handoff",
+                    "text": "Reproduced Safari sheet overflow from GitHub issue and Stripe trace.",
+                    "at": "16:20"
+                  },
+                  {
+                    "id": "n2",
+                    "from": "fixer",
+                    "to": ["all"],
+                    "kind": "share",
+                    "text": "Patching safe-area padding on the mobile payment drawer.",
+                    "at": "16:22"
+                  }
+                ],
+                "steps": [
+                  {
+                    "id": "s1",
+                    "title": "Reproduce checkout sheet overflow",
+                    "status": "done",
+                    "agent": "triage",
+                    "durationMs": 19200
+                  },
+                  {
+                    "id": "s2",
+                    "title": "Fix safe-area bottom inset",
+                    "status": "active",
+                    "agent": "fixer",
+                    "elapsedMs": 14800
+                  },
+                  {
+                    "id": "s3",
+                    "title": "Approve hotfix release",
+                    "status": "pending",
+                    "agent": "you"
+                  }
+                ],
+                "context": {
+                  "limit": 128000,
+                  "model": "gemini-2.5-pro",
+                  "modelIcon": "gemini",
+                  "parts": [
+                    { "id": "system", "label": "System", "tokens": 3800, "locked": true },
+                    { "id": "files", "label": "Files", "tokens": 21400 },
+                    { "id": "conv", "label": "Conversation", "tokens": 34800, "compact": true }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

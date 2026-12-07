@@ -1,0 +1,122 @@
+{
+  "slug": "decision-tree",
+  "name": "Decision Tree",
+  "category": "Agents",
+  "description": "Branching agent decision tree with shortcut keys, Agent's pick, flagged consequences, and an Other branch.",
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Layouts & options",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default, no Other, narrow & empty",
+          "props": {
+            "title": "Decisions",
+            "decisions": [
+              {
+                "id": "checkout-rollback",
+                "agent": "Release agent",
+                "model": "claude-sonnet-4",
+                "risk": "high",
+                "question": "Error rate on checkout-api spiked to 4.2% after v2.19.0. How should I recover?",
+                "context": "Canary region eu-west-1 · 184 failed checkouts in 6m",
+                "options": [
+                  {
+                    "id": "rollback",
+                    "label": "Roll back to v2.18.3",
+                    "pick": true,
+                    "effects": [
+                      { "text": "Restores checkout-api to last green build in ~45s" },
+                      {
+                        "text": "Drops 12 in-flight draft carts",
+                        "note": "Carts created in the last 90 seconds use the v2.19 schema and will ask shoppers to refresh.",
+                        "source": "session-store"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "patch",
+                    "label": "Ship hotfix for null tax-id",
+                    "effects": [
+                      { "text": "Keeps v2.19.0 billing changes live for EU accounts" },
+                      { "text": "Needs ~8m for CI build and canary verification" }
+                    ]
+                  },
+                  {
+                    "id": "pause",
+                    "label": "Freeze deploys and page on-call",
+                    "effects": [
+                      { "text": "Leaves checkout traffic split at 25% canary while team investigates" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "invoice-retry",
+                "agent": "Billing agent",
+                "model": "gpt-5",
+                "risk": "medium",
+                "question": "Stripe rejected 9 enterprise renewal charges after a gateway timeout. Retry now?",
+                "context": "$14,280 total across 9 annual plans",
+                "options": [
+                  {
+                    "id": "retry-batch",
+                    "label": "Retry with idempotency keys",
+                    "pick": true,
+                    "effects": [
+                      { "text": "Replays all 9 charges safely without duplicate billing" },
+                      {
+                        "text": "2 accounts have expiring cards",
+                        "note": "Northwind and Halcyon cards expire this week and may trigger dunning emails.",
+                        "source": "stripe-billing"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "queue-morning",
+                    "label": "Schedule for 09:00 UTC",
+                    "effects": [
+                      { "text": "Holds retries until finance team is online" }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "schema-cleanup",
+                "agent": "Data agent",
+                "model": "claude-sonnet-4",
+                "risk": "low",
+                "question": "Drop 3 unused staging warehouse tables older than 90 days?",
+                "context": "Warehouse analytics_staging · zero queries in 94 days",
+                "options": [
+                  {
+                    "id": "archive",
+                    "label": "Archive to cold storage first",
+                    "pick": true,
+                    "effects": [
+                      { "text": "Exports Parquet snapshots before dropping staging tables" }
+                    ]
+                  },
+                  {
+                    "id": "drop-now",
+                    "label": "Drop immediately",
+                    "effects": [
+                      { "text": "Frees 420 GB right away with no cold snapshot" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "cells": [
+            { "id": "default", "props": { "width": 880 } },
+            { "id": "no-other", "props": { "width": 880, "allowOther": false } },
+            { "id": "narrow", "props": { "width": 440 } },
+            { "id": "empty", "props": { "width": 880, "decisions": [] } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "slug": "agent-queue",
+  "name": "Agent Queue",
+  "category": "Agents",
+  "description": "Live job queue and backpressure monitor with KPI strip, flow diagram, clickable job cards, worker controls, and queue-depth area chart.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "monitor",
+      "title": "Queue states & layouts",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Live, rate-limited & popover",
+          "props": {
+            "title": "Queue",
+            "name": "ingest-prod",
+            "now": 1760000000000,
+            "windowMs": 300000,
+            "backpressure": 6,
+            "width": 780,
+            "workers": [
+              { "id": "w1", "name": "Worker 1" },
+              { "id": "w2", "name": "Worker 2" },
+              { "id": "w3", "name": "Worker 3" }
+            ],
+            "jobs": [
+              {
+                "id": "r1",
+                "name": "Summarize enterprise call",
+                "kind": "llm",
+                "detail": "claude-sonnet-4",
+                "status": "running",
+                "priority": "high",
+                "enqueuedAt": 1759999945000,
+                "startedAt": 1759999982000,
+                "estimateMs": 28000,
+                "progress": 0.68,
+                "workerId": "w1",
+                "attempt": 1
+              },
+              {
+                "id": "r2",
+                "name": "Sync HubSpot accounts",
+                "kind": "tool",
+                "detail": "hubspot.contacts.batch",
+                "status": "running",
+                "priority": "normal",
+                "enqueuedAt": 1759999950000,
+                "startedAt": 1759999989000,
+                "estimateMs": 24000,
+                "progress": 0.44,
+                "workerId": "w2",
+                "attempt": 2
+              },
+              {
+                "id": "q1",
+                "name": "Verify EU VAT invoice",
+                "kind": "human",
+                "detail": "Billing review",
+                "status": "queued",
+                "priority": "high",
+                "enqueuedAt": 1759999958000,
+                "attempt": 1
+              },
+              {
+                "id": "q2",
+                "name": "Enrich Northwind lead",
+                "kind": "agent",
+                "detail": "Research agent",
+                "status": "queued",
+                "priority": "normal",
+                "enqueuedAt": 1759999964000,
+                "attempt": 1
+              },
+              {
+                "id": "q3",
+                "name": "Generate renewal quote",
+                "kind": "llm",
+                "detail": "gpt-5",
+                "status": "queued",
+                "priority": "normal",
+                "enqueuedAt": 1759999971000,
+                "attempt": 1
+              },
+              {
+                "id": "q4",
+                "name": "Index changelog PRs",
+                "kind": "tool",
+                "status": "queued",
+                "priority": "normal",
+                "enqueuedAt": 1759999976000
+              },
+              {
+                "id": "q5",
+                "name": "Score inbound trial",
+                "kind": "agent",
+                "status": "queued",
+                "priority": "normal",
+                "enqueuedAt": 1759999980000
+              },
+              {
+                "id": "q6",
+                "name": "Draft follow-up email",
+                "kind": "llm",
+                "status": "queued",
+                "priority": "low",
+                "enqueuedAt": 1759999984000
+              },
+              {
+                "id": "q7",
+                "name": "Check webhook health",
+                "kind": "tool",
+                "status": "queued",
+                "priority": "low",
+                "enqueuedAt": 1759999988000
+              },
+              {
+                "id": "d1",
+                "name": "Parse PDF invoice",
+                "kind": "tool",
+                "status": "done",
+                "enqueuedAt": 1759999760000,
+                "startedAt": 1759999810000,
+                "finishedAt": 1759999945000
+              },
+              {
+                "id": "d2",
+                "name": "Classify support thread",
+                "kind": "llm",
+                "status": "done",
+                "enqueuedAt": 1759999800000,
+                "startedAt": 1759999845000,
+                "finishedAt": 1759999955000
+              },
+              {
+                "id": "d3",
+                "name": "Update CRM deal owner",
+                "kind": "agent",
+                "status": "done",
+                "enqueuedAt": 1759999835000,
+                "startedAt": 1759999890000,
+                "finishedAt": 1759999968000
+              },
+              {
+                "id": "d4",
+                "name": "Fetch usage metrics",
+                "kind": "tool",
+                "status": "done",
+                "enqueuedAt": 1759999870000,
+                "startedAt": 1759999912000,
+                "finishedAt": 1759999978000
+              },
+              {
+                "id": "f1",
+                "name": "Export Slack archive",
+                "kind": "tool",
+                "status": "failed",
+                "enqueuedAt": 1759999810000,
+                "startedAt": 1759999860000,
+                "finishedAt": 1759999900000,
+                "attempt": 3,
+                "error": "Slack API returned HTTP 429 after 3 retries."
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "live",
+              "props": {}
+            },
+            {
+              "id": "rate-limited",
+              "props": {
+                "rateLimitedUntil": 1760000018000,
+                "rateLimits": [
+                  { "start": 1759999940000, "end": 1760000000000 }
+                ]
+              }
+            },
+            {
+              "id": "pinned-card",
+              "props": {
+                "openId": "q2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "controls-and-layouts",
+          "title": "Paused, narrow & idle",
+          "cells": [
+            {
+              "id": "paused-controls",
+              "props": {
+                "title": "Queue",
+                "name": "ingest-prod",
+                "now": 1760000000000,
+                "windowMs": 300000,
+                "backpressure": 6,
+                "paused": true,
+                "canPause": true,
+                "canScale": true,
+                "width": 780,
+                "workers": [
+                  { "id": "w1", "name": "Worker 1" },
+                  { "id": "w2", "name": "Worker 2" },
+                  { "id": "w3", "name": "Worker 3" }
+                ],
+                "jobs": [
+                  {
+                    "id": "q1",
+                    "name": "Verify EU VAT invoice",
+                    "kind": "human",
+                    "status": "queued",
+                    "priority": "high",
+                    "enqueuedAt": 1759999940000
+                  },
+                  {
+                    "id": "q2",
+                    "name": "Enrich Northwind lead",
+                    "kind": "agent",
+                    "status": "queued",
+                    "enqueuedAt": 1759999965000
+                  },
+                  {
+                    "id": "d1",
+                    "name": "Classify support thread",
+                    "kind": "llm",
+                    "status": "done",
+                    "enqueuedAt": 1759999820000,
+                    "startedAt": 1759999850000,
+                    "finishedAt": 1759999960000
+                  }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Queue",
+                "name": "ingest-prod",
+                "now": 1760000000000,
+                "windowMs": 300000,
+                "backpressure": 4,
+                "width": 480,
+                "workers": [
+                  { "id": "w1", "name": "Worker 1" },
+                  { "id": "w2", "name": "Worker 2" }
+                ],
+                "jobs": [
+                  {
+                    "id": "r1",
+                    "name": "Summarize enterprise call",
+                    "kind": "llm",
+                    "status": "running",
+                    "enqueuedAt": 1759999950000,
+                    "startedAt": 1759999982000,
+                    "progress": 0.62,
+                    "workerId": "w1"
+                  },
+                  {
+                    "id": "q1",
+                    "name": "Verify EU VAT invoice",
+                    "kind": "human",
+                    "status": "queued",
+                    "priority": "high",
+                    "enqueuedAt": 1759999960000
+                  },
+                  {
+                    "id": "q2",
+                    "name": "Sync HubSpot accounts",
+                    "kind": "tool",
+                    "status": "queued",
+                    "enqueuedAt": 1759999972000
+                  },
+                  {
+                    "id": "q3",
+                    "name": "Enrich Northwind lead",
+                    "kind": "agent",
+                    "status": "queued",
+                    "enqueuedAt": 1759999980000
+                  },
+                  {
+                    "id": "q4",
+                    "name": "Draft follow-up email",
+                    "kind": "llm",
+                    "status": "queued",
+                    "enqueuedAt": 1759999986000
+                  },
+                  {
+                    "id": "d1",
+                    "name": "Parse PDF invoice",
+                    "kind": "tool",
+                    "status": "done",
+                    "enqueuedAt": 1759999820000,
+                    "startedAt": 1759999860000,
+                    "finishedAt": 1759999955000
+                  }
+                ]
+              }
+            },
+            {
+              "id": "idle",
+              "props": {
+                "title": "Queue",
+                "name": "ingest-prod",
+                "now": 1760000000000,
+                "windowMs": 300000,
+                "backpressure": 6,
+                "width": 780,
+                "workers": [
+                  { "id": "w1", "name": "Worker 1" },
+                  { "id": "w2", "name": "Worker 2" },
+                  { "id": "w3", "name": "Worker 3" }
+                ],
+                "jobs": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

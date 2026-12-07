@@ -1,0 +1,127 @@
+{
+  "slug": "fallback-chain",
+  "name": "Fallback Chain",
+  "category": "Agents",
+  "description": "Multi-model failover flow diagram with dotted grid, Bezier fan-out/fan-in wires, per-attempt progress meters, cost rollups, and responsive narrow tree rail",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "flows",
+      "title": "Routing outcomes",
+      "rows": [
+        {
+          "id": "answered-wide",
+          "title": "Failover answered (wide)",
+          "cells": [
+            {
+              "id": "answered",
+              "props": {
+                "width": 748,
+                "title": "Support reply",
+                "route": "/v1/chat",
+                "attempts": [
+                  {
+                    "id": "claude",
+                    "model": "Claude Sonnet 4.5",
+                    "provider": "Anthropic",
+                    "status": "failed",
+                    "duration": 3200,
+                    "timeout": 10000,
+                    "cost": 0,
+                    "reason": "Rate limit (429)"
+                  },
+                  {
+                    "id": "gpt",
+                    "model": "GPT-5",
+                    "provider": "OpenAI",
+                    "status": "answered",
+                    "duration": 1840,
+                    "timeout": 10000,
+                    "cost": 0.0042,
+                    "note": "218 tokens"
+                  },
+                  {
+                    "id": "gemini",
+                    "model": "Gemini 3 Flash",
+                    "provider": "Google",
+                    "status": "skipped",
+                    "timeout": 10000
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "trying-and-failed",
+          "title": "Narrow active & all failed",
+          "cells": [
+            {
+              "id": "trying-narrow",
+              "props": {
+                "width": 420,
+                "title": "Code review",
+                "route": "/v1/review",
+                "attempts": [
+                  {
+                    "id": "p1",
+                    "model": "Claude Opus 4.5",
+                    "provider": "Anthropic",
+                    "status": "failed",
+                    "duration": 10000,
+                    "timeout": 10000,
+                    "reason": "Timed out"
+                  },
+                  {
+                    "id": "p2",
+                    "model": "GPT-5",
+                    "provider": "OpenAI",
+                    "status": "trying",
+                    "started_ago_ms": 4600,
+                    "timeout": 10000
+                  },
+                  {
+                    "id": "p3",
+                    "model": "Gemini 3 Pro",
+                    "provider": "Google",
+                    "status": "waiting",
+                    "timeout": 10000
+                  }
+                ]
+              }
+            },
+            {
+              "id": "all-failed",
+              "props": {
+                "width": 748,
+                "title": "Document summary",
+                "route": "/v1/summarize",
+                "with_retry": true,
+                "attempts": [
+                  {
+                    "id": "f1",
+                    "model": "Claude Sonnet 4.5",
+                    "provider": "Anthropic",
+                    "status": "failed",
+                    "duration": 4100,
+                    "timeout": 10000,
+                    "reason": "Overloaded (529)"
+                  },
+                  {
+                    "id": "f2",
+                    "model": "GPT-5 mini",
+                    "provider": "OpenAI",
+                    "status": "failed",
+                    "duration": 10000,
+                    "timeout": 10000,
+                    "reason": "Timed out"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

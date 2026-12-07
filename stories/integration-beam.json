@@ -1,0 +1,82 @@
+{
+  "slug": "integration-beam",
+  "name": "Integration Beam",
+  "category": "Card Illustrations",
+  "description": "Hub-and-spoke integration diagram with cubic Bezier beams, animated sync pulses, hover tooltips, click-to-pause toggles, and responsive stacked layout.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Layouts & tool sets",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default 3×3",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "custom",
+          "title": "Custom 2×2",
+          "cells": [
+            {
+              "id": "relay",
+              "props": {
+                "width": 600,
+                "center": { "name": "Relay" },
+                "left": [
+                  { "name": "Stripe", "logo": "stripe" },
+                  { "name": "GitHub", "logo": "github" }
+                ],
+                "right": [
+                  { "name": "Slack", "logo": "slack" },
+                  { "name": "Notion", "logo": "notion" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "asymmetric",
+          "title": "Asymmetric 4×2",
+          "cells": [
+            {
+              "id": "four-by-two",
+              "props": {
+                "width": 600,
+                "left": [
+                  { "name": "Slack", "logo": "slack" },
+                  { "name": "Notion", "logo": "notion" },
+                  { "name": "Gmail", "logo": "gmail" },
+                  { "name": "Figma", "logo": "figma" }
+                ],
+                "right": [
+                  { "name": "Linear", "logo": "linear" },
+                  { "name": "Vercel", "logo": "vercel" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "Stacked narrow",
+          "cells": [
+            {
+              "id": "stacked",
+              "props": {
+                "width": 360
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

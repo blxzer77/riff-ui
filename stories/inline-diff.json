@@ -1,0 +1,99 @@
+{
+  "slug": "inline-diff",
+  "name": "Inline Diff",
+  "category": "Agents",
+  "description": "AI edits to prose shown inline — struck and added words you accept or reject one by one, with keys, a popover and undo.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "rows": [
+        {
+          "id": "default",
+          "title": "With & without label",
+          "cells": [
+            {
+              "id": "with-label",
+              "props": {
+                "width": 520,
+                "label": "Suggested by AI · Make it shorter",
+                "original": "Hi everyone, we are very excited to announce that the new dashboard is now available for all users. It loads a lot faster than before, and you can now export any report to CSV with just a single click. Let us know what you think!",
+                "suggested": "Hi everyone, the new dashboard is now live for all users. It loads twice as fast, and you can now export any report to CSV in one click. Let us know what you think!"
+              }
+            },
+            {
+              "id": "no-label",
+              "props": {
+                "width": 520,
+                "original": "Hi everyone, we are very excited to announce that the new dashboard is now available for all users. It loads a lot faster than before, and you can now export any report to CSV with just a single click. Let us know what you think!",
+                "suggested": "Hi everyone, the new dashboard is now live for all users. It loads twice as fast, and you can now export any report to CSV in one click. Let us know what you think!"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Segments & states",
+      "rows": [
+        {
+          "id": "custom",
+          "title": "Explicit changes & single suggestion",
+          "cells": [
+            {
+              "id": "explicit-changes",
+              "props": {
+                "width": 520,
+                "label": "Tone pass · Direct",
+                "changes": [
+                  { "type": "equal", "text": "Your invoice is " },
+                  { "type": "change", "remove": "currently awaiting payment", "insert": "due" },
+                  { "type": "equal", "text": " on Friday" },
+                  { "type": "change", "remove": "", "insert": " at 5:00 PM" },
+                  { "type": "equal", "text": ". " },
+                  { "type": "change", "remove": "Please feel free to reply ", "insert": "" },
+                  { "type": "equal", "text": "Reach out if anything looks off." }
+                ]
+              }
+            },
+            {
+              "id": "single-suggestion",
+              "props": {
+                "width": 520,
+                "original": "We expect the database migration to finish in around thirty minutes.",
+                "suggested": "We expect the database migration to finish in about 30 minutes."
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "Reviewed & narrow (<400px)",
+          "cells": [
+            {
+              "id": "reviewed",
+              "props": {
+                "width": 520,
+                "label": "Suggested by AI · Make it shorter",
+                "original": "Hi everyone, we are very excited to announce that the new dashboard is now available for all users.",
+                "suggested": "Hi everyone, the new dashboard is now live for all users.",
+                "pin_done": "accept_all"
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 360,
+                "label": "Suggested by AI · Make it shorter",
+                "original": "Hi everyone, we are very excited to announce that the new dashboard is now available for all users. It loads a lot faster than before, and you can now export any report to CSV with just a single click.",
+                "suggested": "Hi everyone, the new dashboard is now live for all users. It loads twice as fast, and you can now export any report to CSV in one click."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

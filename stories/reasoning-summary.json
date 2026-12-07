@@ -1,0 +1,125 @@
+{
+  "slug": "reasoning-summary",
+  "name": "Reasoning Summary",
+  "category": "Agents",
+  "description": "Multi-model reasoning breakdown card with deterministic pixel mark, segmented pill bar, task-kind breakdown, model effort drawers, and collapsible steps/sources",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "views",
+      "title": "Reasoning states",
+      "rows": [
+        {
+          "id": "complete-and-running",
+          "title": "Completed & live running",
+          "cells": [
+            {
+              "id": "complete",
+              "props": {
+                "width": 420,
+                "agent": { "id": "checkout-fix" },
+                "source_count": 6,
+                "steps": [
+                  { "id": "s1", "kind": "search", "label": "Search checkout logs", "model": "mini", "ms": 2100 },
+                  { "id": "s2", "kind": "read", "label": "Read retry middleware", "model": "sonnet", "ms": 1800 },
+                  { "id": "s3", "kind": "analyze", "label": "Compare timeout thresholds", "model": "sonnet", "ms": 3400 },
+                  { "id": "s4", "kind": "code", "label": "Patch exponential backoff", "model": "sonnet", "ms": 4600 },
+                  { "id": "s5", "kind": "test", "label": "Run checkout integration suite", "model": "mini", "ms": 2500 }
+                ],
+                "models": [
+                  {
+                    "id": "sonnet",
+                    "name": "Claude Sonnet 4.5",
+                    "role": "Synthesis",
+                    "effort": "high",
+                    "provider": "Anthropic",
+                    "tokens": { "input": 4200, "output": 1800 },
+                    "cost": 0.09,
+                    "note": "Focused on idempotency edge cases"
+                  },
+                  {
+                    "id": "mini",
+                    "name": "GPT-5 mini",
+                    "role": "Triage",
+                    "effort": "low",
+                    "provider": "OpenAI",
+                    "tokens": { "input": 1900, "output": 420 },
+                    "cost": 0.01
+                  }
+                ],
+                "sources": [
+                  { "id": "r1", "name": "Stripe API docs", "logo": "globe", "detail": "idempotency" },
+                  { "id": "r2", "name": "Checkout runbook", "logo": "book-open", "detail": "timeouts" },
+                  { "id": "r3", "name": "Incident #418", "logo": "file-text", "detail": "postmortem" }
+                ]
+              }
+            },
+            {
+              "id": "running",
+              "props": {
+                "width": 420,
+                "running": true,
+                "estimate": 16000,
+                "agent": { "id": "triage-bot" },
+                "steps": [
+                  { "id": "r1", "kind": "plan", "label": "Outline migration checks", "model": "opus", "ms": 1900 },
+                  { "id": "r2", "kind": "search", "label": "Locate schema references", "model": "mini", "ms": 2600 },
+                  { "id": "r3", "kind": "check", "label": "Validating rollback safety", "model": "opus", "ms": 4200, "running": true }
+                ],
+                "models": [
+                  {
+                    "id": "opus",
+                    "name": "Claude Opus 4.5",
+                    "role": "Auditing",
+                    "effort": "max",
+                    "provider": "Anthropic"
+                  },
+                  {
+                    "id": "mini",
+                    "name": "GPT-5 mini",
+                    "role": "Indexing",
+                    "effort": "medium",
+                    "provider": "OpenAI"
+                  }
+                ],
+                "sources": [
+                  { "id": "d1", "name": "Schema registry", "logo": "folder" },
+                  { "id": "d2", "name": "Migration guide", "logo": "book-open" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "steps-drawer",
+          "title": "Steps open & no sources",
+          "cells": [
+            {
+              "id": "steps-open",
+              "props": {
+                "width": 420,
+                "default_open": true,
+                "agent": { "id": "release-notes" },
+                "steps": [
+                  { "id": "w1", "kind": "read", "label": "Inspect merged commits", "model": "sonnet", "ms": 1400 },
+                  { "id": "w2", "kind": "write", "label": "Draft changelog summary", "model": "sonnet", "ms": 3100 },
+                  { "id": "w3", "kind": "check", "label": "Verify breaking change callouts", "model": "sonnet", "ms": 1200 }
+                ],
+                "models": [
+                  {
+                    "id": "sonnet",
+                    "name": "Claude Sonnet 4.5",
+                    "role": "Authoring",
+                    "effort": "medium",
+                    "provider": "Anthropic"
+                  }
+                ],
+                "sources": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

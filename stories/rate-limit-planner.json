@@ -1,0 +1,90 @@
+{
+  "slug": "rate-limit-planner",
+  "name": "Rate Limit Planner",
+  "category": "Agents",
+  "description": "24-hour API token-per-minute rate limit planner with aggregate and selected curves, red-hatched overflow zones, measured vs. planned comparison, and draggable run bars",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Schedule states & responsive layout",
+      "rows": [
+        {
+          "id": "under-over",
+          "title": "Under limit & over limit",
+          "props": {
+            "width": 680,
+            "limit": 120000,
+            "buffer": 0.85,
+            "startHour": 6
+          },
+          "cells": [
+            {
+              "id": "under-limit",
+              "props": {
+                "checkpoint": { "at": 600, "label": "Standup" },
+                "runs": [
+                  { "id": "briefing", "name": "Morning brief", "start": 450, "peak": 64000, "rise": 20, "halfLife": 40 },
+                  { "id": "enrich", "name": "Lead enrichment", "start": 690, "peak": 78000, "rise": 25, "halfLife": 50 },
+                  { "id": "recap", "name": "EOD recap", "start": 1020, "peak": 58000, "rise": 15, "halfLife": 35 }
+                ]
+              }
+            },
+            {
+              "id": "over-limit",
+              "props": {
+                "runs": [
+                  { "id": "triage", "name": "Inbox triage", "start": 540, "peak": 76000, "rise": 20, "halfLife": 45 },
+                  { "id": "enrich", "name": "Lead enrichment", "start": 555, "peak": 72000, "rise": 20, "halfLife": 45 },
+                  { "id": "digest", "name": "Weekly digest", "start": 960, "peak": 54000, "rise": 20, "halfLife": 40 }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "measured-narrow-empty",
+          "title": "Measured actual, narrow & empty",
+          "props": {
+            "limit": 120000,
+            "buffer": 0.85,
+            "startHour": 6
+          },
+          "cells": [
+            {
+              "id": "measured",
+              "props": {
+                "width": 680,
+                "now": 720,
+                "withActual": true,
+                "runs": [
+                  { "id": "briefing", "name": "Morning brief", "start": 450, "peak": 64000, "rise": 20, "halfLife": 40 },
+                  { "id": "enrich", "name": "Lead enrichment", "start": 660, "peak": 78000, "rise": 25, "halfLife": 50 },
+                  { "id": "recap", "name": "EOD recap", "start": 1020, "peak": 58000, "rise": 15, "halfLife": 35 }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 480,
+                "checkpoint": { "at": 600, "label": "Standup" },
+                "runs": [
+                  { "id": "briefing", "name": "Morning brief", "start": 450, "peak": 64000, "rise": 20, "halfLife": 40 },
+                  { "id": "enrich", "name": "Lead enrichment", "start": 690, "peak": 78000, "rise": 25, "halfLife": 50 },
+                  { "id": "recap", "name": "EOD recap", "start": 1020, "peak": 58000, "rise": 15, "halfLife": 35 }
+                ]
+              }
+            },
+            {
+              "id": "empty",
+              "props": {
+                "width": 680,
+                "runs": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

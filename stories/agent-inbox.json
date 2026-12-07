@@ -1,0 +1,144 @@
+{
+  "slug": "agent-inbox",
+  "name": "Agent Inbox",
+  "category": "Agents",
+  "description": "Board and list inbox for waiting, failed, running, and completed agent tasks.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "views",
+      "title": "Board, list & compact",
+      "rows": [
+        {
+          "id": "board",
+          "title": "Board with expanded card",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "title": "Agent inbox",
+                "action_label": "New task",
+                "view": "board",
+                "width": 960,
+                "can_open": true,
+                "pin_expanded_id": "t-wait",
+                "tasks": [
+                  {
+                    "id": "t-wait",
+                    "title": "Send Q3 enterprise invoice batch",
+                    "description": "48 invoices validated and ready to dispatch pending your sign-off.",
+                    "agent": "Billing agent",
+                    "status": "waiting",
+                    "elapsed_ms": 195000,
+                    "sources": 12,
+                    "tools": 4,
+                    "steps": [
+                      { "label": "Pulled active enterprise accounts", "time": "3m ago" },
+                      { "label": "Verified EU VAT registrations", "time": "1m ago" },
+                      { "label": "Waiting for approval to send", "time": "now" }
+                    ]
+                  },
+                  {
+                    "id": "t-fail",
+                    "title": "Sync HubSpot deal owners",
+                    "description": "CRM webhook returned HTTP 429 after 3 retry attempts.",
+                    "agent": "RevOps agent",
+                    "status": "failed",
+                    "tools": 3,
+                    "steps": [
+                      { "label": "Rate limited by upstream API", "time": "4m ago" }
+                    ]
+                  },
+                  {
+                    "id": "t-run",
+                    "title": "Draft v2.15 release notes",
+                    "description": "Grouping 26 merged PRs into customer-facing changelog highlights.",
+                    "agent": "Release agent",
+                    "status": "running",
+                    "elapsed_ms": 84000,
+                    "sources": 26,
+                    "tools": 5
+                  },
+                  {
+                    "id": "t-done",
+                    "title": "Triage overnight support queue",
+                    "description": "Classified 19 tickets and routed 4 urgent bugs to on-call.",
+                    "agent": "Support agent",
+                    "status": "done",
+                    "elapsed_ms": 142000,
+                    "sources": 19,
+                    "tools": 6
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "compact",
+          "title": "List & narrow",
+          "cells": [
+            {
+              "id": "list",
+              "props": {
+                "title": "Escalations",
+                "view": "list",
+                "lanes": ["needs", "done"],
+                "highlight": "t-fail",
+                "width": 540,
+                "tasks": [
+                  {
+                    "id": "t-wait",
+                    "title": "Approve vendor renewal",
+                    "description": "Annual Figma seat renewal for 12 designers.",
+                    "agent": "Finance agent",
+                    "status": "waiting",
+                    "elapsed_ms": 48000,
+                    "sources": 3
+                  },
+                  {
+                    "id": "t-fail",
+                    "title": "Backfill webhook signatures",
+                    "description": "Signing secret missing in staging vault.",
+                    "agent": "Security agent",
+                    "status": "failed",
+                    "tools": 2
+                  }
+                ]
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "title": "Agent inbox",
+                "action_label": "New task",
+                "view": "board",
+                "lanes": ["needs", "running"],
+                "width": 320,
+                "tasks": [
+                  {
+                    "id": "n-wait",
+                    "title": "Approve pricing diff",
+                    "description": "Update APAC annual tier.",
+                    "agent": "Billing agent",
+                    "status": "waiting",
+                    "elapsed_ms": 65000,
+                    "tools": 2
+                  },
+                  {
+                    "id": "n-run",
+                    "title": "Audit access logs",
+                    "agent": "Security agent",
+                    "status": "running",
+                    "elapsed_ms": 34000,
+                    "sources": 8
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

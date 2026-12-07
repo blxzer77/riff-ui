@@ -1,0 +1,55 @@
+{
+  "slug": "away-summary",
+  "name": "Away Summary",
+  "category": "Agents",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Away summary states",
+      "rows": [
+        {
+          "id": "default-and-collapsed",
+          "title": "Expanded & collapsed divider",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 560,
+                "variant": "default"
+              }
+            },
+            {
+              "id": "collapsed",
+              "props": {
+                "width": 560,
+                "variant": "default",
+                "defaultCollapsed": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty-and-narrow",
+          "title": "Empty & narrow",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 560,
+                "variant": "empty"
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "width": 380,
+                "variant": "narrow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

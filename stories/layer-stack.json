@@ -1,0 +1,56 @@
+{
+  "slug": "layer-stack",
+  "name": "Layer Stack",
+  "category": "Card Illustrations",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "active",
+      "title": "Active layer positions",
+      "rows": [
+        {
+          "id": "first",
+          "title": "Index 0",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "defaultIndex": 0,
+                "interval": 999999,
+                "width": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "middle",
+          "title": "Index 2",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "defaultIndex": 2,
+                "interval": 999999,
+                "width": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "last",
+          "title": "Index 4",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "defaultIndex": 4,
+                "interval": 999999,
+                "width": 600
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
