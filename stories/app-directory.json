@@ -1,0 +1,20 @@
+{
+  "slug": "app-directory",
+  "name": "App Directory",
+  "category": "Integrations",
+  "sections": [
+    {
+      "id": "directory",
+      "title": "Integrations marketplace",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Desktop 3-col directory",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

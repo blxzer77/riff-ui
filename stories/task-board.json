@@ -1,0 +1,28 @@
+{
+  "slug": "task-board",
+  "name": "Task Board",
+  "category": "Productivity",
+  "description": "Kanban board with status columns, search, label filters, compact view, inline quick-add, and detail editor panel.",
+  "sections": [
+    {
+      "id": "boards",
+      "title": "Board layouts",
+      "rows": [
+        {
+          "id": "sprint",
+          "title": "4-column sprint board (11 tasks)",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } }
+          ]
+        },
+        {
+          "id": "triage",
+          "title": "Focused triage board (late & empty states)",
+          "cells": [
+            { "id": "triage", "props": { "variant": "triage" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

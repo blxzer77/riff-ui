@@ -1,0 +1,21 @@
+{
+  "slug": "billing-schedule",
+  "name": "Billing Schedule",
+  "category": "Inputs",
+  "sections": [
+    {
+      "id": "phases",
+      "title": "Billing phases",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default & Full phase with discount and minimum",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } },
+            { "id": "full", "props": { "variant": "full" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

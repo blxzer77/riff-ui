@@ -1,0 +1,28 @@
+{
+  "slug": "client-context",
+  "name": "Client Context",
+  "category": "Productivity",
+  "description": "Multi-client workspace with live KPI sparklines, segmented tabs, search, filters, context composer, and interactive timeline.",
+  "sections": [
+    {
+      "id": "workspaces",
+      "title": "Workspace layouts",
+      "rows": [
+        {
+          "id": "wide",
+          "title": "Desktop workspace (Northwind Logistics · 900px)",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "Narrow responsive workspace (Lumen Labs · 640px)",
+          "cells": [
+            { "id": "lumen", "props": { "variant": "lumen" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

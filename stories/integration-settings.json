@@ -1,0 +1,22 @@
+{
+  "slug": "integration-settings",
+  "name": "Integration Settings",
+  "category": "Inputs",
+  "sections": [
+    {
+      "id": "states",
+      "title": "Settings states",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Default, Key & Paused",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } },
+            { "id": "with-key", "props": { "variant": "with-key" } },
+            { "id": "paused", "props": { "variant": "paused" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

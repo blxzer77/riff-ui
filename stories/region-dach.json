@@ -1,0 +1,34 @@
+{
+  "slug": "region-dach",
+  "name": "DACH Region",
+  "category": "Maps",
+  "freeze_ms": 2500,
+  "sections": [
+    {
+      "id": "regions",
+      "title": "Highlighted regions",
+      "rows": [
+        {
+          "id": "main",
+          "title": "DACH & Japan",
+          "cells": [
+            {
+              "id": "dach",
+              "props": {
+                "region": "dach",
+                "showSwitcher": true
+              }
+            },
+            {
+              "id": "jp",
+              "props": {
+                "region": "jp",
+                "showSwitcher": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

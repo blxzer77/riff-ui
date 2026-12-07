@@ -236,6 +236,29 @@ def icons_script():
     return f"window.__RIFF_ICONS__ = {json.dumps(icons)};"
 
 
+def stage_component(slug, component, tmp):
+    """Returns the component path to bundle. Applies minimal temporary shims in
+    `tmp` for verified upstream identifier-shadowing bugs without touching the
+    read-only riff-uiux checkout."""
+    if slug == "client-context":
+        src = component.read_text()
+        if "me: ClientContextSub1 =" in src:
+            # Upstream riff-uiux dist/components/client-context.js renames the
+            # `me` parameter to `ClientContextSub1`, shadowing the module-level
+            # `function ClientContextSub1({ entry, ... })` timeline component.
+            patched = (
+                src.replace("me: ClientContextSub1 =", "me: __riff_me =", 1)
+                .replace("author: ClientContextSub1,", "author: __riff_me,")
+                .replace("person: ClientContextSub1,", "person: __riff_me,")
+                .replace("=== ClientContextSub1.name", "=== __riff_me.name")
+                .replace("_jsx(ClientContextSub1, {})", "_jsx(ClientContextSub13, {})")
+            )
+            dest = tmp / "client-context.patched.js"
+            dest.write_text(patched)
+            return dest
+    return component
+
+
 def bundle(slug, story):
     if not ESBUILD.exists():
         fail(f"no esbuild at {ESBUILD} (riff-uiux's examples/gallery/node_modules)")
@@ -249,6 +272,7 @@ def bundle(slug, story):
     BUILD.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
         tmp = pathlib.Path(tmp)
+        component_path = stage_component(slug, component, tmp)
         (tmp / "entry.jsx").write_text(ENTRY)
         shutil.copy(TOOLS / "gallery.jsx", tmp / "gallery.jsx")
         shutil.copy(adapter, tmp / "adapter.jsx")
@@ -268,7 +292,7 @@ def bundle(slug, story):
                 f"--outfile={out}",
                 "--jsx=automatic",
                 '--define:process.env.NODE_ENV="production"',
-                f"--alias:@riff/component={component}",
+                f"--alias:@riff/component={component_path}",
                 f"--alias:@riff/gallery={tmp / 'gallery.jsx'}",
                 "--log-level=warning",
             ],

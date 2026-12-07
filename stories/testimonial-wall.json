@@ -1,0 +1,38 @@
+{
+  "slug": "testimonial-wall",
+  "name": "Testimonial Wall",
+  "category": "Social proof",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Masonry columns",
+      "rows": [
+        {
+          "id": "three-cols",
+          "title": "3 columns · Ratings & verified badges",
+          "cells": [
+            {
+              "id": "three-col",
+              "props": {
+                "variant": "three-col"
+              }
+            }
+          ]
+        },
+        {
+          "id": "two-cols",
+          "title": "2 columns · Compact height",
+          "cells": [
+            {
+              "id": "two-col",
+              "props": {
+                "variant": "two-col"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

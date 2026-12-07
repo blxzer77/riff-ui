@@ -55,9 +55,12 @@ macro_rules! entry {
 
 pub fn entries() -> Vec<Entry> {
     vec![
+        entry!("agent-gallery", agent_gallery),
         entry!("ai-answer", ai_answer),
+        entry!("app-directory", app_directory),
         entry!("avatar", avatar),
         entry!("badge", badge),
+        entry!("billing-schedule", billing_schedule),
         entry!("breadcrumb", breadcrumb),
         entry!("breakdown-chart", breakdown_chart),
         entry!("button", button),
@@ -66,6 +69,7 @@ pub fn entries() -> Vec<Entry> {
         entry!("chat-composer", chat_composer),
         entry!("checkbox", checkbox),
         entry!("cited-answer", cited_answer),
+        entry!("client-context", client_context),
         entry!("code-block", code_block),
         entry!("color-picker", color_picker),
         entry!("combobox", combobox),
@@ -90,9 +94,11 @@ pub fn entries() -> Vec<Entry> {
         entry!("grid-background", grid_background),
         entry!("hover-card", hover_card),
         entry!("icon-button", icon_button),
+        entry!("integration-settings", integration_settings),
         entry!("kbd", kbd),
         entry!("kpi-board", kpi_board),
         entry!("kpi-chart", kpi_chart),
+        entry!("logo-marquee", logo_marquee),
         entry!("message-actions", message_actions),
         entry!("metrics-dashboard", metrics_dashboard),
         entry!("model-picker", model_picker),
@@ -108,6 +114,7 @@ pub fn entries() -> Vec<Entry> {
         entry!("project-card", project_card),
         entry!("rating", rating),
         entry!("reaction-bar", reaction_bar),
+        entry!("region-dach", region_dach),
         entry!("resizable", resizable),
         entry!("scroll-area", scroll_area),
         entry!("segmented-control", segmented_control),
@@ -122,6 +129,8 @@ pub fn entries() -> Vec<Entry> {
         entry!("stepper-form", stepper_form),
         entry!("switch", switch),
         entry!("tag-input", tag_input),
+        entry!("task-board", task_board),
+        entry!("testimonial-wall", testimonial_wall),
         entry!("text-area", text_area),
         entry!("text-field", text_field),
         entry!("thinking-loader", thinking_loader),
@@ -133,6 +142,7 @@ pub fn entries() -> Vec<Entry> {
         entry!("tree-view", tree_view),
         entry!("trend-chart", trend_chart),
         entry!("usage-meter", usage_meter),
+        entry!("world-map", world_map),
         entry!("writing-assistant", writing_assistant),
     ]
 }

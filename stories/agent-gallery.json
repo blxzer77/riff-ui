@@ -1,0 +1,20 @@
+{
+  "slug": "agent-gallery",
+  "name": "Agent Gallery",
+  "category": "Feature sections",
+  "sections": [
+    {
+      "id": "carousel",
+      "title": "Agent showcase",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Desktop wide gallery",
+          "cells": [
+            { "id": "default", "props": { "variant": "default" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

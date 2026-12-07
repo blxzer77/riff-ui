@@ -1,0 +1,34 @@
+{
+  "slug": "world-map",
+  "name": "World Map",
+  "category": "Maps",
+  "freeze_ms": 2500,
+  "sections": [
+    {
+      "id": "continents",
+      "title": "Highlighted continents",
+      "rows": [
+        {
+          "id": "main",
+          "title": "Europe (with switcher) & North America",
+          "cells": [
+            {
+              "id": "europe",
+              "props": {
+                "continent": "europe",
+                "showSwitcher": true
+              }
+            },
+            {
+              "id": "north-america",
+              "props": {
+                "continent": "north-america",
+                "showSwitcher": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

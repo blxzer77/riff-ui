@@ -1,0 +1,50 @@
+{
+  "slug": "logo-marquee",
+  "name": "Logo Marquee",
+  "category": "Social proof",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "variants",
+      "title": "Marquee layouts",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Single row · Beside labels · Grayscale",
+          "cells": [
+            {
+              "id": "beside-gray",
+              "props": {
+                "variant": "beside-gray"
+              }
+            }
+          ]
+        },
+        {
+          "id": "two-rows",
+          "title": "Two rows · Below labels · Full colour",
+          "cells": [
+            {
+              "id": "two-rows-color",
+              "props": {
+                "variant": "two-rows-color"
+              }
+            }
+          ]
+        },
+        {
+          "id": "marks",
+          "title": "Marks only · Grayscale",
+          "cells": [
+            {
+              "id": "marks-only",
+              "props": {
+                "variant": "marks-only"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
