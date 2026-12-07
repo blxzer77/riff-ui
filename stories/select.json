@@ -1,0 +1,81 @@
+{
+  "slug": "select",
+  "name": "Select",
+  "category": "Inputs",
+  "description": "Single-choice dropdown trigger in TextField's look with sizes, validation, optional descriptions/icons and gliding list highlight",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "sizes-states",
+      "title": "Sizes & trigger states",
+      "rows": [
+        {
+          "id": "sizes",
+          "title": "sizes",
+          "props": {
+            "width": 220,
+            "options": [
+              { "value": "auto", "label": "Auto" },
+              { "value": "opus", "label": "Claude Opus" },
+              { "value": "sonnet", "label": "Claude Sonnet" }
+            ]
+          },
+          "cells": [
+            { "id": "sm", "props": { "size": "sm", "label": "Small (32)", "defaultValue": "auto" } },
+            { "id": "md", "props": { "size": "md", "label": "Medium (36)", "defaultValue": "auto" } },
+            { "id": "lg", "props": { "size": "lg", "label": "Large (40)", "defaultValue": "auto" } }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states & feedback",
+          "props": {
+            "width": 230,
+            "options": [
+              { "value": "auto", "label": "Auto", "icon": "sparkles" },
+              { "value": "global", "label": "Global", "icon": "globe" },
+              { "value": "custom", "label": "Custom", "disabled": true }
+            ]
+          },
+          "cells": [
+            { "id": "placeholder", "props": { "label": "Model", "placeholder": "Choose…" } },
+            { "id": "with-icon", "props": { "label": "Routing", "defaultValue": "global" } },
+            { "id": "hover", "state": "hover", "props": { "label": "Hover", "defaultValue": "auto" } },
+            { "id": "focus", "state": "focus", "props": { "label": "Focus", "defaultValue": "auto" } },
+            { "id": "optional-hint", "props": { "label": "Region", "optional": true, "hint": "Nearest cluster is picked automatically." } },
+            { "id": "error", "props": { "label": "Role", "error": "Select a workspace role." } },
+            { "id": "disabled", "props": { "label": "Plan", "defaultValue": "auto", "disabled": true } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-list",
+      "title": "Open list",
+      "rows": [
+        {
+          "id": "popover",
+          "title": "options with icons & descriptions",
+          "props": {},
+          "cells": [
+            {
+              "id": "open-menu",
+              "props": {
+                "stageWidth": 280,
+                "stageHeight": 230,
+                "label": "Default model",
+                "defaultValue": "auto",
+                "defaultOpen": true,
+                "options": [
+                  { "value": "auto", "label": "Auto", "description": "Picks the best fit", "icon": "sparkles" },
+                  { "value": "global", "label": "Global", "description": "Low-latency edge", "icon": "globe" },
+                  { "value": "locked", "label": "Dedicated", "description": "Requires enterprise", "disabled": true }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "slug": "toggle-group",
+  "name": "Toggle Group",
+  "category": "Inputs",
+  "description": "Single- or multi-select toggle toolbar in Tray and Buttons variants with icon-only tooltips and roving arrow focus",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "variants-sizes",
+      "title": "Variants & sizes",
+      "rows": [
+        {
+          "id": "tray-sizes",
+          "title": "tray sizes",
+          "props": { "variant": "tray" },
+          "cells": [
+            {
+              "id": "sm",
+              "props": {
+                "size": "sm",
+                "defaultValue": ["bold", "italic"],
+                "items": [
+                  { "value": "bold", "icon": "bold", "ariaLabel": "Bold" },
+                  { "value": "italic", "icon": "italic", "ariaLabel": "Italic" },
+                  { "value": "underline", "icon": "underline", "ariaLabel": "Underline" }
+                ]
+              }
+            },
+            {
+              "id": "md",
+              "props": {
+                "size": "md",
+                "defaultValue": ["bold"],
+                "items": [
+                  { "value": "bold", "icon": "bold", "ariaLabel": "Bold" },
+                  { "value": "italic", "icon": "italic", "ariaLabel": "Italic" },
+                  { "value": "underline", "icon": "underline", "ariaLabel": "Underline" }
+                ]
+              }
+            },
+            {
+              "id": "lg",
+              "props": {
+                "size": "lg",
+                "defaultValue": ["code"],
+                "items": [
+                  { "value": "bold", "label": "Bold", "icon": "bold" },
+                  { "value": "code", "label": "Code", "icon": "code" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "buttons-sizes",
+          "title": "buttons variant",
+          "props": { "variant": "buttons" },
+          "cells": [
+            {
+              "id": "buttons-sm",
+              "props": {
+                "size": "sm",
+                "defaultValue": ["grid"],
+                "items": [
+                  { "value": "grid", "label": "Grid", "icon": "layout-grid" },
+                  { "value": "list", "label": "List", "icon": "list" }
+                ]
+              }
+            },
+            {
+              "id": "buttons-md",
+              "props": {
+                "size": "md",
+                "defaultValue": ["sun", "star"],
+                "items": [
+                  { "value": "sun", "label": "Light", "icon": "sun" },
+                  { "value": "moon", "label": "Dark", "icon": "moon" },
+                  { "value": "star", "label": "Starred", "icon": "star" }
+                ]
+              }
+            },
+            {
+              "id": "buttons-lg",
+              "props": {
+                "size": "lg",
+                "defaultValue": ["code"],
+                "items": [
+                  { "value": "search", "label": "Search", "icon": "search" },
+                  { "value": "code", "label": "Code", "icon": "code" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modes-states",
+      "title": "Single vs multiple & disabled states",
+      "rows": [
+        {
+          "id": "modes",
+          "title": "selection & disabled",
+          "props": {},
+          "cells": [
+            {
+              "id": "single-none",
+              "props": {
+                "type": "single",
+                "variant": "tray",
+                "items": [
+                  { "value": "grid", "icon": "layout-grid", "ariaLabel": "Grid" },
+                  { "value": "list", "icon": "list", "ariaLabel": "List" },
+                  { "value": "code", "icon": "code", "ariaLabel": "Code" }
+                ]
+              }
+            },
+            {
+              "id": "single-one",
+              "props": {
+                "type": "single",
+                "variant": "buttons",
+                "defaultValue": "list",
+                "items": [
+                  { "value": "grid", "label": "Grid" },
+                  { "value": "list", "label": "List" },
+                  { "value": "code", "label": "Code" }
+                ]
+              }
+            },
+            {
+              "id": "item-disabled",
+              "props": {
+                "variant": "buttons",
+                "defaultValue": ["bold"],
+                "items": [
+                  { "value": "bold", "label": "Bold" },
+                  { "value": "italic", "label": "Italic", "disabled": true },
+                  { "value": "code", "label": "Code" }
+                ]
+              }
+            },
+            {
+              "id": "group-disabled",
+              "props": {
+                "variant": "tray",
+                "disabled": true,
+                "defaultValue": ["bold"],
+                "items": [
+                  { "value": "bold", "icon": "bold", "ariaLabel": "Bold" },
+                  { "value": "italic", "icon": "italic", "ariaLabel": "Italic" },
+                  { "value": "underline", "icon": "underline", "ariaLabel": "Underline" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

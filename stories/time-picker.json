@@ -1,0 +1,65 @@
+{
+  "slug": "time-picker",
+  "name": "Time Picker",
+  "category": "Inputs",
+  "description": "Editable time-of-day field with flexible parsing, 12h/24h formatting, step intervals and gliding highlight listbox",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "sizes-states",
+      "title": "Sizes & states",
+      "rows": [
+        {
+          "id": "sizes",
+          "title": "sizes",
+          "props": { "width": 200, "hourCycle": 12, "defaultValue": "09:30" },
+          "cells": [
+            { "id": "sm", "props": { "size": "sm", "label": "Small (32)" } },
+            { "id": "md", "props": { "size": "md", "label": "Medium (36)" } },
+            { "id": "lg", "props": { "size": "lg", "label": "Large (40)" } }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "cycles, hover & errors",
+          "props": { "width": 200 },
+          "cells": [
+            { "id": "empty", "props": { "label": "Run at", "hourCycle": 12 } },
+            { "id": "h24", "props": { "label": "24-hour", "hourCycle": 24, "defaultValue": "21:30" } },
+            { "id": "hover", "state": "hover", "props": { "label": "Hover", "hourCycle": 12, "defaultValue": "14:00" } },
+            { "id": "optional-hint", "props": { "label": "Digest", "optional": true, "hourCycle": 12, "hint": "Local timezone." } },
+            { "id": "error", "props": { "label": "Quiet hours", "hourCycle": 12, "defaultValue": "23:45", "error": "Outside allowed window." } },
+            { "id": "disabled", "props": { "label": "Locked", "hourCycle": 12, "defaultValue": "08:00", "disabled": true } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-menu",
+      "title": "Open list",
+      "rows": [
+        {
+          "id": "list",
+          "title": "interval options",
+          "props": { "hourCycle": 12, "locale": "en-US" },
+          "cells": [
+            {
+              "id": "open-times",
+              "props": {
+                "stageWidth": 220,
+                "stageHeight": 290,
+                "width": 200,
+                "label": "Start time",
+                "min": "09:00",
+                "max": "11:00",
+                "step": 30,
+                "defaultValue": "09:30",
+                "open": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

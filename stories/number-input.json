@@ -1,0 +1,56 @@
+{
+  "slug": "number-input",
+  "name": "Number Input",
+  "category": "Inputs",
+  "description": "Numeric field with locale formatting, prefix/unit affixes, min/max clamping, step buttons and keyboard stepping",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "sizes-states",
+      "title": "Sizes & states",
+      "rows": [
+        {
+          "id": "sizes",
+          "title": "sizes",
+          "props": { "width": 220, "defaultValue": 16 },
+          "cells": [
+            { "id": "sm", "props": { "size": "sm", "label": "Small (32)" } },
+            { "id": "md", "props": { "size": "md", "label": "Medium (36)" } },
+            { "id": "lg", "props": { "size": "lg", "label": "Large (40)" } }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states",
+          "props": { "width": 220 },
+          "cells": [
+            { "id": "empty", "props": { "label": "Seats", "placeholder": "0" } },
+            { "id": "hover", "state": "hover", "props": { "label": "Hover", "defaultValue": 8 } },
+            { "id": "focus", "state": "focus", "props": { "label": "Focus", "defaultValue": 12 } },
+            { "id": "at-min", "props": { "label": "At min (1)", "defaultValue": 1, "min": 1, "max": 10 } },
+            { "id": "at-max", "props": { "label": "At max (10)", "defaultValue": 10, "min": 1, "max": 10 } },
+            { "id": "readonly", "props": { "label": "Read only", "defaultValue": 42, "readOnly": true } },
+            { "id": "disabled", "props": { "label": "Disabled", "defaultValue": 5, "disabled": true } },
+            { "id": "error", "props": { "label": "Budget", "defaultValue": 150, "prefix": "$", "error": "Max allowed is $100." } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "affixes-formatting",
+      "title": "Affixes & formatting",
+      "rows": [
+        {
+          "id": "formatting",
+          "title": "prefix, unit & decimals",
+          "props": { "width": 240 },
+          "cells": [
+            { "id": "tokens", "props": { "label": "Max tokens", "defaultValue": 32000, "unit": "tokens", "step": 1000, "hint": "Stops once reached." } },
+            { "id": "currency", "props": { "label": "Budget per run", "optional": true, "prefix": "$", "defaultValue": 25, "decimals": 2 } },
+            { "id": "percent", "props": { "label": "Temperature", "defaultValue": 0.25, "percent": true } }
+          ]
+        }
+      ]
+    }
+  ]
+}

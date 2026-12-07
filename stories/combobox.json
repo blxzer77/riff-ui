@@ -1,0 +1,63 @@
+{
+  "slug": "combobox",
+  "name": "Combobox",
+  "category": "Inputs",
+  "description": "Searchable multi- or single-choice picker with chips, avatars, color dots, grouped listbox, creatable options and keyboard footer",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "fields",
+      "title": "Field variants & chips",
+      "rows": [
+        {
+          "id": "states",
+          "title": "multi, overflow & single",
+          "props": {
+            "width": 300,
+            "options": [
+              { "value": "maya", "label": "Maya Chen", "avatar": true, "group": "Design" },
+              { "value": "sara", "label": "Sara Okafor", "avatar": true, "group": "Engineering" },
+              { "value": "elif", "label": "Elif Yilmaz", "avatar": true, "group": "Product" },
+              { "value": "noah", "label": "Noah Kim", "avatar": true, "group": "Engineering" }
+            ]
+          },
+          "cells": [
+            { "id": "empty", "props": { "label": "Reviewers", "placeholder": "Add reviewers…" } },
+            { "id": "selected", "props": { "label": "Reviewers", "defaultValue": ["maya", "sara"] } },
+            { "id": "overflow", "props": { "label": "Team", "defaultValue": ["maya", "sara", "elif", "noah"], "maxVisibleTags": 2 } },
+            { "id": "single", "props": { "label": "Owner", "multiple": false, "defaultValue": ["sara"] } },
+            { "id": "disabled", "props": { "label": "Locked", "defaultValue": ["maya"], "disabled": true } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-dropdown",
+      "title": "Open list",
+      "rows": [
+        {
+          "id": "grouped-pop",
+          "title": "grouped options, colors & footer",
+          "props": {},
+          "cells": [
+            {
+              "id": "open-labels",
+              "props": {
+                "stageWidth": 360,
+                "stageHeight": 300,
+                "label": "Labels",
+                "defaultValue": ["bug"],
+                "defaultOpen": true,
+                "options": [
+                  { "value": "bug", "label": "Bug", "hint": "Needs fix", "color": "#f04438", "group": "Status" },
+                  { "value": "feature", "label": "Feature", "hint": "New scope", "color": "#4fb0fe", "group": "Status" },
+                  { "value": "docs", "label": "Docs", "hint": "Guides & API", "color": "#8f8f8f", "group": "Area" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "color-picker",
+  "name": "Color Picker",
+  "category": "Inputs",
+  "description": "Swatch trigger opening an HSVA color card with SV area, hue & opacity sliders, hex input and named presets",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "triggers",
+      "title": "Trigger buttons",
+      "rows": [
+        {
+          "id": "variants",
+          "title": "sizes, bare & alpha",
+          "props": {},
+          "cells": [
+            { "id": "sm", "props": { "size": "sm", "defaultValue": "#0190fe" } },
+            { "id": "md", "props": { "size": "md", "defaultValue": "#13b3a0" } },
+            { "id": "bare", "props": { "size": "md", "showValue": false, "defaultValue": "#a651f0" } },
+            { "id": "alpha", "props": { "size": "md", "alpha": true, "defaultValue": "#0190fecc" } },
+            { "id": "hover", "state": "hover", "props": { "size": "md", "defaultValue": "#e8b000" } },
+            { "id": "focus", "state": "focus", "props": { "size": "md", "defaultValue": "#f04438" } },
+            { "id": "disabled", "props": { "size": "md", "defaultValue": "#8f8f8f", "disabled": true } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "panels",
+      "title": "Color card & standalone panel",
+      "rows": [
+        {
+          "id": "panel-cards",
+          "title": "popover & inline ColorPickerPanel",
+          "props": {
+            "presets": [
+              { "value": "#0190fe", "label": "Blue" },
+              { "value": "#13b3a0", "label": "Teal" },
+              { "value": "#e8b000", "label": "Amber" },
+              { "value": "#a651f0", "label": "Purple" },
+              { "value": "#f04438", "label": "Red" }
+            ]
+          },
+          "cells": [
+            {
+              "id": "open-pop",
+              "props": {
+                "stageWidth": 280,
+                "stageHeight": 360,
+                "defaultValue": "#0190fe",
+                "alpha": true,
+                "defaultOpen": true
+              }
+            },
+            {
+              "id": "panel-only",
+              "props": {
+                "variant": "panel",
+                "width": 236,
+                "defaultValue": "#13b3a0",
+                "alpha": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

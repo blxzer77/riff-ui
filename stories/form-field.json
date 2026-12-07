@@ -1,0 +1,39 @@
+{
+  "slug": "form-field",
+  "name": "Form Field",
+  "category": "Inputs",
+  "description": "Consistent label (with quiet * or Optional tag), hint or error message slot, and right-aligned counter framing any arbitrary control",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "anatomy",
+      "title": "Labels, messages & states",
+      "rows": [
+        {
+          "id": "labels",
+          "title": "header variants",
+          "props": { "width": 250 },
+          "cells": [
+            { "id": "default", "props": { "label": "Workspace name", "placeholder": "Acme Design" } },
+            { "id": "required", "props": { "label": "Agent name", "required": true, "placeholder": "reviewer-v2" } },
+            { "id": "optional", "props": { "label": "Webhook URL", "optional": true, "placeholder": "https://example.com" } },
+            { "id": "counter-only", "props": { "label": "Short bio", "defaultValue": "Building tools", "counter": "14/40" } }
+          ]
+        },
+        {
+          "id": "feedback",
+          "title": "hints, errors & disabled",
+          "props": { "width": 250 },
+          "cells": [
+            { "id": "hint", "props": { "label": "Budget per run", "defaultValue": "40", "hint": "In US dollars – stops once spent." } },
+            { "id": "hint-counter", "props": { "label": "Description", "defaultValue": "Core runtime", "hint": "Visible to workspace members.", "counter": "12/80" } },
+            { "id": "error", "props": { "label": "Budget per run", "defaultValue": "140", "error": "Your plan allows up to $100 per run." } },
+            { "id": "error-counter", "props": { "label": "Handle", "defaultValue": "Bad Handle!", "error": "Lowercase letters and dashes only.", "counter": "11/10" } },
+            { "id": "invalid-bare", "props": { "label": "Invalid without text", "defaultValue": "???", "invalid": true, "hint": "Keeps hint when error is bare boolean." } },
+            { "id": "disabled", "props": { "label": "Region", "required": true, "defaultValue": "eu-central-1", "hint": "Locked for this project.", "disabled": true } }
+          ]
+        }
+      ]
+    }
+  ]
+}

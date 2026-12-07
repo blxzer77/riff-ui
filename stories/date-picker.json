@@ -1,0 +1,64 @@
+{
+  "slug": "date-picker",
+  "name": "Date Picker",
+  "category": "Inputs",
+  "description": "Single-day picker in TextField's look opening a 6-week month card with today dot, disabled bounds and keyboard grid navigation",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "sizes-states",
+      "title": "Sizes & trigger states",
+      "rows": [
+        {
+          "id": "sizes",
+          "title": "sizes",
+          "props": { "width": 220, "today": "2026-11-25", "defaultValue": "2026-11-12" },
+          "cells": [
+            { "id": "sm", "props": { "size": "sm", "label": "Small (32)" } },
+            { "id": "md", "props": { "size": "md", "label": "Medium (36)" } },
+            { "id": "lg", "props": { "size": "lg", "label": "Large (40)" } }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states & feedback",
+          "props": { "width": 220, "today": "2026-11-25" },
+          "cells": [
+            { "id": "empty", "props": { "label": "Launch date" } },
+            { "id": "hover", "state": "hover", "props": { "label": "Hover", "defaultValue": "2026-11-18" } },
+            { "id": "focus", "state": "focus", "props": { "label": "Focus", "defaultValue": "2026-11-18" } },
+            { "id": "optional-hint", "props": { "label": "Expires", "optional": true, "hint": "Defaults to 30 days." } },
+            { "id": "error", "props": { "label": "Deadline", "error": "Pick a future date." } },
+            { "id": "disabled", "props": { "label": "Archived on", "defaultValue": "2026-11-01", "disabled": true } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-calendar",
+      "title": "Open calendar",
+      "rows": [
+        {
+          "id": "open-pop",
+          "title": "month card with bounds",
+          "props": { "today": "2026-11-25", "locale": "en-US", "weekStartsOn": 0 },
+          "cells": [
+            {
+              "id": "open-card",
+              "props": {
+                "stageWidth": 280,
+                "stageHeight": 340,
+                "width": 220,
+                "label": "First run",
+                "defaultValue": "2026-11-27",
+                "min": "2026-11-05",
+                "max": "2026-11-28",
+                "defaultOpen": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -39,14 +39,14 @@
 - gpui-base 有 `tooltip`、`popover`、`hover_card`、`dialog`、`positioner`。
 - 阶段 2 的 7 个组件（`tooltip` 含 `overlay`/`icon_button`/`button` 联动、`popover`、`hover-card`、`dropdown-menu` 含共享 `menu` 引擎、`context-menu`、`dialog` 含 `AlertDialog`、`command-menu`）已全部完成；下一阶段进入阶段 3（表单）。
 
-### 阶段 3：表单（约 20 个）
+### 阶段 3：表单（20 个，已完成）
 
 共用输入框的外观、焦点环、错误状态和 `form-field` 的标签与说明文字。
 
-`text-field`、`text-area`、`form-field`、`checkbox`、`switch`、`segmented-control`、`toggle-group`、`select`、`combobox`、`number-input`、`otp-input`、`tag-input`、`rating`、`date-picker`、`date-range-picker`、`time-picker`、`color-picker`、`dropzone`、`filter-menu`、`stepper-form`
+~~`text-field`~~（已完成）、~~`text-area`~~（已完成）、~~`form-field`~~（已完成）、~~`checkbox`~~（已完成）、~~`switch`~~（已完成）、~~`segmented-control`~~（已完成）、~~`toggle-group`~~（已完成）、~~`select`~~（已完成）、~~`combobox`~~（已完成）、~~`number-input`~~（已完成）、~~`otp-input`~~（已完成）、~~`tag-input`~~（已完成）、~~`rating`~~（已完成）、~~`date-picker`~~（已完成）、~~`date-range-picker`~~（已完成）、~~`time-picker`~~（已完成）、~~`color-picker`~~（已完成）、~~`dropzone`~~（已完成）、~~`filter-menu`~~（已完成）、~~`stepper-form`~~（已完成）
 
 - gpui-base 有 `input`、`checkbox`、`switch`、`select`、`combobox`、`number_input`、`otp_input`、`toggle_group`、`date_picker`、`time_field`、`color_picker`。
-- `select`、`combobox`、`filter-menu` 依赖阶段 2 的浮层。
+- 阶段 3 的 20 个表单组件已全部完成（含共享公历模块 `civil`）；下一阶段进入阶段 4（导航与数据展示）。
 
 ### 阶段 4：导航与数据展示
 

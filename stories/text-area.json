@@ -1,0 +1,73 @@
+{
+  "slug": "text-area",
+  "name": "Text Area",
+  "category": "Inputs",
+  "description": "Multi-line text area with auto-grow between minRows and maxRows, corner expand button, character counter and Cmd/Ctrl+Enter submit shortcut",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States & row sizing",
+      "rows": [
+        {
+          "id": "states",
+          "title": "states",
+          "props": { "width": 230 },
+          "cells": [
+            { "id": "resting", "props": { "label": "Resting", "placeholder": "Write context..." } },
+            { "id": "hover", "state": "hover", "props": { "label": "Hover", "defaultValue": "Hovered notes" } },
+            { "id": "focus", "state": "focus", "props": { "label": "Focus", "defaultValue": "Focused notes" } },
+            { "id": "readonly", "props": { "label": "Read only", "defaultValue": "Locked text\nCannot edit", "readOnly": true } },
+            { "id": "disabled", "props": { "label": "Disabled", "placeholder": "Unavailable", "disabled": true } },
+            { "id": "invalid-bare", "props": { "label": "Invalid", "defaultValue": "Wrong", "invalid": true, "hint": "Keeps hint when invalid={true}." } },
+            { "id": "invalid-focus", "state": "focus", "props": { "label": "Invalid focus", "defaultValue": "Too short", "error": "Enter at least 20 characters." } }
+          ]
+        },
+        {
+          "id": "rows",
+          "title": "row growth",
+          "props": { "width": 240 },
+          "cells": [
+            { "id": "min-2", "props": { "label": "Two rows", "minRows": 2, "placeholder": "Short note..." } },
+            { "id": "auto-grow", "props": { "label": "Auto-growing", "minRows": 2, "maxRows": 5, "defaultValue": "Line one\nLine two\nLine three\nLine four" } },
+            { "id": "capped", "props": { "label": "Capped at 3", "minRows": 2, "maxRows": 3, "defaultValue": "First line\nSecond line\nThird line\nFourth line" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Labels, hints & counters",
+      "rows": [
+        {
+          "id": "messages",
+          "title": "feedback",
+          "props": { "width": 250 },
+          "cells": [
+            { "id": "optional-hint", "props": { "label": "Release notes", "optional": true, "placeholder": "Optional summary...", "hint": "Included in the weekly digest." } },
+            { "id": "error", "props": { "label": "Prompt", "defaultValue": "Too short", "error": "Instructions need at least 20 chars." } },
+            { "id": "counter", "props": { "label": "Bio", "defaultValue": "Building agent tools.", "maxLength": 200, "counter": true } },
+            { "id": "counter-full", "props": { "label": "Exact limit", "defaultValue": "0123456789", "maxLength": 10, "counter": true } },
+            { "id": "counter-over", "props": { "label": "Over limit", "defaultValue": "Too many chars here", "maxLength": 10, "counter": true, "hint": "Must be at most 10 characters." } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expandable",
+      "title": "Expandable & monospace",
+      "rows": [
+        {
+          "id": "expand",
+          "title": "expandable",
+          "props": { "width": 250 },
+          "cells": [
+            { "id": "collapsed", "props": { "label": "System prompt", "expandable": true, "minRows": 3, "defaultValue": "Always answer concisely." } },
+            { "id": "expanded", "props": { "label": "Expanded (6 rows)", "expandable": true, "expandedRows": 6, "expanded": true, "defaultValue": "Step 1: inspect files\nStep 2: apply edits\nStep 3: run checks" } },
+            { "id": "monospace", "props": { "label": "JSON config", "monospace": true, "expandable": true, "minRows": 3, "defaultValue": "{\n  \"strict\": true\n}" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

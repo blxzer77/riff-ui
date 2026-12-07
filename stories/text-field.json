@@ -1,0 +1,106 @@
+{
+  "slug": "text-field",
+  "name": "Text Field",
+  "category": "Inputs",
+  "description": "Single-line input with label, Optional tag, hint or error message, character counter, prefix/suffix, and clear, reveal and copy buttons",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "sizes-states",
+      "title": "Sizes & states",
+      "rows": [
+        {
+          "id": "sizes",
+          "title": "sizes",
+          "props": { "width": 240, "placeholder": "Workspace name" },
+          "cells": [
+            { "id": "sm", "props": { "size": "sm", "label": "Small (32)" } },
+            { "id": "md", "props": { "size": "md", "label": "Medium (36)" } },
+            { "id": "lg", "props": { "size": "lg", "label": "Large (40)" } }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "states",
+          "props": { "width": 220 },
+          "cells": [
+            { "id": "resting", "props": { "label": "Resting", "placeholder": "Enter text..." } },
+            { "id": "hover", "state": "hover", "props": { "label": "Hover", "defaultValue": "Hovered field" } },
+            { "id": "focus", "state": "focus", "props": { "label": "Focus", "defaultValue": "Focused field" } },
+            { "id": "readonly", "props": { "label": "Read only", "defaultValue": "Immutable value", "readOnly": true } },
+            { "id": "disabled", "props": { "label": "Disabled", "placeholder": "Unavailable", "disabled": true } },
+            { "id": "disabled-value", "props": { "label": "Disabled value", "defaultValue": "Locked entry", "disabled": true } },
+            { "id": "invalid-bare", "props": { "label": "Invalid", "defaultValue": "bad value", "invalid": true, "hint": "Still keeps hint when invalid={true}" } },
+            { "id": "invalid-focus", "state": "focus", "props": { "label": "Invalid focus", "defaultValue": "wrong@", "error": "Enter a valid email address." } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "messages",
+      "title": "Labels, hints, errors & counters",
+      "rows": [
+        {
+          "id": "feedback",
+          "title": "feedback",
+          "props": { "width": 260 },
+          "cells": [
+            { "id": "hint", "props": { "label": "Workspace URL", "placeholder": "my-team", "hint": "Lowercase letters, numbers and dashes." } },
+            { "id": "optional", "props": { "label": "Display name", "optional": true, "placeholder": "How teammates see you" } },
+            { "id": "error", "props": { "label": "Slug", "defaultValue": "Bad Slug!", "error": "Only lowercase letters, numbers and dashes." } },
+            { "id": "counter", "props": { "label": "Title", "defaultValue": "Quarterly review", "maxLength": 40, "counter": true } },
+            { "id": "counter-full", "props": { "label": "Tag", "defaultValue": "0123456789", "maxLength": 10, "counter": true } },
+            { "id": "counter-over", "props": { "label": "Over limit", "defaultValue": "Too many chars", "maxLength": 10, "counter": true, "hint": "Must be at most 10 characters." } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "addons",
+      "title": "Prefix, suffix & actions",
+      "rows": [
+        {
+          "id": "affixes",
+          "title": "affixes",
+          "props": { "width": 250 },
+          "cells": [
+            { "id": "prefix-text", "props": { "label": "Subdomain", "prefix": "acme.app/", "defaultValue": "design-ops" } },
+            { "id": "prefix-icon", "props": { "label": "Search", "prefixIcon": "search", "placeholder": "Search commands..." } },
+            { "id": "suffix-text", "props": { "label": "Domain", "defaultValue": "portal", "suffix": ".acme.app" } },
+            { "id": "prefix-suffix", "props": { "label": "Budget", "prefixIcon": "globe", "defaultValue": "420.00", "suffix": "USD" } }
+          ]
+        },
+        {
+          "id": "buttons",
+          "title": "actions",
+          "props": { "width": 250 },
+          "cells": [
+            { "id": "clearable", "props": { "label": "Filter", "clearable": true, "defaultValue": "active agents" } },
+            { "id": "password", "props": { "label": "Password", "type": "password", "defaultValue": "hunter2" } },
+            { "id": "password-revealed", "props": { "label": "Revealed", "type": "password", "defaultValue": "hunter2", "revealed": true } },
+            { "id": "copyable", "props": { "label": "API key", "readOnly": true, "copyable": true, "defaultValue": "rk_live_98a7b6c5" } },
+            { "id": "copyable-empty", "props": { "label": "Empty key", "copyable": true, "placeholder": "None generated" } },
+            { "id": "copyable-copied", "props": { "label": "Copied", "readOnly": true, "copyable": true, "defaultValue": "rk_live_98a7b6c5", "copied": true } },
+            { "id": "all-actions", "props": { "label": "Secret token", "clearable": true, "type": "password", "copyable": true, "defaultValue": "tok_xyz123" } },
+            { "id": "monospace", "props": { "label": "Monospace", "monospace": true, "copyable": true, "readOnly": true, "defaultValue": "8f2b1c4d" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Narrow width & overflow",
+      "rows": [
+        {
+          "id": "narrow",
+          "title": "narrow",
+          "props": { "width": 220 },
+          "cells": [
+            { "id": "long-prefix", "props": { "label": "Path", "prefix": "https://internal.example.com/v2/workspaces/", "defaultValue": "core" } },
+            { "id": "wrapping", "props": { "label": "A very long field label that wraps across two lines", "defaultValue": "alpha", "maxLength": 32, "counter": true, "hint": "Long helper copy with an_unbreakable_identifier_token that wraps cleanly." } }
+          ]
+        }
+      ]
+    }
+  ]
+}

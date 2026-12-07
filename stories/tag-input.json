@@ -1,0 +1,38 @@
+{
+  "slug": "tag-input",
+  "name": "Tag Input",
+  "category": "Inputs",
+  "description": "Multi-value chip input with avatar initials, max counter, duplicate flash, validation and backspace editing",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states-features",
+      "title": "States & variants",
+      "rows": [
+        {
+          "id": "states",
+          "title": "basic & states",
+          "props": { "width": 280 },
+          "cells": [
+            { "id": "empty", "props": { "label": "Keywords", "placeholder": "Add keyword..." } },
+            { "id": "tags", "props": { "label": "Labels", "defaultValue": ["bug", "rust", "ui"] } },
+            { "id": "hover", "state": "hover", "props": { "label": "Hover", "defaultValue": ["alpha", "beta"] } },
+            { "id": "focus", "state": "focus", "props": { "label": "Focus", "defaultValue": ["gpui"] } },
+            { "id": "disabled", "props": { "label": "Disabled", "defaultValue": ["locked", "read-only"], "disabled": true } }
+          ]
+        },
+        {
+          "id": "addons",
+          "title": "avatars, limits & errors",
+          "props": { "width": 280 },
+          "cells": [
+            { "id": "avatars", "props": { "label": "Invite people", "avatar": true, "defaultValue": ["maya@acme.co", "alex@acme.co"], "max": 10 } },
+            { "id": "full-count", "props": { "label": "Topics", "defaultValue": ["agents", "evals", "ui"], "max": 3, "hint": "Up to 3 topics." } },
+            { "id": "optional-hint", "props": { "label": "Stop words", "optional": true, "defaultValue": ["draft"], "hint": "Comma or Enter to add." } },
+            { "id": "error", "props": { "label": "Domains", "defaultValue": ["acme.com"], "error": "Add at least two verified domains." } }
+          ]
+        }
+      ]
+    }
+  ]
+}

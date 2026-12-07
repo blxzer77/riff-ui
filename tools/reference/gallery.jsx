@@ -32,9 +32,13 @@ function Cell({ state, children }) {
   );
 }
 
-const PSEUDO = { hover: ":hover", active: ":active", focus: ":focus-visible" };
+const PSEUDO = {
+  hover: [":hover"],
+  active: [":active"],
+  focus: [":focus-visible", ":focus-within"],
+};
 
-/** Copies every style rule that uses :hover, :active or :focus-visible with
+/** Copies every style rule that uses :hover, :active or :focus-visible/:focus-within with
  *  the pseudo-class swapped for an attribute, so `data-force-hover` shows
  *  exactly what hovering would. Generic: no component-specific selectors. */
 function forceStates() {
@@ -47,10 +51,13 @@ function forceStates() {
         const at = rule.cssText.slice(0, rule.cssText.indexOf("{")).trim();
         visit(rule.cssRules, (text) => wrap(`${at} { ${text} }`));
       } else if (rule.selectorText) {
-        for (const [state, pseudo] of Object.entries(PSEUDO)) {
-          if (!rule.selectorText.includes(pseudo)) continue;
+        for (const [state, pseudos] of Object.entries(PSEUDO)) {
+          if (!pseudos.some((pseudo) => rule.selectorText.includes(pseudo))) continue;
           found.add(state);
-          const selector = rule.selectorText.split(pseudo).join(`[data-force-${state}]`);
+          let selector = rule.selectorText;
+          for (const pseudo of pseudos) {
+            selector = selector.split(pseudo).join(`[data-force-${state}]`);
+          }
           const body = rule.cssText.slice(rule.cssText.indexOf("{"));
           extra.push(wrap(`${selector} ${body}`));
         }

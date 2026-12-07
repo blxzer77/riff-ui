@@ -1,0 +1,56 @@
+{
+  "slug": "rating",
+  "name": "Rating",
+  "category": "Inputs",
+  "description": "Star ratings (with hover preview, read-only half stars and customizable max) and Thumbs up/down feedback",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "stars",
+      "title": "Stars",
+      "rows": [
+        {
+          "id": "sizes-states",
+          "title": "sizes & states",
+          "props": {},
+          "cells": [
+            { "id": "sm", "props": { "size": "sm", "defaultValue": 3 } },
+            { "id": "md", "props": { "size": "md", "defaultValue": 4 } },
+            { "id": "lg", "props": { "size": "lg", "defaultValue": 5 } },
+            { "id": "empty", "props": {} },
+            { "id": "disabled", "props": { "defaultValue": 3, "disabled": true } }
+          ]
+        },
+        {
+          "id": "readonly",
+          "title": "read-only & halves",
+          "props": { "readOnly": true },
+          "cells": [
+            { "id": "ro-sm", "props": { "size": "sm", "value": 4.5 } },
+            { "id": "ro-md", "props": { "size": "md", "value": 3.5 } },
+            { "id": "ro-lg", "props": { "size": "lg", "value": 2.5 } },
+            { "id": "ro-empty", "props": { "value": 0 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thumbs",
+      "title": "Thumbs",
+      "rows": [
+        {
+          "id": "thumbs-variants",
+          "title": "sizes & states",
+          "props": { "variant": "thumbs" },
+          "cells": [
+            { "id": "sm-idle", "props": { "size": "sm" } },
+            { "id": "md-up", "props": { "size": "md", "defaultValue": "up" } },
+            { "id": "lg-down", "props": { "size": "lg", "defaultValue": "down" } },
+            { "id": "ro-up", "props": { "readOnly": true, "value": "up" } },
+            { "id": "disabled", "props": { "defaultValue": "up", "disabled": true } }
+          ]
+        }
+      ]
+    }
+  ]
+}

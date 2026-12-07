@@ -212,6 +212,11 @@ impl Props {
         }
     }
 
+    /// Reads a JSON object as nested [`Props`].
+    pub fn object(&self, key: &str) -> Option<Props> {
+        self.0.get(key)?.as_object().cloned().map(Props)
+    }
+
     /// Reads an array of JSON objects as nested [`Props`].
     pub fn objects(&self, key: &str) -> Option<Vec<Props>> {
         match self.0.get(key)? {

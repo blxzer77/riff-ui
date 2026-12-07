@@ -1,0 +1,197 @@
+{
+  "slug": "segmented-control",
+  "name": "Segmented Control",
+  "category": "Inputs",
+  "description": "Tray and Underline segmented controls in three sizes with gliding pill indicator, icons, counts, badges and full-width equal columns",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "variants-sizes",
+      "title": "Variants & sizes",
+      "rows": [
+        {
+          "id": "sizes",
+          "title": "sizes (tray)",
+          "props": {},
+          "cells": [
+            {
+              "id": "sm",
+              "props": {
+                "size": "sm",
+                "defaultValue": "day",
+                "options": [
+                  { "value": "day", "label": "Day" },
+                  { "value": "week", "label": "Week" },
+                  { "value": "month", "label": "Month" }
+                ]
+              }
+            },
+            {
+              "id": "md",
+              "props": {
+                "size": "md",
+                "defaultValue": "day",
+                "options": [
+                  { "value": "day", "label": "Day" },
+                  { "value": "week", "label": "Week" },
+                  { "value": "month", "label": "Month" }
+                ]
+              }
+            },
+            {
+              "id": "lg",
+              "props": {
+                "size": "lg",
+                "defaultValue": "day",
+                "options": [
+                  { "value": "day", "label": "Day" },
+                  { "value": "week", "label": "Week" },
+                  { "value": "month", "label": "Month" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "underline",
+          "title": "underline",
+          "props": { "variant": "underline" },
+          "cells": [
+            {
+              "id": "underline-sm",
+              "props": {
+                "size": "sm",
+                "defaultValue": "overview",
+                "options": [
+                  { "value": "overview", "label": "Overview" },
+                  { "value": "logs", "label": "Logs", "count": 12 },
+                  { "value": "settings", "label": "Settings" }
+                ]
+              }
+            },
+            {
+              "id": "underline-md",
+              "props": {
+                "size": "md",
+                "defaultValue": "logs",
+                "options": [
+                  { "value": "overview", "label": "Overview" },
+                  { "value": "logs", "label": "Logs", "count": 12 },
+                  { "value": "settings", "label": "Settings" }
+                ]
+              }
+            },
+            {
+              "id": "underline-lg",
+              "props": {
+                "size": "lg",
+                "defaultValue": "overview",
+                "options": [
+                  { "value": "overview", "label": "Overview" },
+                  { "value": "logs", "label": "Logs" },
+                  { "value": "billing", "label": "Billing", "badge": "Pro" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content-states",
+      "title": "Icons, badges, full width & disabled",
+      "rows": [
+        {
+          "id": "addons",
+          "title": "rich options",
+          "props": {},
+          "cells": [
+            {
+              "id": "icons",
+              "props": {
+                "defaultValue": "grid",
+                "options": [
+                  { "value": "grid", "label": "Grid", "icon": "layout-grid" },
+                  { "value": "list", "label": "List", "icon": "list" },
+                  { "value": "code", "label": "Code", "icon": "code" }
+                ]
+              }
+            },
+            {
+              "id": "icon-only",
+              "props": {
+                "defaultValue": "sun",
+                "options": [
+                  { "value": "sun", "icon": "sun", "ariaLabel": "Light" },
+                  { "value": "moon", "icon": "moon", "ariaLabel": "Dark" }
+                ]
+              }
+            },
+            {
+              "id": "counts-badges",
+              "props": {
+                "defaultValue": "yearly",
+                "options": [
+                  { "value": "monthly", "label": "Monthly" },
+                  { "value": "yearly", "label": "Yearly", "badge": "Save 20%" }
+                ]
+              }
+            },
+            {
+              "id": "with-count",
+              "props": {
+                "defaultValue": "open",
+                "options": [
+                  { "value": "open", "label": "Open", "count": 8 },
+                  { "value": "closed", "label": "Closed", "count": 24 }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "states",
+          "title": "layout & disabled",
+          "props": {},
+          "cells": [
+            {
+              "id": "full-width",
+              "props": {
+                "width": 320,
+                "fullWidth": true,
+                "defaultValue": "team",
+                "options": [
+                  { "value": "personal", "label": "Personal" },
+                  { "value": "team", "label": "Team" },
+                  { "value": "org", "label": "Enterprise" }
+                ]
+              }
+            },
+            {
+              "id": "option-disabled",
+              "props": {
+                "defaultValue": "fast",
+                "options": [
+                  { "value": "fast", "label": "Fast" },
+                  { "value": "balanced", "label": "Balanced" },
+                  { "value": "max", "label": "Max", "disabled": true }
+                ]
+              }
+            },
+            {
+              "id": "disabled",
+              "props": {
+                "disabled": true,
+                "defaultValue": "a",
+                "options": [
+                  { "value": "a", "label": "Alpha" },
+                  { "value": "b", "label": "Beta" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

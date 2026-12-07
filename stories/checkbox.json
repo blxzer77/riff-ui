@@ -1,0 +1,58 @@
+{
+  "slug": "checkbox",
+  "name": "Checkbox",
+  "category": "Inputs",
+  "description": "16px checkbox with checked tick, indeterminate dash, optional description, inline error and selectable Card variant",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Plain states",
+      "rows": [
+        {
+          "id": "plain",
+          "title": "states",
+          "props": { "width": 200 },
+          "cells": [
+            { "id": "unchecked", "props": { "label": "Email digest" } },
+            { "id": "checked", "props": { "label": "Checked", "defaultChecked": true } },
+            { "id": "indeterminate", "props": { "label": "Select all", "indeterminate": true } },
+            { "id": "hover", "state": "hover", "props": { "label": "Hovered box" } },
+            { "id": "active", "state": "active", "props": { "label": "Pressed" } },
+            { "id": "focus", "state": "focus", "props": { "label": "Keyboard focus", "defaultChecked": true } },
+            { "id": "disabled", "props": { "label": "Disabled", "disabled": true } },
+            { "id": "disabled-checked", "props": { "label": "Locked on", "defaultChecked": true, "disabled": true } }
+          ]
+        },
+        {
+          "id": "details",
+          "title": "description & validation",
+          "props": { "width": 240 },
+          "cells": [
+            { "id": "desc", "props": { "label": "Auto-approve safe tools", "description": "Read-only commands run without prompting.", "defaultChecked": true } },
+            { "id": "invalid-bare", "props": { "label": "Invalid unchecked", "invalid": true } },
+            { "id": "error", "props": { "label": "Terms of service", "description": "Required before creating a workspace.", "error": "Accept the terms to continue." } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "title": "Card variant",
+      "rows": [
+        {
+          "id": "cards",
+          "title": "cards",
+          "props": { "variant": "card", "width": 240 },
+          "cells": [
+            { "id": "card-off", "props": { "label": "Sandbox mode", "description": "Run scripts in an isolated container." } },
+            { "id": "card-hover", "state": "hover", "props": { "label": "Hover card", "description": "Soft shadow lifts the row." } },
+            { "id": "card-on", "props": { "label": "Strict checks", "description": "Run clippy and fmt before delivery.", "defaultChecked": true } },
+            { "id": "card-error", "props": { "label": "Audit logging", "description": "Stream events to SIEM.", "error": "Select a retention policy." } },
+            { "id": "card-disabled", "props": { "label": "Managed default", "description": "Controlled by org policy.", "defaultChecked": true, "disabled": true } }
+          ]
+        }
+      ]
+    }
+  ]
+}

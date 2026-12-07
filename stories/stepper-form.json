@@ -1,0 +1,169 @@
+{
+  "slug": "stepper-form",
+  "name": "StepperForm",
+  "category": "Inputs",
+  "description": "Multi-step onboarding and setup wizard tray with numbered step bar, prefixed text fields, email chips, plan choice cards, review summary and completion state",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Wizard steps & completion",
+      "rows": [
+        {
+          "id": "wizard",
+          "title": "fields, tags, choices, review & done",
+          "props": {
+            "width": 480,
+            "submitLabel": "Create workspace",
+            "steps": [
+              {
+                "id": "workspace",
+                "title": "Workspace",
+                "heading": "Name your workspace",
+                "description": "This is where your team's projects live.",
+                "body": {
+                  "kind": "fields",
+                  "fields": [
+                    {
+                      "name": "name",
+                      "label": "Workspace name",
+                      "placeholder": "Northwind Studio",
+                      "value": "Northwind Studio"
+                    },
+                    {
+                      "name": "slug",
+                      "label": "Workspace URL",
+                      "prefix": "affect.app/",
+                      "placeholder": "acme",
+                      "value": "northwind-studio",
+                      "hint": "Lowercase letters, numbers and dashes"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "team",
+                "title": "Team",
+                "heading": "Invite your teammates",
+                "description": "They'll get an email with a link to join.",
+                "body": {
+                  "kind": "fields",
+                  "fields": [
+                    {
+                      "name": "invites",
+                      "label": "Email addresses",
+                      "optional": true,
+                      "hint": "Press Enter or comma to add",
+                      "tags": ["maya@northwind.studio", "leo@northwind.studio"],
+                      "placeholder": "name@company.com"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "plan",
+                "title": "Plan",
+                "heading": "Pick a plan",
+                "description": "Every plan starts with a 14-day trial.",
+                "body": {
+                  "kind": "choices",
+                  "label": "Plan",
+                  "selected": "pro",
+                  "options": [
+                    {
+                      "value": "free",
+                      "title": "Free",
+                      "aside": "$0",
+                      "description": "Up to 3 members and 5 projects"
+                    },
+                    {
+                      "value": "pro",
+                      "title": "Pro",
+                      "aside": "$12 / seat",
+                      "badge": "Popular",
+                      "description": "Unlimited projects and history"
+                    },
+                    {
+                      "value": "business",
+                      "title": "Business",
+                      "aside": "$24 / seat",
+                      "description": "SSO, audit log and priority support"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "review",
+                "title": "Review",
+                "heading": "Review and create",
+                "description": "Everything can be changed later in settings.",
+                "body": {
+                  "kind": "review",
+                  "rows": [
+                    { "label": "Workspace", "value": "Northwind Studio", "step": 0 },
+                    { "label": "Teammates", "value": "2 invites", "step": 1 },
+                    { "label": "Plan", "value": "Pro · $12 / seat", "step": 2 }
+                  ]
+                }
+              }
+            ]
+          },
+          "cells": [
+            { "id": "step-fields", "props": { "initialStep": 0 } },
+            { "id": "step-tags", "props": { "initialStep": 1 } },
+            { "id": "step-choices", "props": { "initialStep": 2 } },
+            { "id": "step-review", "props": { "initialStep": 3 } },
+            {
+              "id": "step-error",
+              "props": {
+                "initialStep": 0,
+                "steps": [
+                  {
+                    "id": "workspace",
+                    "title": "Workspace",
+                    "heading": "Name your workspace",
+                    "description": "This is where your team's projects live.",
+                    "body": {
+                      "kind": "fields",
+                      "fields": [
+                        {
+                          "name": "name",
+                          "label": "Workspace name",
+                          "placeholder": "Northwind Studio",
+                          "value": "N",
+                          "error": "Give your workspace a name"
+                        },
+                        {
+                          "name": "slug",
+                          "label": "Workspace URL",
+                          "prefix": "affect.app/",
+                          "placeholder": "acme",
+                          "value": "",
+                          "error": "Use at least 3 characters"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "review",
+                    "title": "Review",
+                    "heading": "Review and create",
+                    "body": { "kind": "review", "rows": [] }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "completed",
+              "props": {
+                "completed": true,
+                "successTitle": "Northwind Studio is ready",
+                "successDescription": "2 invites are on the way. Your trial runs for 14 days."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

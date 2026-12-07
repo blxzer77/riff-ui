@@ -1,0 +1,68 @@
+{
+  "slug": "date-range-picker",
+  "name": "Date Range Picker",
+  "category": "Inputs",
+  "description": "Presets sidebar, dual-month range calendar with hover preview and comparison period toggles",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "triggers",
+      "title": "Trigger states",
+      "rows": [
+        {
+          "id": "closed",
+          "title": "closed & compare variants",
+          "props": { "today": "2026-11-25" },
+          "cells": [
+            {
+              "id": "with-compare",
+              "props": {
+                "defaultValue": { "start": "2026-11-01", "end": "2026-11-25" },
+                "compare": true,
+                "defaultCompare": "previous"
+              }
+            },
+            {
+              "id": "no-compare",
+              "props": {
+                "defaultValue": { "start": "2026-11-01", "end": "2026-11-25" },
+                "compare": false
+              }
+            },
+            {
+              "id": "single-day",
+              "props": {
+                "defaultValue": { "start": "2026-11-25", "end": "2026-11-25" },
+                "compare": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-panel",
+      "title": "Open dialog",
+      "rows": [
+        {
+          "id": "expanded",
+          "title": "dual-month panel",
+          "props": { "today": "2026-11-25" },
+          "cells": [
+            {
+              "id": "open-dual",
+              "props": {
+                "stageWidth": 660,
+                "stageHeight": 430,
+                "defaultValue": { "start": "2026-11-01", "end": "2026-11-25" },
+                "compare": true,
+                "defaultCompare": "previous",
+                "defaultOpen": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

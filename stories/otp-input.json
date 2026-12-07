@@ -1,0 +1,46 @@
+{
+  "slug": "otp-input",
+  "name": "OTP Input",
+  "category": "Inputs",
+  "description": "Verification code cells with optional separator, alphanumeric mode, verifying shimmer, error state, success pill and resend timer",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "Cells, separators & alignment",
+      "rows": [
+        {
+          "id": "basic",
+          "title": "basic & separator",
+          "props": { "width": 360 },
+          "cells": [
+            { "id": "empty", "props": { "length": 6 } },
+            { "id": "partial", "props": { "length": 6, "defaultValue": "482" } },
+            { "id": "separator", "props": { "length": 6, "separator": true, "defaultValue": "3917" } },
+            { "id": "alnum-center", "props": { "length": 4, "numeric": false, "align": "center", "defaultValue": "ab9" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statuses",
+      "title": "Verification statuses & resend",
+      "rows": [
+        {
+          "id": "lifecycle",
+          "title": "status & states",
+          "props": { "width": 360 },
+          "cells": [
+            { "id": "focus", "state": "focus", "props": { "length": 6, "defaultValue": "48" } },
+            { "id": "verifying", "props": { "length": 6, "defaultValue": "482910", "status": "verifying" } },
+            { "id": "error", "props": { "length": 6, "defaultValue": "111222", "status": "error", "errorMessage": "That code didn't work. 2 tries left." } },
+            { "id": "success", "props": { "length": 6, "defaultValue": "482910", "status": "success", "successLabel": "Verified" } },
+            { "id": "resend-wait", "props": { "length": 6, "resend": true, "resendIn": 24 } },
+            { "id": "resend-ready", "props": { "length": 6, "resend": true, "resendReady": true } },
+            { "id": "disabled", "props": { "length": 4, "defaultValue": "12", "disabled": true } }
+          ]
+        }
+      ]
+    }
+  ]
+}

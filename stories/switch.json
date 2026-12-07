@@ -1,0 +1,58 @@
+{
+  "slug": "switch",
+  "name": "Switch",
+  "category": "Inputs",
+  "description": "Pill toggle with Start/End placement, small/medium sizes, thumb slide and press stretch",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "sizes-states",
+      "title": "Sizes & states",
+      "rows": [
+        {
+          "id": "states",
+          "title": "states",
+          "props": { "width": 190 },
+          "cells": [
+            { "id": "off", "props": { "label": "Off" } },
+            { "id": "on", "props": { "label": "On", "defaultChecked": true } },
+            { "id": "hover-off", "state": "hover", "props": { "label": "Hover off" } },
+            { "id": "hover-on", "state": "hover", "props": { "label": "Hover on", "defaultChecked": true } },
+            { "id": "active-off", "state": "active", "props": { "label": "Press off" } },
+            { "id": "active-on", "state": "active", "props": { "label": "Press on", "defaultChecked": true } },
+            { "id": "focus", "state": "focus", "props": { "label": "Focused", "defaultChecked": true } },
+            { "id": "disabled", "props": { "label": "Disabled", "disabled": true } },
+            { "id": "disabled-on", "props": { "label": "Locked on", "defaultChecked": true, "disabled": true } }
+          ]
+        },
+        {
+          "id": "sizes",
+          "title": "sizes",
+          "props": { "width": 200 },
+          "cells": [
+            { "id": "sm-off", "props": { "size": "sm", "label": "Small off" } },
+            { "id": "sm-on", "props": { "size": "sm", "label": "Small on", "defaultChecked": true } },
+            { "id": "md-off", "props": { "size": "md", "label": "Medium off" } },
+            { "id": "md-on", "props": { "size": "md", "label": "Medium on", "defaultChecked": true } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Descriptions & placement",
+      "rows": [
+        {
+          "id": "placement",
+          "title": "start vs end",
+          "props": { "width": 260 },
+          "cells": [
+            { "id": "start-desc", "props": { "label": "Stream responses", "description": "Show tokens as the model writes them.", "defaultChecked": true } },
+            { "id": "end-desc", "props": { "placement": "end", "label": "Weekly digest", "description": "Summary of workspace activity.", "defaultChecked": true } },
+            { "id": "end-sm", "props": { "placement": "end", "size": "sm", "label": "Compact row", "description": "Aligned to the trailing edge." } }
+          ]
+        }
+      ]
+    }
+  ]
+}

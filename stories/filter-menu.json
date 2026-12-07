@@ -1,0 +1,79 @@
+{
+  "slug": "filter-menu",
+  "name": "FilterMenu",
+  "category": "Inputs",
+  "description": "Grouped multi-select filter panel inside a tray, with removable active filter chips, Clear all, collapsible checkbox groups, and bottom keyboard hint bar",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Empty, selected & compact",
+      "rows": [
+        {
+          "id": "overview",
+          "title": "default, chips & collapsed",
+          "props": {
+            "width": 360,
+            "groups": [
+              {
+                "id": "status",
+                "label": "Status",
+                "options": [
+                  { "id": "open", "label": "Open" },
+                  { "id": "review", "label": "In review" },
+                  { "id": "blocked", "label": "Blocked" }
+                ]
+              },
+              {
+                "id": "priority",
+                "label": "Priority",
+                "chipPrefix": "Priority: ",
+                "options": [
+                  { "id": "urgent", "label": "Urgent" },
+                  { "id": "high", "label": "High" },
+                  { "id": "normal", "label": "Normal" }
+                ]
+              },
+              {
+                "id": "assignee",
+                "label": "Assignee",
+                "options": [
+                  { "id": "maya", "label": "Maya Chen" },
+                  { "id": "leo", "label": "Leo Park" }
+                ]
+              }
+            ]
+          },
+          "cells": [
+            {
+              "id": "empty",
+              "props": {}
+            },
+            {
+              "id": "picked",
+              "props": {
+                "defaultOpen": ["status", "priority"],
+                "defaultValue": {
+                  "status": ["open", "review"],
+                  "priority": ["urgent"]
+                }
+              }
+            },
+            {
+              "id": "compact",
+              "props": {
+                "width": 300,
+                "title": "Quick filters",
+                "hints": false,
+                "defaultOpen": [],
+                "defaultValue": {
+                  "priority": ["high"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

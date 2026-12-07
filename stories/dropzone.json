@@ -1,0 +1,58 @@
+{
+  "slug": "dropzone",
+  "name": "Dropzone",
+  "category": "Inputs",
+  "description": "Drag-and-drop file uploader tray with fanning document stack, colored extension badges, determinate progress bars, validation errors with retry, and summary footer",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "states",
+      "title": "Idle, hover, focus & dragging",
+      "rows": [
+        {
+          "id": "tray",
+          "title": "empty, states & accept hint",
+          "props": {
+            "width": 440,
+            "accept": [".pdf", ".png", ".xlsx"]
+          },
+          "cells": [
+            { "id": "idle", "props": {} },
+            { "id": "hover", "state": "hover", "props": {} },
+            { "id": "focus", "state": "focus", "props": {} },
+            { "id": "dragging", "props": { "dragging": true } },
+            { "id": "custom-hint", "props": { "hint": "PNG, SVG or PDF up to 10 MB" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "title": "Uploaded & failed items",
+      "rows": [
+        {
+          "id": "list",
+          "title": "done, uploading, failed & validation errors",
+          "props": {
+            "width": 440,
+            "accept": [".pdf", ".png", ".xlsx"],
+            "maxSize": 2097152
+          },
+          "cells": [
+            {
+              "id": "mixed",
+              "props": {
+                "defaultItems": [
+                  { "id": "1", "name": "Q3-Board-Report.pdf", "size": 1468006, "status": "done", "progress": 1.0 },
+                  { "id": "2", "name": "Hero-Shot.png", "size": 1258291, "status": "error", "progress": 0.62, "error": "Connection lost", "retryable": true },
+                  { "id": "3", "name": "Product-Demo.mp4", "size": 524288, "status": "error", "progress": 0.0, "error": ".mp4 files aren't supported", "retryable": false },
+                  { "id": "4", "name": "Archive-Full.xlsx", "size": 2621440, "status": "error", "progress": 0.0, "error": "Too large – max 2.0\u00a0MB", "retryable": false }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
