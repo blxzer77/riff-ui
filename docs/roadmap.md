@@ -4,10 +4,10 @@
 
 ## 范围
 
-原库 riff-uiux 共 220 个组件，分 25 类。
+原库 riff-uiux 共 220 个组件，分 25 类，现已全部纳入并按职责拆分到两个 crate（**220 / 220，100% 覆盖**）：
 
-- **不做（49 个）**：App screens 的 43 个屏幕级组件（`settings-*`、`crm`、`agent-chat`、`workflow-builder` 等）、`toaster`，以及 5 个经核实依赖 `src/internal/core.tsx` 或残留 `X$1` 压缩名的组件（`decision-card`、`mission-control`、`mission-timeline`、`run-inspector`、`glass-folder`）。它们不能当规格用；riff-ui 只放组件库，屏幕由应用自己用组件拼。
-- **要做（171 个）**：其余各类干净规格组件。原库的组件文件互不引用，每个都是独立的，所以先后顺序看的是 gpui-base 已有哪些行为，以及组件之间共用的样式和交互模式。
+- **`crates/riff-ui`（177 个组件 + `theme`）**：基础控件、浮层、表单、导航与数据展示、Chat、Analytics、Illustrations、Agents 专项等可复用组件（含补齐的 `glass-folder`、`toaster`、`decision-card`、`run-inspector`、`mission-control`、`mission-timeline`）。
+- **`crates/riff-templates`（43 个 App screens 模板）**：完整应用外壳与屏幕级模板（`app-shell`、`app-shell-flat`、Onboarding 5 页、Settings 9 页、Workspace/Product/Ops 11 页、Agent 16 页），严格单向依赖 `riff-templates -> riff-ui -> gpui-kit`，保持 `riff-ui` 本体纯净。
 
 ## 已知遗留
 
@@ -68,4 +68,14 @@
 - **阶段 5F（Wave 3–6）：Agents 专项（46 个，已完成）**：~~`agent-checkpoints`~~、~~`agent-inbox`~~、~~`agent-ledger`~~、~~`agent-steering`~~、~~`autonomy-dial`~~、~~`away-summary`~~、~~`conflict-radar`~~、~~`fan-out-grid`~~、~~`judge-bracket`~~、~~`parallel-attempts`~~、~~`root-cause-tree`~~、~~`running-now`~~、~~`agent-plan`~~、~~`agent-tree`~~、~~`agent-trail`~~、~~`approval-gates`~~、~~`commit-trail`~~、~~`cost-waterfall`~~、~~`decision-tree`~~、~~`fallback-chain`~~、~~`permission-request`~~、~~`rate-limit-planner`~~、~~`reasoning-summary`~~、~~`trace-waterfall`~~、~~`agent-findings`~~、~~`agent-fleet`~~、~~`agent-queue`~~、~~`agent-recap`~~、~~`approval-card`~~、~~`context-map`~~、~~`context-window`~~、~~`review-center`~~、~~`scheduled-runs`~~、~~`tool-access-map`~~、~~`inline-diff`~~、~~`run-controls`~~、~~`agent-lanes`~~、~~`delegate-board`~~、~~`tool-call-card`~~、~~`memory-panel`~~、~~`diff-timeline`~~、~~`flow-builder`~~、~~`agent-sequence`~~、~~`agent-monitor`~~、~~`agent-handoff`~~、~~`collaboration-stream`~~。
 - **阶段 5G（Wave 7–8）：大型 Agents / Product Scenes / 3D 软件单应性及卡片视觉（16 个，已完成）**：~~`agent-crew`~~、~~`agent-cursors`~~、~~`agent-graph`~~、~~`glow-keyboard`~~、~~`integration-flow`~~、~~`live-session`~~、~~`memory-graph`~~、~~`project-flow`~~、~~`voice-orb`~~、~~`cover-flow`~~、~~`inspect-agent-card`~~、~~`inspect-composer`~~、~~`integration-beam`~~、~~`model-wheel`~~、~~`side-folder`~~、~~`tilt-card`~~。
 
-至此原库范围内全部 **171 / 171** 个干净规格组件均已在 `riff-ui` 完成复现、单测与亮/暗视觉对照验证（其余 49 个为屏幕级页面、`toaster` 及 `internal/core` / `X$1` 压缩名组件，保持范围外）。
+### 阶段 6：补齐剩余组件与屏幕级模板 `riff-templates`（已完成，累计 220 / 220，全库 100%）
+
+按波次推进并全部收官：
+
+- **Wave T0：剩余 6 个 `riff-ui` 组件 + 2 个应用外壳（8 个，已完成）**：~~`glass-folder`~~、~~`toaster`~~、~~`decision-card`~~、~~`run-inspector`~~、~~`mission-control`~~、~~`mission-timeline`~~（以上 6 个在 `crates/riff-ui`）；~~`app-shell`~~、~~`app-shell-flat`~~（进入 `crates/riff-templates`）。
+- **Wave T1：Onboarding（5 个）+ Settings（9 个）（14 个，已完成）**：~~`onboarding`~~、~~`onboarding-website`~~、~~`onboarding-brand`~~、~~`onboarding-tone`~~、~~`onboarding-ready`~~、~~`settings-general`~~、~~`settings-profile`~~、~~`settings-preferences`~~、~~`settings-notifications`~~、~~`settings-privacy`~~、~~`settings-security`~~、~~`settings-members`~~、~~`settings-models`~~、~~`settings-subscription`~~。
+- **Wave T2：Workspace / Product / Ops 屏幕（11 个，已完成）**：~~`analytics`~~、~~`assistant-home`~~、~~`assistant-overview`~~、~~`crm`~~、~~`evals`~~、~~`files`~~、~~`folder`~~、~~`inbox`~~、~~`integrations`~~、~~`kanban`~~、~~`workflow-builder`~~。
+- **Wave T3：Agent 屏幕第一批（8 个，已完成）**：~~`agents`~~、~~`agent-activity`~~、~~`agent-chat`~~、~~`agent-chat-progress`~~、~~`agent-chat-rail`~~、~~`agent-inbox-board`~~、~~`agent-memory`~~、~~`agent-orchestration`~~。
+- **Wave T4：Agent 屏幕第二批（8 个，已完成）**：~~`agent-permissions`~~、~~`agent-run`~~、~~`agent-run-detail`~~、~~`agent-schedules`~~、~~`agent-skills`~~、~~`agent-tasks`~~、~~`agent-thread`~~、~~`agent-usage`~~。
+
+至此原库 `riff-uiux` 全部 **220 / 220** 个组件与屏幕模板已 100% 完成复现、单测与亮/暗视觉对照验证。

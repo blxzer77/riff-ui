@@ -181,6 +181,62 @@
 | `model-wheel` | `model_wheel` | 自研 | 完成 | `ModelWheel`（3D 圆柱滚筒 AI 模型选择器：精确 `rotateX` 圆柱面 `f64` 逆单应性 2× HiDPI 光栅化、`swash` 文字与 8 大模型品牌矢量图标、22%–78% 垂直边缘渐隐、居中高亮胶囊及棘轮吸附拖拽/滚轮/键盘物理动效）。已与原库 3 格（亮/暗对照）对齐 |
 | `side-folder` | `side_folder` | 自研 | 完成 | `SideFolder`（侧卧玻璃蓝文件夹：2× HiDPI 软件合成含背板高光/三页扇形纸张/左侧铰链 3D `rotateY` 翻开且保持真实 `blur(4.5cqw)` 磨砂质感的前口袋；注：Chromium 无头模式在 3D 旋转遮罩层上丢弃了 `backdrop-filter`，GPUI 保留了规范要求的磨砂效果）。已与原库 6 格（亮/暗对照）对齐 |
 | `tilt-card` | `tilt_card` | 自研 | 完成 | `TiltCard`（指针跟随高光与抬升卡片：精确柔光径向高光 `RenderImage`、边缘高光唇、弹簧回弹缓动与焦点/禁用态；因 GPUI 无法对任意 live 子元素树做 3D 透视变形，倾斜态采用 2D 抬升阴影 + 实时高光 + 微视差平滑降级）。已与原库 11 格（亮/暗对照）验证 |
+| `glass-folder` | `glass_folder` | 自研 | 完成 | `GlassFolder`（2× HiDPI 光栅化多层磨砂蓝玻璃文件夹：背板高光、三页扇形纸张卡片、可微抬透光前口袋与悬停展开动画，支持自定义主题色、纸张内容与禁用态）。已与原库（亮/暗对照）验证 |
+| `toaster` | `toaster` | 自研 | 完成 | `Toaster` 与 `Toast` 全局队列（`TopLeft`/`TopCenter`/`TopRight`/`BottomLeft`/`BottomCenter`/`BottomRight` 六方位、`Default`/`Success`/`Info`/`Warning`/`Error`/`Loading` 语义态、悬停展开叠放卡片、主操作与关闭按钮及定时自动消失）。已与原库（亮/暗对照）验证 |
+| `decision-card` | `decision_card` | 自研 | 完成 | `DecisionCard`（Agent 关键决策审批卡：选项单选、推荐徽标、利弊条目、备注补充与 Approve/Decline 回执状态流转）。已与原库（亮/暗对照）验证 |
+| `run-inspector` | `run_inspector` | 自研 | 完成 | `RunInspector`（单次 Agent 运行检视器：顶部状态/耗时/费用/千分位 Token 四舍五入格式化、按阶段折叠步骤列表、工具调用负载展开与运行控制）。已与原库（亮/暗对照）验证 |
+| `mission-control` | `mission_control` | 自研 | 完成 | `MissionControl`（多 Agent 任务总控台：顶部集群指标与健康状态、并行任务泳道卡片、实时干预与详情面板）。已与原库（亮/暗对照）验证 |
+| `mission-timeline` | `mission_timeline` | 自研 | 完成 | `MissionTimeline`（任务推进时间轴：按时间刻度串联里程碑、并行 Agent 阶段条、阻塞审批标记与展开详情）。已与原库（亮/暗对照）验证 |
+
+## App screens（`crates/riff-templates`，43 个）
+
+以下 43 个屏幕级模板位于 `crates/riff-templates`，仅单向依赖 `riff-ui` 与 `gpui-kit`（`riff-ui` 永不反向依赖 `riff-templates`），均在 `riff-story` 中登记并完成亮/暗主题验证。
+
+| 原库组件 | riff-templates 模块 | 底座 | 状态 | 备注 |
+| -------- | ------------------- | ---- | ---- | ---- |
+| `app-shell` | `app_shell` | 自研 | 完成 | `AppShell`（Inset 外壳：侧栏导航/项目/置顶/聊天列表、顶部搜索与通知/指南卡、工作区多标签面板、双侧栏 `rail` 图标轨与 Toast 提示） |
+| `app-shell-flat` | `app_shell` (`ShellLayout::Flat`) | 自研 | 完成 | 扁平边到边应用外壳变体，与 `AppShell` 共用同一实现并默认带顶部通栏页头 |
+| `onboarding` | `onboarding` | 自研 | 完成 | 四步入职引导总流程外壳（`Website` → `Brand` → `Tone` → `Ready`），支持步骤跳转与交互流转 |
+| `onboarding-website` | `onboarding_website` | base | 完成 | 入职第一步：公司域名输入（基于 gpui-base `InputState`）、品牌名自动推导与实时预览 |
+| `onboarding-brand` | `onboarding_brand` | 自研 | 完成 | 入职第二步：品牌主色与字体风格选择、实时品牌卡片预览 |
+| `onboarding-tone` | `onboarding_tone` | 自研 | 完成 | 入职第三步：语气风格卡片多选与示例文案即时切换 |
+| `onboarding-ready` | `onboarding_ready` | 自研 | 完成 | 入职完成页：3×3 像素徽记 Agent 准备就绪摘要与下一步快捷入口 |
+| `settings-general` | `settings_general` | base | 完成 | 通用工作区设置页（共享 `settings_layout` 侧栏、名称/URL/语言与危险区） |
+| `settings-profile` | `settings_profile` | base | 完成 | 个人资料设置页（头像、姓名、邮箱、关联登录方式） |
+| `settings-preferences` | `settings_preferences` | base | 完成 | 偏好与系统提示词设置页（主题模式、紧凑度、默认指令） |
+| `settings-notifications` | `settings_notifications` | base | 完成 | 通知设置页（邮件/桌面/审批/日报分项开关矩阵） |
+| `settings-privacy` | `settings_privacy` | base | 完成 | 隐私与数据保留设置页（训练数据开关、留存周期与导出） |
+| `settings-security` | `settings_security` | base | 完成 | 安全设置页（2FA、活跃会话列表、API 密钥管理） |
+| `settings-members` | `settings_members` | base | 完成 | 成员管理页（搜索筛选、成员角色切换、邀请成员与待接受列表） |
+| `settings-models` | `settings_models` | base | 完成 | 模型配置页（默认/快思/长上下文模型路由与厂商密钥状态） |
+| `settings-subscription` | `settings_subscription` | 自研 | 完成 | 订阅与账单页（当前方案用量、升级卡片与历史发票明细） |
+| `analytics` | `analytics` | 自研 | 完成 | 收入分析仪表盘（4 张 KPI 迷你柱图卡、多系列渠道折线图、收入拆解与热销产品） |
+| `assistant-home` | `assistant_home` | base | 完成 | AI 助手主页（居中品牌徽记、快捷建议芯片与 `ChatComposer`） |
+| `assistant-overview` | `assistant_overview` | base | 完成 | AI 工作区概览首页（`ChatComposer`、活动热力图、最近会话、额度条与生成文件） |
+| `crm` | `crm` | base | 完成 | 客户关系管理页（销售管道侧栏、多视图标签栏与可编辑 `DataTable`） |
+| `evals` | `evals` | 自研 | 完成 | Prompt 评测仪表盘（4 指标卡、版本通过率曲线、系统提示词行内红绿 diff 与测试用例表） |
+| `files` | `files` | base | 完成 | 云端文件库（网格/列表切换、文件夹与文件卡片、搜索筛选与空态/骨架态） |
+| `folder` | `folder` | base | 完成 | 项目文件夹工作台（文件清单、右侧文档/表格预览面板与 `ChatComposer`） |
+| `inbox` | `inbox` | base | 完成 | 编排器决策收件箱（Open/Done 列表、单选利弊卡/视觉方案卡/审批卡与右侧任务步骤面板） |
+| `integrations` | `integrations` | base | 完成 | 应用集成市场页（分类筛选、已连接与可连接应用卡片及配置面板） |
+| `kanban` | `kanban` | 自研 | 完成 | 优先级看板与列表视图（Low/Medium/High/Completed 四列、状态点与评论/附件统计） |
+| `workflow-builder` | `workflow_builder` | 自研 | 完成 | 可视化工作流编排画布（左侧节点调色板、Trigger/Agent/Tool/Logic/Action 节点与贝塞尔连线） |
+| `agents` | `agents` | 自研 | 完成 | Agent 团队总览（3×3 像素徽记卡片、状态筛选、网格/列表切换与右侧运行柱图/指令/技能/权限检视面板） |
+| `agent-activity` | `agent_activity` | 自研 | 完成 | Agent 跨应用操作审计日志（按日分组、应用微标、自动/已批来源、实时撤销 `Undo` 与右侧步骤详情） |
+| `agent-chat` | `agent_chat` | base | 完成 | 多 Agent 编排对话页（工作中子 Agent 胶囊、`ChatComposer` 与右侧 `Brief`/`Assets`/`Activity` 结构化面板） |
+| `agent-chat-progress` | `agent_chat_progress` | base | 完成 | 带实时进展侧栏的对话页（可展开工具调用卡与内嵌右侧 `Progress`/`Outputs`/`Used in this session` 面板） |
+| `agent-chat-rail` | `agent_chat_rail` | base | 完成 | 双侧栏（`AppShell::rail` 图标轨 + 内嵌浅灰项目会话栏）网络搜索对话与右侧表格/来源工作区 |
+| `agent-inbox-board` | `agent_inbox_board` | 自研 | 完成 | 后台 Agent 任务看板（`Needs you` / `Running` / `Done` 分组、右侧详情含实时 `Approve`/`Reject`/`Retry` 状态流转） |
+| `agent-memory` | `agent_memory` | 自研 | 完成 | Agent 记忆管理页（`Saved`/`To review` 标签、按作用域分组、记忆来源引用与使用记录及 `Keep`/`Forget`） |
+| `agent-orchestration` | `agent_orchestration` | 自研 | 完成 | 多 Agent 运行编排树画布（Orchestrator 层级树节点、缩放条与底部停靠 `Trace`/`Tokens & cost`/`Events` 面板） |
+| `agent-permissions` | `agent_permissions` | 自研 | 完成 | Agent 自主权策略页（`Careful`/`Balanced`/`Hands-off` 预设与比例条、应用列表及右侧规则/限额/近期记录） |
+| `agent-run` | `agent_run` | 自研 | 完成 | 单次自主运行详情页（5 步计划与工具胶囊、活动流及右侧待批/行内红绿 diff 草稿/生成文件） |
+| `agent-run-detail` | `agent_run_detail` | 自研 | 完成 | 单次运行步骤瀑布图页（4 指标卡、Thinking/Tool/Sub-agent/Failed 时间轴与蓝线及右侧 Input/Output 检视） |
+| `agent-schedules` | `agent_schedules` | base | 完成 | 周期调度页（`Around now` 活动时间轴、任务列表与暂停开关及右侧 `Run now`/下次运行/历史记录） |
+| `agent-skills` | `agent_skills` | base | 完成 | Agent 技能市场与管理页（分类筛选、已装技能开关卡及右侧 14 日运行柱图/触发语/步骤/所需权限） |
+| `agent-tasks` | `agent_tasks` | 自研 | 完成 | 按项目分组的 Agent 任务列表（`Active`/`Done`、进度环与 `Needs you` 徽标及右侧决策提示/步骤/产物） |
+| `agent-thread` | `agent_thread` | base | 完成 | 单线程编排器主对话（顶部运行/待办计数、内嵌任务进展卡、视觉三选一决策卡与 `ChatComposer`） |
+| `agent-usage` | `agent_usage` | 自研 | 完成 | 月度费用与预算追踪页（累计支出曲线与预算线、4 指标卡、`Projects`/`Models` 拆解与右侧日柱图/高耗任务） |
 
 ### button 与原库的对齐
 

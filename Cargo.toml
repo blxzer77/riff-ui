@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/riff-ui", "crates/riff-story"]
+members = ["crates/riff-ui", "crates/riff-templates", "crates/riff-story"]
 default-members = ["crates/riff-story"]
 
 [workspace.package]
@@ -10,6 +10,7 @@ publish = false
 
 [workspace.dependencies]
 riff-ui = { path = "crates/riff-ui" }
+riff-templates = { path = "crates/riff-templates" }
 
 # gpui-kit pins an exact gpui-pre snapshot per release, so pin it exactly too
 # and bump it deliberately together with Cargo.lock.

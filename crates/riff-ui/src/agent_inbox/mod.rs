@@ -271,6 +271,7 @@ pub struct AgentInbox {
     default_view: AgentInboxView,
     lanes: Vec<AgentInboxLane>,
     highlight: Option<SharedString>,
+    hide_bar: bool,
     width: Option<Pixels>,
     on_approve: Option<TaskHandler>,
     on_reject: Option<TaskHandler>,
@@ -296,6 +297,7 @@ impl AgentInbox {
                 AgentInboxLane::Done,
             ],
             highlight: None,
+            hide_bar: false,
             width: None,
             on_approve: None,
             on_reject: None,
@@ -345,6 +347,11 @@ impl AgentInbox {
     pub fn highlight(mut self, task_id: impl Into<SharedString>) -> Self {
         let h = task_id.into();
         self.highlight = (!h.is_empty()).then_some(h);
+        self
+    }
+
+    pub fn hide_bar(mut self, hide: bool) -> Self {
+        self.hide_bar = hide;
         self
     }
 
@@ -767,7 +774,7 @@ impl RenderOnce for AgentInbox {
         }
 
         root.child(div().absolute().inset_0().child(measure_overlay))
-            .child(top_bar)
+            .when(!self.hide_bar, |el| el.child(top_bar))
             .child(lanes_container)
     }
 }

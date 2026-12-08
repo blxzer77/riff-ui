@@ -5935,10 +5935,19 @@ name = "riff-story"
 version = "0.0.0"
 dependencies = [
  "gpui-kit",
+ "riff-templates",
  "riff-ui",
  "serde",
  "serde_json",
  "sha2 0.10.9",
+]
+
+[[package]]
+name = "riff-templates"
+version = "0.0.0"
+dependencies = [
+ "gpui-kit",
+ "riff-ui",
 ]
 
 [[package]]

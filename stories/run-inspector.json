@@ -1,0 +1,66 @@
+{
+  "slug": "run-inspector",
+  "name": "Run Inspector",
+  "category": "Agents",
+  "description": "Multi-agent run tree with embedded call timeline bars, expandable call errors, and top-level run metrics.",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "views",
+      "title": "Run Views",
+      "rows": [
+        {
+          "id": "full",
+          "title": "Full run",
+          "cells": [
+            {
+              "id": "overview",
+              "props": {
+                "width": 1020
+              }
+            }
+          ]
+        },
+        {
+          "id": "inspect",
+          "title": "Selected & Error",
+          "cells": [
+            {
+              "id": "coder-error",
+              "props": {
+                "width": 1020,
+                "selected": "coder",
+                "call": "tests"
+              }
+            }
+          ]
+        },
+        {
+          "id": "supervisor",
+          "title": "With supervisor",
+          "cells": [
+            {
+              "id": "watched",
+              "props": {
+                "width": 1020,
+                "supervisor": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "Narrow",
+          "cells": [
+            {
+              "id": "stacked",
+              "props": {
+                "width": 540
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

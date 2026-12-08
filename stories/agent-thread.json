@@ -1,0 +1,42 @@
+{
+  "slug": "agent-thread",
+  "name": "Agent / Thread",
+  "category": "App screens",
+  "description": "One conversation with your orchestrator – folded parallel tool calls, embedded task/decision cards, artifacts, and connection resilience.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

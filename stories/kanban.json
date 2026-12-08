@@ -1,0 +1,24 @@
+{
+  "slug": "kanban",
+  "name": "Kanban",
+  "category": "App screens",
+  "description": "Issues on a board by priority – drag cards between columns, switch to a list, filter and sort.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

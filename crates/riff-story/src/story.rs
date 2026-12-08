@@ -241,6 +241,14 @@ impl Props {
     pub fn keys(&self) -> impl Iterator<Item = &str> {
         self.0.keys().map(String::as_str)
     }
+
+    /// Rejects any prop key not listed in `allowed`.
+    pub fn only(&self, allowed: &[&str]) -> Result<(), String> {
+        if let Some(unknown) = self.keys().find(|k| !allowed.contains(k)) {
+            return Err(format!("unknown prop {unknown:?}"));
+        }
+        Ok(())
+    }
 }
 
 // --- reference pictures ------------------------------------------------------

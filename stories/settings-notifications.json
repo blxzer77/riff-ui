@@ -1,0 +1,34 @@
+{
+  "slug": "settings-notifications",
+  "name": "Settings / Notifications",
+  "category": "App screens",
+  "description": "Notification preferences: daily/weekly email digest schedule, per-type delivery channels (Email / Push / In-app), and quiet hours.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": { "width": 1180, "height": 740, "loading": false }
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "title": "Loading",
+          "cells": [
+            {
+              "id": "loading",
+              "props": { "width": 1180, "height": 740, "loading": true }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

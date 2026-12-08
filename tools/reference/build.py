@@ -112,7 +112,10 @@ HTML = r"""<!doctype html>
   function reportError(error) {
     document.getElementById("report").textContent = "error: " + ((error && error.stack) || error);
   }
-  window.addEventListener("error", (event) => reportError(event.error ?? event.message));
+  window.addEventListener("error", (event) => {
+    if (typeof event.message === "string" && event.message.startsWith("ResizeObserver loop")) return;
+    reportError(event.error ?? event.message);
+  });
   window.addEventListener("unhandledrejection", (event) => reportError(event.reason));
 </script>
 <script>@@ICONS@@</script>
@@ -267,6 +270,73 @@ def stage_component(slug, component, tmp):
             dest = tmp / "agent-queue.patched.js"
             dest.write_text(patched)
             return dest
+    if slug == "decision-card":
+        src = component.read_text()
+        if "_jsx(DecisionCardSub1, { blocks:" in src:
+            # Upstream dist/components/decision-card.js renames `d` to
+            # `DecisionCardSub1` and calls it instead of wireframe `DecisionCardSub5`.
+            core_path = (RIFF / "dist/internal/core.js").as_posix()
+            patched = src.replace(
+                "_jsx(DecisionCardSub1, { blocks:",
+                "_jsx(DecisionCardSub5, { blocks:",
+            ).replace('"../internal/core.js"', f'"{core_path}"')
+            dest = tmp / "decision-card.patched.js"
+            dest.write_text(patched)
+            return dest
+    if slug == "glass-folder":
+        # Upstream dist/components/glass-folder.js only exports GlassFolderDemo;
+        # re-export GlassFolder from dist/internal/core.js in tmp for stories.
+        core_path = (RIFF / "dist/internal/core.js").as_posix()
+        dest = tmp / "glass-folder.patched.js"
+        dest.write_text(
+            f'export {{ GlassFolder }} from "{core_path}";\n'
+            f'export {{ default }} from "{component.as_posix()}";\n'
+        )
+        return dest
+    if slug == "toaster":
+        # Upstream dist/internal/core.js replaces Toaster's useSyncExternalStore
+        # hook with a static empty array `let p = []`; wire it back to the
+        # store (`Am`, `Tm`) in tmp so deterministic story toasts render.
+        core_src = (RIFF / "dist/internal/core.js").read_text()
+        needle = "function SiteIndex({ position = \"bottom-right\""
+        idx = core_src.find(needle)
+        if idx != -1:
+            p_idx = core_src.find("let p = [],", idx)
+            if p_idx != -1 and p_idx - idx < 400:
+                core_src = (
+                    core_src[:p_idx]
+                    + "let p = useSyncExternalStore(Am, () => Tm, () => []),"
+                    + core_src[p_idx + len("let p = [],"):]
+                )
+        core_dest = tmp / "core.patched.js"
+        core_dest.write_text(core_src)
+        dest = tmp / "toaster.patched.js"
+        dest.write_text(
+            'export { Toaster, toast } from "./core.patched.js";\n'
+            f'export {{ default }} from "{component.as_posix()}";\n'
+        )
+        return dest
+    adapter_file = TOOLS / f"adapters/{slug}.jsx"
+    if adapter_file.exists() and "Screen" in adapter_file.read_text():
+        src = component.read_text()
+        if slug == "settings-members" and "members = me," in src:
+            # Upstream dist/components/settings-members.js shadows module-level
+            # `var me = [...]` with the destructured `me = "alex"` parameter.
+            src = src.replace("var me = [", "var __riff_members = [", 1).replace(
+                "members = me,", "members = __riff_members,", 1
+            )
+        m = re.search(
+            r"function\s+\w+Demo\([^)]*\)\s*\{[\s\S]*?_jsx\((?:Frame|[A-Za-z0-9_$]+Sub\d+),\s*\{[\s\S]*?children:\s*(?:\([^)]*\)\s*=>\s*)?\(?_jsx\(([A-Za-z0-9_$]+),",
+            src[-4000:],
+        )
+        if m:
+            inner = m.group(1)
+            core_path = (RIFF / "dist/internal/core.js").as_posix()
+            patched = src.replace('"../internal/core.js"', f'"{core_path}"')
+            patched += f"\nexport {{ {inner} as Screen }};\n"
+            dest = tmp / f"{slug}.screen.js"
+            dest.write_text(patched)
+            return dest
     return component
 
 
@@ -304,6 +374,7 @@ def bundle(slug, story):
                 "--jsx=automatic",
                 '--define:process.env.NODE_ENV="production"',
                 f"--alias:@riff/component={component_path}",
+                f"--alias:@riff/core={RIFF / 'dist/internal/core.js'}",
                 f"--alias:@riff/gallery={tmp / 'gallery.jsx'}",
                 "--log-level=warning",
             ],

@@ -2,22 +2,25 @@
 
 基于 [GPUI](https://gpui.rs/) 的 Rust UI 组件库，供 [riff-studio](https://github.com/blxzer77/riff-studio) 的桌面端使用。
 
-目标是用 Rust 复现团队的 React 组件库 riff-uiux：行为复用 gpui-base，结构和样式自己写；跟 shadcn 风格接近的组件直接包装 gpui-component。复现进度见 [`docs/components.md`](docs/components.md)，后续规划见 [`docs/roadmap.md`](docs/roadmap.md)。
+目标是用 Rust 复现团队的 React 组件库 riff-uiux：基础/复合组件放在 `crates/riff-ui`（行为复用 gpui-base，结构和样式自己写；跟 shadcn 风格接近的组件直接包装 gpui-component），完整屏幕级模板放在 `crates/riff-templates`（严格单向依赖 `riff-templates -> riff-ui -> gpui-kit`）。复现进度见 [`docs/components.md`](docs/components.md)，后续规划见 [`docs/roadmap.md`](docs/roadmap.md)。
 
 ## 结构
 
 ```
 crates/
-├── riff-ui/            组件库本体
+├── riff-ui/            组件库本体（177 个组件 + theme tokens）
 │   ├── assets/fonts/   Inter（OFL），init 时注册，保证各机器字宽一致
 │   ├── src/theme/      设计 token（对应 riff-uiux 的 --riff-* 变量）
-│   └── src/button/     按钮
-└── riff-story/         组件展示程序
-    ├── src/registry.rs     所有组件的登记表
-    ├── src/components/     每个组件：用例格子的 GPUI 实现 + 可选演示页
+│   └── src/button/     按钮等基础与复合组件
+├── riff-templates/     应用屏幕级模板（43 个 App screens，仅单向依赖 riff-ui）
+│   ├── src/app_shell/  Inset / Flat / Double-Sidebar 应用外壳
+│   └── src/*/          Onboarding、Settings、Workspace 与 Agent 屏幕模板
+└── riff-story/         组件展示程序（同时展示 riff-ui 与 riff-templates）
+    ├── src/registry.rs     所有组件与模板的登记表（220 个）
+    ├── src/components/     每个组件/模板：用例格子的 GPUI 实现 + 可选演示页
     ├── src/compare.rs      Compare 页
     └── src/shell.rs        侧栏、搜索、工具栏
-stories/<slug>.json     每个组件的用例，原库和 GPUI 两边共用
+stories/<slug>.json     每个组件/模板的用例，原库和 GPUI 两边共用
 tools/reference/        生成原库对照截图（产物在 target/，不提交）
 ```
 

@@ -1,0 +1,34 @@
+{
+  "slug": "settings-profile",
+  "name": "Settings / Profile",
+  "category": "App screens",
+  "description": "Personal profile settings: avatar, name, role, read-only email, timezone & week start, personal context, and password management.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": { "width": 1180, "height": 740, "loading": false }
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "title": "Loading",
+          "cells": [
+            {
+              "id": "loading",
+              "props": { "width": 1180, "height": 740, "loading": true }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "settings-general",
+  "name": "Settings / General",
+  "category": "App screens",
+  "description": "Workspace settings with a settings sidebar: icon, name and address rows, company context for the assistant, and a danger zone.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": { "width": 1180, "height": 740, "loading": false }
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "title": "Loading",
+          "cells": [
+            {
+              "id": "loading",
+              "props": { "width": 1180, "height": 740, "loading": true }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

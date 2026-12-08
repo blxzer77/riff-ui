@@ -1,0 +1,24 @@
+{
+  "slug": "crm",
+  "name": "CRM",
+  "category": "App screens",
+  "description": "Company list with pipelines, open views as tabs and an editable data table.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

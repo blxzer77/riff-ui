@@ -1,0 +1,24 @@
+{
+  "slug": "files",
+  "name": "Files",
+  "category": "App screens",
+  "description": "Folder overview with tabs, search, sort, grid/list toggle and file templates.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

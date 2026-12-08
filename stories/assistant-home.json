@@ -1,0 +1,19 @@
+{
+  "slug": "assistant-home",
+  "name": "Assistant Home",
+  "category": "App screens",
+  "description": "AI assistant start page: greeting, prompt box with tools, connected apps and suggestions.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "loading": false } }]
+        }
+      ]
+    }
+  ]
+}

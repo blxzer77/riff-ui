@@ -1,0 +1,31 @@
+{
+  "slug": "onboarding-brand",
+  "name": "Onboarding / Brand",
+  "category": "App screens",
+  "description": "Second step of the onboarding flow: confirm the company name and add short forms while the assistant card fills in on the right.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Primary name + short form",
+          "cells": [
+            {
+              "id": "northwind",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "domain": "northwind.com",
+                "defaultNames": ["Northwind", "Northwind Co."],
+                "layout": "inset"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

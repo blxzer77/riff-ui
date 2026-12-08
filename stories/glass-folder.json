@@ -1,0 +1,39 @@
+{
+  "slug": "glass-folder",
+  "name": "Glass Folder",
+  "category": "Card illustrations",
+  "description": "Glassy blue folder with documents behind a frosted pocket that tips open on hover.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States & Sizes",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Folder",
+          "cells": [
+            {
+              "id": "resting",
+              "props": {
+                "width": 360
+              }
+            },
+            {
+              "id": "hover",
+              "state": "hover",
+              "props": {
+                "width": 360
+              }
+            },
+            {
+              "id": "compact",
+              "props": {
+                "width": 240
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

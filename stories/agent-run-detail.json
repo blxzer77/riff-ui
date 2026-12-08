@@ -1,0 +1,42 @@
+{
+  "slug": "agent-run-detail",
+  "name": "Agent / Run Detail",
+  "category": "App screens",
+  "description": "Step-by-step waterfall timeline of one agent run with elapsed metrics and right-side input/output step inspector.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

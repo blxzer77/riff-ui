@@ -1,0 +1,45 @@
+{
+  "slug": "onboarding-website",
+  "name": "Onboarding / Website",
+  "category": "App screens",
+  "description": "First step of an assistant onboarding flow: enter one or more websites on the left while a ghosted dashboard preview fills in on the right.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "filled",
+          "title": "With domain",
+          "cells": [
+            {
+              "id": "northwind",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "defaultDomains": ["northwind.com"],
+                "layout": "inset"
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "defaultDomains": [],
+                "layout": "inset"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

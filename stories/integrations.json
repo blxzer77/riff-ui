@@ -1,0 +1,24 @@
+{
+  "slug": "integrations",
+  "name": "Integrations",
+  "category": "App screens",
+  "description": "App directory with a sticky header, categories, search and connect states.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

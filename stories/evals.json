@@ -1,0 +1,24 @@
+{
+  "slug": "evals",
+  "name": "Evals",
+  "category": "App screens",
+  "description": "Prompt evaluation dashboard: pass rate by version, reviewable prompt changes and test cases you can re-run.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

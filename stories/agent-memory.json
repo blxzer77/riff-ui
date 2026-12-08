@@ -1,0 +1,42 @@
+{
+  "slug": "agent-memory",
+  "name": "Agent / Memory",
+  "category": "App screens",
+  "description": "What your agent knows about you and your work – grouped by scope, with usage history, review queue, and source provenance.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

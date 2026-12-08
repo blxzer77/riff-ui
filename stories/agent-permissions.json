@@ -1,0 +1,42 @@
+{
+  "slug": "agent-permissions",
+  "name": "Agent / Permissions",
+  "category": "App screens",
+  "description": "Autonomy level preset (Careful, Balanced, Hands-off), red lines that always ask, and per-app action permission rules.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

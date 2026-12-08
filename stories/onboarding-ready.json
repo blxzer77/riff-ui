@@ -1,0 +1,33 @@
+{
+  "slug": "onboarding-ready",
+  "name": "Onboarding / Ready",
+  "category": "App screens",
+  "description": "Fourth step of the onboarding flow: summary of what the assistant learned with inline edit links and an activated dashboard preview.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Ready summary",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "domains": ["northwind.com"],
+                "tone": "neutral",
+                "length": "balanced",
+                "handoverTo": "support@northwind.com",
+                "layout": "inset"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

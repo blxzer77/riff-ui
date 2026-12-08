@@ -1,0 +1,56 @@
+{
+  "slug": "onboarding",
+  "name": "Onboarding",
+  "category": "App screens",
+  "description": "First-run flow of an AI workspace: workspace setup, tool connections, team invites and a first agent, with a getting-started checklist.",
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Steps",
+      "rows": [
+        {
+          "id": "tools",
+          "title": "Step 2 — Connect tools (default)",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "defaultStep": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "workspace",
+          "title": "Step 1 — Workspace setup",
+          "cells": [
+            {
+              "id": "step-1",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "defaultStep": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "agent",
+          "title": "Step 4 — Pick a first agent",
+          "cells": [
+            {
+              "id": "step-4",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "defaultStep": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

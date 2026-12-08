@@ -1,0 +1,24 @@
+{
+  "slug": "folder",
+  "name": "Folder",
+  "category": "App screens",
+  "description": "Inside one folder: breadcrumbs, file cards with previews, and an empty state.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

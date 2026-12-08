@@ -1,0 +1,74 @@
+{
+  "slug": "decision-card",
+  "name": "Decision Card",
+  "category": "Agents",
+  "description": "An agent's pending question right above the chat composer — numbered options, approval facts, visual pick tiles, pager, and Later folding.",
+  "sections": [
+    {
+      "id": "kinds",
+      "title": "Decision Kinds",
+      "rows": [
+        {
+          "id": "options",
+          "title": "Decision",
+          "cells": [
+            {
+              "id": "multi",
+              "props": {
+                "preset": "decision",
+                "width": 560
+              }
+            }
+          ]
+        },
+        {
+          "id": "pick",
+          "title": "Pick tiles",
+          "cells": [
+            {
+              "id": "wide",
+              "props": {
+                "preset": "pick",
+                "width": 560
+              }
+            },
+            {
+              "id": "narrow",
+              "props": {
+                "preset": "pick",
+                "width": 380
+              }
+            }
+          ]
+        },
+        {
+          "id": "approval",
+          "title": "Approval",
+          "cells": [
+            {
+              "id": "facts",
+              "props": {
+                "preset": "approval",
+                "width": 560
+              }
+            }
+          ]
+        },
+        {
+          "id": "folded",
+          "title": "Folded",
+          "cells": [
+            {
+              "id": "min",
+              "props": {
+                "preset": "decision",
+                "defaultFolded": true,
+                "width": 560
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

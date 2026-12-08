@@ -1,0 +1,24 @@
+{
+  "slug": "assistant-overview",
+  "name": "Assistant Overview",
+  "category": "App screens",
+  "description": "AI workspace start page with activity bars, recent chats, usage meter, generated files and month-over-month comparison under the composer.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

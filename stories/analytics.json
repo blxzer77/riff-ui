@@ -1,0 +1,24 @@
+{
+  "slug": "analytics",
+  "name": "Analytics",
+  "category": "App screens",
+  "description": "Revenue dashboard: key figures, revenue by channel, breakdown, top products and weekly trends.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

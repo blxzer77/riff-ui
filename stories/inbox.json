@@ -1,0 +1,24 @@
+{
+  "slug": "inbox",
+  "name": "Inbox",
+  "category": "App screens",
+  "description": "What your orchestrator needs from you, one question at a time – pick an option, a variant or approve.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [{ "id": "default", "props": { "width": 1180, "height": 740, "empty": false } }]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [{ "id": "empty", "props": { "width": 1180, "height": 740, "empty": true } }]
+        }
+      ]
+    }
+  ]
+}

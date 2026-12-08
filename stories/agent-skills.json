@@ -1,0 +1,27 @@
+{
+  "slug": "agent-skills",
+  "name": "Agent / Skills",
+  "category": "App screens",
+  "description": "Installed and discoverable agent skills with category filters, switches, 14-day run bars, triggers, steps, and required permissions.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

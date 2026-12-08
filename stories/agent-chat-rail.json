@@ -1,0 +1,42 @@
+{
+  "slug": "agent-chat-rail",
+  "name": "AI Chat / Double Sidebar",
+  "category": "App screens",
+  "description": "Assistant chat with web search in a double-sidebar rail shell, project switcher, chat column, and sources work area.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

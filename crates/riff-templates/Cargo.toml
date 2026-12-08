@@ -1,0 +1,13 @@
+[package]
+name = "riff-templates"
+description = "Full-page application shells and screen templates built on riff-ui"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+gpui-kit.workspace = true
+riff-ui.workspace = true
+
+[dev-dependencies]
+gpui-kit = { workspace = true, features = ["test-support"] }

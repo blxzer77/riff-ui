@@ -1,0 +1,34 @@
+{
+  "slug": "settings-preferences",
+  "name": "Settings / Preferences",
+  "category": "App screens",
+  "description": "Personal AI preferences: default chat & image models, language, appearance theme, chat tools, custom instructions, and memory panel.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": { "width": 1180, "height": 740, "loading": false, "empty": false }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty memory",
+          "cells": [
+            {
+              "id": "empty",
+              "props": { "width": 1180, "height": 740, "loading": false, "empty": true }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

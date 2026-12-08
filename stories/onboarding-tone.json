@@ -1,0 +1,49 @@
+{
+  "slug": "onboarding-tone",
+  "name": "Onboarding / Tone",
+  "category": "App screens",
+  "description": "Third step of the onboarding flow: assistant name, tone, reply length, and human handover email with a live test-chat preview.",
+  "freeze_ms": 0,
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Neutral, balanced, handover on",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "defaultTone": "neutral",
+                "defaultLength": "balanced",
+                "defaultHandover": true,
+                "layout": "inset"
+              }
+            }
+          ]
+        },
+        {
+          "id": "friendly",
+          "title": "Friendly, short, self-serve",
+          "cells": [
+            {
+              "id": "friendly-short",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "defaultTone": "friendly",
+                "defaultLength": "short",
+                "defaultHandover": false,
+                "layout": "inset"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "settings-privacy",
+  "name": "Settings / Privacy",
+  "category": "App screens",
+  "description": "Privacy and account data controls: model training toggle, browser cookies, product emails, active sessions, shared chats, and data export/delete.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": { "width": 1180, "height": 740, "loading": false, "empty": false }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "No shared chats",
+          "cells": [
+            {
+              "id": "empty",
+              "props": { "width": 1180, "height": 740, "loading": false, "empty": true }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

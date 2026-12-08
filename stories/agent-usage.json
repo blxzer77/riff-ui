@@ -1,0 +1,42 @@
+{
+  "slug": "agent-usage",
+  "name": "Agent / Usage",
+  "category": "App screens",
+  "description": "Monthly agent spend curve against budget with dashed forecast, project/model breakdown, anomalies, and right-side detail panel.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

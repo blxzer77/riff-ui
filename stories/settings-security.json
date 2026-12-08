@@ -1,0 +1,34 @@
+{
+  "slug": "settings-security",
+  "name": "Settings / Security",
+  "category": "App screens",
+  "description": "Workspace security settings: verified email domains, sign-in & 2FA policy, session length, SSO identity provider, IP allowlist, and sign-out all.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": { "width": 1180, "height": 740, "loading": false, "empty": false }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Unconfigured",
+          "cells": [
+            {
+              "id": "empty",
+              "props": { "width": 1180, "height": 740, "loading": false, "empty": true }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

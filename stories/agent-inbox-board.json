@@ -1,0 +1,42 @@
+{
+  "slug": "agent-inbox-board",
+  "name": "Agent / Inbox Board",
+  "category": "App screens",
+  "description": "Kanban board of background agent tasks – Needs you, Running, Done – with side detail panel to approve, reject or retry.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

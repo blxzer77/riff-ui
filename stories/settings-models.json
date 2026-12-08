@@ -1,0 +1,34 @@
+{
+  "slug": "settings-models",
+  "name": "Settings / Models",
+  "category": "App screens",
+  "description": "Workspace AI model controls: default chat/image models, provider/region accordion catalog with role gating, custom endpoints, and BYOK API keys.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": { "width": 1180, "height": 740, "loading": false, "empty": false }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": { "width": 1180, "height": 740, "loading": false, "empty": true }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

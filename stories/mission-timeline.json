@@ -1,0 +1,54 @@
+{
+  "slug": "mission-timeline",
+  "name": "Mission Timeline",
+  "category": "Agents",
+  "description": "All agents on one shared clock — activity recap on top, agent timeline lanes in the middle, needs-you inbox on the side, with one shared filter.",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "views",
+      "title": "Mission Timeline",
+      "rows": [
+        {
+          "id": "all",
+          "title": "All agents",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "filter": "all",
+                "width": 1060
+              }
+            }
+          ]
+        },
+        {
+          "id": "waiting",
+          "title": "Needs you",
+          "cells": [
+            {
+              "id": "needs-you",
+              "props": {
+                "filter": "waiting",
+                "width": 1060
+              }
+            }
+          ]
+        },
+        {
+          "id": "narrow",
+          "title": "Narrow",
+          "cells": [
+            {
+              "id": "stacked",
+              "props": {
+                "filter": "all",
+                "width": 680
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

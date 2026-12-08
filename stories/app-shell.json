@@ -1,0 +1,68 @@
+{
+  "slug": "app-shell",
+  "name": "App Shell Inset",
+  "category": "App screens",
+  "description": "Collapsible sidebar with workspace, menu, projects and account, and a resizable work area on the right.",
+  "sections": [
+    {
+      "id": "layouts",
+      "title": "App Shell Inset",
+      "rows": [
+        {
+          "id": "default",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "open",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "active": "New chat",
+                "workspace": "Acme",
+                "workArea": "demo",
+                "defaultPanelOpen": true,
+                "sideCards": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "panel-closed",
+          "title": "Panel folded",
+          "cells": [
+            {
+              "id": "closed",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "active": "Folders",
+                "workspace": "Acme",
+                "workArea": "demo",
+                "defaultPanelOpen": false,
+                "sideCards": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "artifact",
+          "title": "Artifact open",
+          "cells": [
+            {
+              "id": "budget",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "active": "Q3 Campaign",
+                "workspace": "Acme",
+                "workArea": "budget",
+                "defaultPanelOpen": true,
+                "sideCards": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

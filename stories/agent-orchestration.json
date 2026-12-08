@@ -1,0 +1,42 @@
+{
+  "slug": "agent-orchestration",
+  "name": "Agent / Orchestration",
+  "category": "App screens",
+  "description": "Live multi-agent run tree on a canvas, paired with trace waterfall, events and cost tabs and an agent inspector panel.",
+  "sections": [
+    {
+      "id": "states",
+      "title": "States",
+      "rows": [
+        {
+          "id": "data",
+          "title": "Default",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "title": "Empty",
+          "cells": [
+            {
+              "id": "empty",
+              "props": {
+                "width": 1180,
+                "height": 740,
+                "empty": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

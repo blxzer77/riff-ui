@@ -1,0 +1,103 @@
+{
+  "slug": "toaster",
+  "name": "Toaster",
+  "category": "Feedback",
+  "description": "Calm toast notifications — peeking stack that fans out on hover, status icons, actions, and countdown hairline.",
+  "freeze_ms": 400,
+  "sections": [
+    {
+      "id": "types",
+      "title": "Types",
+      "rows": [
+        {
+          "id": "variants",
+          "title": "Status",
+          "cells": [
+            {
+              "id": "default",
+              "props": {
+                "preset": "default"
+              }
+            },
+            {
+              "id": "success",
+              "props": {
+                "preset": "success"
+              }
+            },
+            {
+              "id": "error",
+              "props": {
+                "preset": "error"
+              }
+            },
+            {
+              "id": "info",
+              "props": {
+                "preset": "info"
+              }
+            },
+            {
+              "id": "loading",
+              "props": {
+                "preset": "loading"
+              }
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "title": "Actions & States",
+          "cells": [
+            {
+              "id": "action",
+              "props": {
+                "preset": "action"
+              }
+            },
+            {
+              "id": "no-hairline",
+              "props": {
+                "preset": "success",
+                "hairline": false
+              }
+            },
+            {
+              "id": "hover",
+              "state": "hover",
+              "props": {
+                "preset": "success"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "Stacking",
+      "rows": [
+        {
+          "id": "layout",
+          "title": "Stack",
+          "cells": [
+            {
+              "id": "collapsed",
+              "props": {
+                "preset": "stack",
+                "expand": false
+              }
+            },
+            {
+              "id": "expanded",
+              "props": {
+                "preset": "stack",
+                "expand": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
